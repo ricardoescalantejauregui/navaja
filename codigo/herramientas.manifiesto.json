@@ -1,8 +1,9 @@
 {
-  "categorias": ["formato", "codificacion", "tiempo", "generacion", "color"],
+  "categorias": ["formato", "texto", "codificacion", "tiempo", "generacion", "color"],
   "herramientas": [
     { "id": "formateador-json", "requerimiento": "DEV-01", "categoria": "formato", "perfil": ["dev"], "icono": "sangria", "palabrasClave": ["json", "formatear", "minificar", "validar", "indentar"], "plan": "gratis" },
     { "id": "vista-previa-markdown", "requerimiento": "DEV-34", "categoria": "formato", "perfil": ["dev"], "icono": "documento", "palabrasClave": ["markdown", "md", "readme", "html"], "plan": "gratis" },
+    { "id": "comparador-texto", "requerimiento": "DEV-29", "categoria": "texto", "perfil": ["dev", "uxui"], "icono": "comparar", "palabrasClave": ["diff", "comparar", "diferencias", "versiones", "archivos", "cambios"], "plan": "gratis" },
     { "id": "base64", "requerimiento": "DEV-12", "categoria": "codificacion", "perfil": ["dev"], "icono": "intercambio", "palabrasClave": ["base64", "codificar", "decodificar", "texto", "utf-8"], "plan": "gratis" },
     { "id": "base64-archivo", "requerimiento": "DEV-13", "categoria": "codificacion", "perfil": ["dev", "uxui"], "icono": "imagen", "palabrasClave": ["base64", "imagen", "data uri", "archivo"], "plan": "gratis" },
     { "id": "codificador-url", "requerimiento": "DEV-14", "categoria": "codificacion", "perfil": ["dev"], "icono": "eslabon", "palabrasClave": ["url", "uri", "percent", "encode", "decode", "codificar"], "plan": "gratis" },

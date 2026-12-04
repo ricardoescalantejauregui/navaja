@@ -7,6 +7,8 @@ export default defineConfig({
   testDir: 'pruebas/e2e',
   outputDir: 'test-results',
   fullyParallel: true,
+  // axe puede tardar más de 30 s por página en WebKit cuando el equipo está cargado.
+  timeout: 60_000,
   reporter: 'list',
   use: { baseURL: `http://localhost:${PUERTO}` },
   webServer: {

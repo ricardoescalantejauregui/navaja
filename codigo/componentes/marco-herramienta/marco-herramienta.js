@@ -9,12 +9,12 @@ import { mostrarAviso } from '../aviso/aviso.js';
 import { mostrarCargador, ocultarCargador } from '../cargador/cargador.js';
 import { crearSegmentado } from '../segmentado/segmentado.js';
 
-const ESPERA_ESCRITURA = 150;
-const LIMITE_ARCHIVO = 10 * 1024 * 1024;
+export const ESPERA_ESCRITURA = 150;
+export const LIMITE_ARCHIVO = 10 * 1024 * 1024;
 const ID_CAMPO = 'marco-entrada';
 const ID_ERROR = 'marco-error';
 
-function crearBoton(icono, texto, alPulsar, clase = '') {
+export function crearBoton(icono, texto, alPulsar, clase = '') {
   return el(
     'button',
     { clase: `boton ${clase}`.trim(), type: 'button', eventos: { click: alPulsar } },
@@ -34,6 +34,29 @@ function crearFavorito(id) {
   boton.addEventListener('click', () => pintar(alternarFavorito(id)));
   pintar(esFavorito(id));
   return boton;
+}
+
+// Piezas comunes que también usan las herramientas con una disposición propia.
+export function crearEncabezadoHerramienta(id) {
+  return [
+    el('a', { clase: 'marco-herramienta__volver', href: '/' }, crearIcono('volver'), t('marco.volver')),
+    el(
+      'div',
+      { clase: 'marco-herramienta__titular' },
+      el('h1', { clase: 'marco-herramienta__titulo' }, t(`herramientas.${id}.nombre`)),
+      crearFavorito(id),
+    ),
+    el('p', { clase: 'marco-herramienta__descripcion' }, t(`herramientas.${id}.descripcion`)),
+  ];
+}
+
+export function crearAyudaHerramienta(id) {
+  return el(
+    'section',
+    { clase: 'marco-herramienta__uso' },
+    el('h2', { clase: 'marco-herramienta__uso-titulo' }, t('marco.comoSeUsa')),
+    tValor(`herramientas.${id}.uso`).map((frase) => el('p', { clase: 'marco-herramienta__uso-texto' }, frase)),
+  );
 }
 
 // Resultado de texto: el caso más común. Las herramientas pueden aportar otro con la misma interfaz.
@@ -360,27 +383,10 @@ export function crearMarco({ id, opciones = [], entrada = {}, salida = crearSali
   return el(
     'article',
     { clase: 'marco-herramienta' },
-    el(
-      'a',
-      { clase: 'marco-herramienta__volver', href: '/' },
-      crearIcono('volver'),
-      t('marco.volver'),
-    ),
-    el(
-      'div',
-      { clase: 'marco-herramienta__titular' },
-      el('h1', { clase: 'marco-herramienta__titulo' }, t(`${prefijo}.nombre`)),
-      crearFavorito(id),
-    ),
-    el('p', { clase: 'marco-herramienta__descripcion' }, t(`${prefijo}.descripcion`)),
+    crearEncabezadoHerramienta(id),
     controlesOpciones.length > 0 &&
       el('div', { clase: 'marco-herramienta__opciones' }, controlesOpciones.map(({ control }) => control.elemento)),
     el('div', { clase: 'marco-herramienta__banco' }, panelEntrada, panelResultado),
-    el(
-      'section',
-      { clase: 'marco-herramienta__uso' },
-      el('h2', { clase: 'marco-herramienta__uso-titulo' }, t('marco.comoSeUsa')),
-      tValor(`${prefijo}.uso`).map((frase) => el('p', { clase: 'marco-herramienta__uso-texto' }, frase)),
-    ),
+    crearAyudaHerramienta(id),
   );
 }

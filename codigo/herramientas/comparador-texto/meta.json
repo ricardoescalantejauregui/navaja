@@ -1,0 +1,41 @@
+{
+  "id": "comparador-texto",
+  "requerimientos": ["DEV-29", "RF-C2", "RF-C5", "RF-C7", "RF-C8"],
+  "nombre": "Comparador de archivos",
+  "perfil": ["dev", "uxui"],
+  "categoria": "texto",
+  "prioridad": "P0",
+  "descripcionSeo": "Compara dos versiones de un archivo o texto en tu navegador y muestra qué líneas se agregaron, eliminaron o cambiaron.",
+  "palabrasClave": ["diff", "comparar", "diferencias", "versiones", "archivos", "cambios"],
+  "entradas": [
+    { "nombre": "original", "tipo": "texto o archivo de texto", "requerido": true },
+    { "nombre": "nuevo", "tipo": "texto o archivo de texto", "requerido": true },
+    { "nombre": "vista", "tipo": "opcion", "valores": ["lado", "unificada"] },
+    { "nombre": "espacios", "tipo": "opcion", "valores": ["considerar", "ignorar"] }
+  ],
+  "salidas": [
+    { "nombre": "filas", "tipo": "lista", "descripcion": "Cada línea marcada como igual, agregada, eliminada o modificada, con números de línea de ambas versiones" },
+    { "nombre": "segmentos", "tipo": "lista", "descripcion": "En las líneas modificadas, qué partes cambiaron" },
+    { "nombre": "resumen", "tipo": "objeto", "descripcion": "Cantidad de líneas agregadas, eliminadas y modificadas" },
+    { "nombre": "diffUnificado", "tipo": "texto", "formato": "diff unificado (--- +++ @@)" }
+  ],
+  "errores": [
+    { "codigo": "ARCHIVO_BINARIO", "mensaje": "El archivo parece binario. Solo se pueden comparar archivos de texto." },
+    { "codigo": "ARCHIVO_GRANDE", "mensaje": "El archivo supera el límite de 10 MB" }
+  ],
+  "limites": {
+    "tamanoMaximoEntrada": "10 MB por archivo",
+    "lineasEnHiloPrincipal": 5000,
+    "limiteDeEdiciones": "Si las versiones difieren en más de 2.000 líneas, se muestran los bloques completos como eliminados y agregados"
+  },
+  "criteriosAceptacion": [
+    "Dos textos iguales no producen diferencias",
+    "Una línea añadida se cuenta como agregada y conserva los números de línea de ambas versiones",
+    "Una línea cambiada aparece como modificada y resalta solo la parte que cambió",
+    "Con «Ignorar espacios», dos líneas que solo difieren en espacios se consideran iguales",
+    "Los finales de línea CRLF y LF se consideran iguales",
+    "El diff unificado sigue el formato --- +++ @@ con 3 líneas de contexto",
+    "Un archivo con bytes nulos se rechaza como binario"
+  ],
+  "apisNativas": ["File.text", "Worker"]
+}

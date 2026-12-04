@@ -48,6 +48,7 @@
   },
   "categorias": {
     "formato": "Dar formato",
+    "texto": "Comparar texto",
     "codificacion": "Codificar y decodificar",
     "tiempo": "Fechas y horarios",
     "generacion": "Generar",
@@ -163,6 +164,65 @@
       "ejemplo": "# Notas de la versión\n\nEsta versión incluye **búsqueda** y [código abierto](https://github.com).\n\n- Tema claro y oscuro\n- Sin cuentas\n\n> Tus datos no salen de tu equipo.\n\n```\nnpm test\n```",
       "opciones": {
         "vista": { "etiqueta": "Mostrar", "previa": "Vista previa", "html": "HTML" }
+      }
+    },
+    "comparador-texto": {
+      "nombre": "Comparador de archivos",
+      "descripcion": "Compara dos versiones de un archivo o texto y muestra qué se agregó, se eliminó o cambió.",
+      "uso": [
+        "Abre, arrastra o pega la versión original y la versión nueva. Las diferencias aparecen mientras escribes.",
+        "Las líneas agregadas se marcan con +, las eliminadas con − y las modificadas resaltan solo la parte que cambió.",
+        "Usa «Ignorar» en Espacios para no contar cambios de sangría, y descarga el resultado como .diff para usarlo con git o patch."
+      ],
+      "ejemploOriginal": "const sitio = {\n  nombre: \"Navaja\",\n  version: \"1.0.0\",\n  tema: \"claro\",\n  herramientas: 14,\n};\n\nfunction saludar() {\n  return \"Hola\";\n}\n",
+      "ejemploNuevo": "const sitio = {\n  nombre: \"Navaja\",\n  version: \"1.1.0\",\n  tema: \"sistema\",\n  herramientas: 15,\n  sinConexion: true,\n};\n\nfunction saludar(nombre = \"equipo\") {\n  return \"Hola\";\n}\n",
+      "etiquetaOriginal": "Versión original",
+      "etiquetaNueva": "Versión nueva",
+      "nombreOriginal": "original",
+      "nombreNuevo": "nuevo",
+      "intercambiar": "Intercambiar versiones",
+      "vacio": "Escribe, pega o abre las dos versiones para compararlas.",
+      "identicos": "No hay diferencias: las dos versiones son idénticas.",
+      "aproximado": "Las versiones son muy distintas: se muestran los bloques completos como eliminados y agregados.",
+      "resumen": {
+        "agregadas": "{cantidad} agregadas",
+        "agregadaUna": "1 agregada",
+        "eliminadas": "{cantidad} eliminadas",
+        "eliminadaUna": "1 eliminada",
+        "modificadas": "{cantidad} modificadas",
+        "modificadaUna": "1 modificada"
+      },
+      "sinCambios": "Mostrar {cantidad} líneas sin cambios",
+      "tabla": {
+        "titulo": "Diferencias entre la versión original y la nueva",
+        "lineaOriginal": "Línea original",
+        "lineaNueva": "Línea nueva",
+        "original": "Versión original",
+        "nueva": "Versión nueva",
+        "contenido": "Contenido"
+      },
+      "marcas": {
+        "agregada": "Agregada",
+        "eliminada": "Eliminada",
+        "modificada": "Modificada"
+      },
+      "copiarDiff": "Copiar diff",
+      "descargarDiff": "Descargar .diff",
+      "archivoDiff": "comparacion.diff",
+      "opciones": {
+        "vista": {
+          "etiqueta": "Vista",
+          "lado": "Lado a lado",
+          "unificada": "Unificada"
+        },
+        "espacios": {
+          "etiqueta": "Espacios",
+          "considerar": "Considerar",
+          "ignorar": "Ignorar"
+        }
+      },
+      "errores": {
+        "ARCHIVO_BINARIO": "El archivo parece binario. Solo se pueden comparar archivos de texto."
       }
     },
     "base64": {

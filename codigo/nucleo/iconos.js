@@ -4,6 +4,7 @@ const ESPACIO_SVG = 'http://www.w3.org/2000/svg';
 
 const ICONOS = {
   sangria: { trazos: ['M4 5h9', 'M8 10h12', 'M8 15h8', 'M4 20h9', 'M4 5v15'], remache: [4, 12.5] },
+  comparar: { trazos: ['M3.5 4h7v16h-7z', 'M13.5 4h7v16h-7z', 'M5.5 9h3', 'M5.5 13h3', 'M15.5 9h3', 'M15.5 13h3', 'M15.5 17h2'], remache: [12, 12] },
   documento: { trazos: ['M6 3h9l4 4v14H6z', 'M15 3v4h4', 'M9 13h7', 'M9 17h5'], remache: [9.5, 8.5] },
   intercambio: { trazos: ['M4 8h14', 'M15 4.5 18.5 8 15 11.5', 'M20 16H6', 'M9 12.5 5.5 16 9 19.5'], remache: [12, 12] },
   imagen: { trazos: ['M4 5h16v14H4z', 'M4 16l5-5 4 4 2.5-2.5L20 17'], remache: [15.5, 9] },

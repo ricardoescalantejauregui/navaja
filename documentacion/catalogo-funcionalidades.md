@@ -10,7 +10,7 @@ Catálogo propuesto de Navaja: 68 herramientas gratuitas en la v1 (38 para desar
 - **Convertidores:** JSON ↔ YAML, JSON ↔ CSV, bases numéricas, fecha y Unix timestamp, expresiones cron, unidades CSS (px, rem, em, %, vw), cURL a código (fetch, Python requests, C# HttpClient).
 - **Codificadores:** Base64 de texto, Base64 de imagen o archivo, URL encode/decode, entidades HTML, decodificador JWT, GZip/Deflate, generador QR, lector QR.
 - **Generadores:** hash y checksum (MD5, SHA-1, SHA-256, SHA-512), HMAC, UUID/ULID/NanoID, contraseñas, lorem ipsum, datos falsos (con RFC y CURP ficticios), JSON a tipos (TypeScript, C#, Pydantic), tablas Markdown.
-- **Texto:** probador de regex, comparador de texto (diff), comparar listas, escapar cadenas, utilidades de texto (contar, ordenar, cambiar caso), slug, vista previa Markdown, JSONPath, analizador de User-Agent.
+- **Texto:** probador de regex, comparador de archivos y texto (diff), comparar listas, escapar cadenas, utilidades de texto (contar, ordenar, cambiar caso), slug, vista previa Markdown, JSONPath, analizador de User-Agent.
 - **Validadores:** JSON Schema.
 - **Red y referencia:** calculadora de subredes, códigos HTTP.
 
