@@ -35,7 +35,9 @@ async function abrirHerramienta(id) {
   mostrarCargador();
   try {
     const { crearVista } = await import(`../herramientas/${id}/vista.js`);
-    pintar(crearVista(herramienta), `${t(`herramientas.${id}.nombre`)} | ${t('aplicacion.nombre')}`);
+    // Una vista puede ser asíncrona, por ejemplo si espera sus estilos propios.
+    const vista = await crearVista(herramienta);
+    pintar(vista, `${t(`herramientas.${id}.nombre`)} | ${t('aplicacion.nombre')}`);
     registrarReciente(id);
     ultimaHerramienta = id;
   } finally {

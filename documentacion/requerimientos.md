@@ -445,7 +445,7 @@ Cada fila es la especificación mínima. Al implementar se amplía en su `meta.j
 | Id | Herramienta | Ruta | Prio | Entrada → Salida | Criterio clave de aceptación |
 | --- | --- | --- | --- | --- | --- |
 | DEV-28 | Probador de regex | `/regex/` | P0 | Patrón + banderas + texto → coincidencias resaltadas, grupos y reemplazo | Patrón inválido muestra el error; corta a los 500 ms para evitar bloqueos (Worker) |
-| DEV-29 | Comparador de texto | `/comparador-texto/` | P0 | Texto A + texto B → diff por línea y por carácter, lado a lado o unificado | Ignorar espacios opcional; contadores de líneas agregadas y eliminadas |
+| DEV-29 | Comparador de archivos | `/comparador-texto/` | P0 | Dos archivos o textos (versión original y versión nueva) → líneas agregadas, eliminadas y modificadas, con los cambios resaltados dentro de cada línea; vista lado a lado o unificada; descarga en formato diff unificado | Ignorar espacios opcional; contadores de líneas agregadas, eliminadas y modificadas; rechaza archivos binarios; más de 5.000 líneas se comparan en un Web Worker |
 | DEV-30 | Comparar listas | `/comparar-listas/` | P1 | Lista A + lista B → unión, intersección, solo A, solo B, duplicados | Opción de ignorar mayúsculas y espacios |
 | DEV-31 | Escapar cadenas | `/escapar-cadenas/` | P1 | Texto → literal escapado para JSON, JavaScript, C#, Python, SQL | Ida y vuelta devuelve el texto original |
 | DEV-32 | Utilidades de texto | `/utilidades-texto/` | P0 | Texto → conteos (caracteres, palabras, líneas), ordenar, quitar duplicados, cambiar caso (camel, snake, kebab, Pascal, título) | Cuenta emojis y acentos como un carácter (`Intl.Segmenter`) |

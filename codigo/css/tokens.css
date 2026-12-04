@@ -38,6 +38,17 @@
   --color-resultado-secundario: #aebac3;
   --color-logotipo-hoja: #6f7c83;
 
+  /* Diferencias: siempre sobre el panel de resultado, que es oscuro en ambos temas */
+  --color-agregado-fondo: #173a26;
+  --color-agregado-resalte: #2c6c46;
+  --color-agregado-marca: #79d198;
+  --color-eliminado-fondo: #3d1e1d;
+  --color-eliminado-resalte: #7a3530;
+  --color-eliminado-marca: #ff9a90;
+  --color-modificado-marca: #e3ba5f;
+  --color-resultado-division: #33414e;
+  --color-resultado-vacio: #151d26;
+
   /* Materiales de la navaja: no cambian mucho con el tema */
   --color-cacha: #5a3820;
   --color-cacha-texto: #f6efe4;
