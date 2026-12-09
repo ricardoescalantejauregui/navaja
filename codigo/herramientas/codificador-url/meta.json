@@ -1,0 +1,23 @@
+{
+  "id": "codificador-url",
+  "requerimientos": ["DEV-14", "RF-C1", "RF-C3", "RF-C4"],
+  "nombre": "Codificador de URL",
+  "perfil": ["dev"],
+  "categoria": "codificacion",
+  "prioridad": "P0",
+  "descripcionSeo": "Codifica o decodifica componentes URL o URLs completas sin modificar su estructura.",
+  "palabrasClave": ["url", "uri", "codificar", "decodificar", "percent encoding", "componente"],
+  "entradas": [
+    { "nombre": "texto", "tipo": "texto" },
+    { "nombre": "accion", "tipo": "opcion", "valores": ["codificar", "decodificar"] },
+    { "nombre": "alcance", "tipo": "opcion", "valores": ["componente", "completa"] }
+  ],
+  "salidas": [{ "nombre": "url", "tipo": "texto" }],
+  "errores": [{ "codigo": "URL_INVALIDA", "mensaje": "El texto contiene una secuencia porcentual inválida." }],
+  "criteriosAceptacion": [
+    "Codifica y decodifica componentes URL con encodeURIComponent y decodeURIComponent",
+    "Permite codificar una URL completa sin codificar su estructura",
+    "Rechaza secuencias porcentuales mal formadas"
+  ],
+  "apisNativas": ["encodeURIComponent", "decodeURIComponent"]
+}

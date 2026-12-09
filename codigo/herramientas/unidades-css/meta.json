@@ -1,0 +1,45 @@
+{
+  "id": "unidades-css",
+  "requerimientos": ["DEV-10", "RF-C1", "RF-C3", "RF-C4", "RF-C5", "RF-C6"],
+  "nombre": "Unidades CSS",
+  "perfil": ["dev"],
+  "categoria": "formato",
+  "prioridad": "P0",
+  "descripcionSeo": "Convierte medidas CSS entre px, rem, em, porcentaje, vw y vh con tamaños base y de viewport ajustables.",
+  "palabrasClave": ["css", "px", "rem", "em", "porcentaje", "vw", "vh", "unidades"],
+  "entradas": [
+    { "nombre": "valor", "tipo": "numero", "requerido": true },
+    { "nombre": "unidad", "tipo": "opcion", "valores": ["px", "rem", "em", "%", "vw", "vh"] },
+    { "nombre": "tamanoBase", "tipo": "numero", "unidad": "px", "requerido": true },
+    { "nombre": "anchoViewport", "tipo": "numero", "unidad": "px", "requerido": true },
+    { "nombre": "altoViewport", "tipo": "numero", "unidad": "px", "requerido": true }
+  ],
+  "salidas": [
+    { "nombre": "px", "tipo": "numero" },
+    { "nombre": "rem", "tipo": "numero" },
+    { "nombre": "em", "tipo": "numero" },
+    { "nombre": "porcentaje", "tipo": "numero" },
+    { "nombre": "vw", "tipo": "numero" },
+    { "nombre": "vh", "tipo": "numero" }
+  ],
+  "errores": [
+    { "codigo": "VALOR_INVALIDO", "mensaje": "Escribe un valor numérico válido." },
+    { "codigo": "UNIDAD_NO_ADMITIDA", "mensaje": "La unidad {unidad} no está admitida." },
+    { "codigo": "BASE_INVALIDA", "mensaje": "El tamaño base debe ser mayor que cero." },
+    { "codigo": "VIEWPORT_INVALIDO", "mensaje": "El ancho y el alto del viewport deben ser mayores que cero." }
+  ],
+  "limites": {
+    "precision": "Hasta 6 decimales sin ceros finales",
+    "tamanoBase": "Mayor que cero",
+    "viewport": "Ancho y alto mayores que cero"
+  },
+  "criteriosAceptacion": [
+    "Con tamaño base de 10 px, 16 px se convierten en 1.6 rem y 1.6 em",
+    "Convierte desde cualquiera de las unidades px, rem, em, %, vw y vh",
+    "Usa el ancho del viewport para vw y el alto para vh",
+    "Acepta cero, decimales y valores negativos",
+    "Redondea los resultados a un máximo de 6 decimales sin ruido de punto flotante",
+    "Rechaza valores no numéricos, tamaños base no positivos y viewports no positivos"
+  ],
+  "apisNativas": []
+}

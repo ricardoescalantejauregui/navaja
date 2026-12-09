@@ -1,0 +1,30 @@
+{
+  "id": "editor-bezier",
+  "requerimientos": ["DIS-20", "RF-C1", "RF-C3", "RF-C4"],
+  "nombre": "Editor cubic-bezier",
+  "perfil": ["uxui", "dev"],
+  "categoria": "color",
+  "prioridad": "P1",
+  "descripcionSeo": "Edita los cuatro puntos de control cubic-bezier, visualiza la curva y copia la función CSS.",
+  "palabrasClave": ["cubic-bezier", "transicion", "animacion", "css", "curva", "easing"],
+  "entradas": [
+    { "nombre": "x1", "tipo": "numero", "minimo": 0, "maximo": 1 },
+    { "nombre": "y1", "tipo": "numero", "minimo": -2, "maximo": 2 },
+    { "nombre": "x2", "tipo": "numero", "minimo": 0, "maximo": 1 },
+    { "nombre": "y2", "tipo": "numero", "minimo": -2, "maximo": 2 }
+  ],
+  "salidas": [
+    { "nombre": "curva", "tipo": "canvas" },
+    { "nombre": "funcionCss", "tipo": "texto" }
+  ],
+  "errores": [
+    { "codigo": "BEZIER_X_INVALIDA", "mensaje": "Los puntos X deben estar entre 0 y 1." },
+    { "codigo": "BEZIER_Y_INVALIDA", "mensaje": "Los puntos Y deben estar entre -2 y 2." }
+  ],
+  "criteriosAceptacion": [
+    "Permite editar x1, y1, x2 e y2 dentro de los rangos CSS cubic-bezier",
+    "Dibuja la curva y actualiza la función CSS al cambiar los puntos",
+    "Devuelve cubic-bezier(x1, y1, x2, y2) listo para copiar"
+  ],
+  "apisNativas": ["CanvasRenderingContext2D"]
+}

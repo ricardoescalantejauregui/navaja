@@ -1,0 +1,20 @@
+{
+  "id": "formateador-sql",
+  "requerimientos": ["DEV-02", "RF-C1", "RF-C3", "RF-C4"],
+  "nombre": "Formateador SQL",
+  "perfil": ["dev"],
+  "categoria": "formato",
+  "prioridad": "P1",
+  "descripcionSeo": "Indenta consultas SQL y pone las palabras clave en mayúsculas sin alterar literales ni comentarios.",
+  "palabrasClave": ["sql", "formatear", "indentacion", "consulta", "mayusculas", "minificar"],
+  "entradas": [{ "nombre": "sql", "tipo": "texto", "requerido": true }],
+  "salidas": [{ "nombre": "sql", "tipo": "texto" }],
+  "errores": [],
+  "criteriosAceptacion": [
+    "Pone en mayúsculas las palabras clave SQL reconocidas",
+    "Indenta cláusulas, listas y condiciones AND/OR",
+    "No cambia el contenido de literales de cadena ni de identificadores entre comillas",
+    "Conserva comentarios de línea y de bloque"
+  ],
+  "apisNativas": []
+}

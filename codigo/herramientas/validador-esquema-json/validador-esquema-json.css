@@ -1,0 +1,34 @@
+/* SPDX-License-Identifier: AGPL-3.0-only */
+.validador-esquema__salida {
+  padding: 0 var(--espacio-3) var(--espacio-3);
+}
+
+.validador-esquema__valido,
+.validador-esquema__resumen,
+.validador-esquema__truncado {
+  padding: var(--espacio-2) 0;
+  color: var(--color-resultado-texto);
+}
+
+.validador-esquema__errores {
+  display: grid;
+  gap: var(--espacio-2);
+  margin: 0;
+  padding-left: 2.8rem;
+}
+
+.validador-esquema__error {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--espacio-2);
+  padding: var(--espacio-2);
+  border-bottom: 1px solid var(--color-resultado-division);
+  color: var(--color-resultado-texto);
+}
+
+.validador-esquema__ruta {
+  overflow-wrap: anywhere;
+  color: var(--color-resultado-texto);
+  font-family: var(--tipografia-codigo);
+  font-weight: 700;
+}

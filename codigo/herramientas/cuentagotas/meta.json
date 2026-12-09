@@ -1,0 +1,25 @@
+{
+  "id": "cuentagotas",
+  "requerimientos": ["DIS-06", "RF-C1", "RF-C3", "RF-C4"],
+  "nombre": "Cuentagotas de pantalla",
+  "perfil": ["uxui", "grafico"],
+  "categoria": "color",
+  "prioridad": "P0",
+  "descripcionSeo": "Selecciona un color visible en la pantalla con EyeDropper y obtén su valor HEX.",
+  "palabrasClave": ["cuentagotas", "pantalla", "color", "eye dropper", "hex", "capturar"],
+  "entradas": [{ "nombre": "color", "tipo": "accion del navegador" }],
+  "salidas": [{ "nombre": "color", "tipo": "hexadecimal" }],
+  "errores": [
+    { "codigo": "CUENTAGOTAS_NO_DISPONIBLE", "mensaje": "Tu navegador no admite el cuentagotas de pantalla." },
+    { "codigo": "CUENTAGOTAS_CANCELADO", "mensaje": "Se canceló la selección de color." },
+    { "codigo": "CUENTAGOTAS_ERROR", "mensaje": "No se pudo seleccionar el color de pantalla." },
+    { "codigo": "COLOR_INVALIDO", "mensaje": "El navegador devolvió un valor HEX inválido." }
+  ],
+  "criteriosAceptacion": [
+    "Solicita la selección de color solo tras una acción explícita de la persona",
+    "Muestra el color seleccionado como HEX en mayúsculas",
+    "Informa cuando EyeDropper no está disponible o se cancela la selección",
+    "No envía ni guarda el color seleccionado"
+  ],
+  "apisNativas": ["EyeDropper.open"]
+}

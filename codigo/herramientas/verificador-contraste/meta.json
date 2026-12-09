@@ -1,0 +1,29 @@
+{
+  "id": "verificador-contraste",
+  "requerimientos": ["DIS-02", "RF-C1", "RF-C3", "RF-C4"],
+  "nombre": "Verificador de contraste",
+  "perfil": ["uxui", "grafico"],
+  "categoria": "color",
+  "prioridad": "P0",
+  "descripcionSeo": "Calcula la relación de contraste entre dos colores y comprueba los criterios WCAG AA y AAA.",
+  "palabrasClave": ["contraste", "wcag", "accesibilidad", "color", "aa", "aaa", "ratio"],
+  "entradas": [
+    { "nombre": "colorTexto", "tipo": "hexadecimal", "requerido": true },
+    { "nombre": "colorFondo", "tipo": "hexadecimal", "requerido": true }
+  ],
+  "salidas": [
+    { "nombre": "relacion", "tipo": "ratio" },
+    { "nombre": "cumpleAA", "tipo": "resultados" },
+    { "nombre": "cumpleAAA", "tipo": "resultados" }
+  ],
+  "errores": [
+    { "codigo": "COLOR_INVALIDO", "mensaje": "El color {campo} debe ser un hexadecimal válido de 3, 4, 6 u 8 dígitos." }
+  ],
+  "criteriosAceptacion": [
+    "Calcula la relación de contraste WCAG entre color de texto y fondo",
+    "Comprueba AA de texto normal (4.5:1) y grande (3:1)",
+    "Comprueba AAA de texto normal (7:1) y grande (4.5:1)",
+    "Compone transparencias sobre el color de fondo antes de calcular el contraste"
+  ],
+  "apisNativas": []
+}

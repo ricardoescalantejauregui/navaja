@@ -1,0 +1,25 @@
+{
+  "id": "codigos-http",
+  "requerimientos": ["DEV-38", "RF-C1", "RF-C3", "RF-C4"],
+  "nombre": "Códigos HTTP",
+  "perfil": ["dev"],
+  "categoria": "codificacion",
+  "prioridad": "P1",
+  "descripcionSeo": "Busca códigos de estado HTTP por número o nombre y filtra por familia 1xx a 5xx.",
+  "palabrasClave": ["http", "codigo", "estado", "respuesta", "404", "500", "redireccion", "error"],
+  "entradas": [
+    { "nombre": "consulta", "tipo": "texto" },
+    { "nombre": "familia", "tipo": "opcion", "valores": ["todos", "informacion", "exito", "redireccion", "error-cliente", "error-servidor"] }
+  ],
+  "salidas": [{ "nombre": "codigos", "tipo": "lista" }],
+  "errores": [
+    { "codigo": "CATEGORIA_NO_ADMITIDA", "mensaje": "La familia {familia} no está admitida." }
+  ],
+  "criteriosAceptacion": [
+    "Incluye códigos HTTP comunes de las familias 1xx, 2xx, 3xx, 4xx y 5xx",
+    "Permite buscar por número, nombre o palabras clave",
+    "Filtra los resultados por familia de código",
+    "Muestra el nombre y la descripción de cada código en español"
+  ],
+  "apisNativas": []
+}

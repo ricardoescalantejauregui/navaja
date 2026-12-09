@@ -1,0 +1,39 @@
+{
+  "id": "generador-qr",
+  "requerimientos": ["DEV-18", "RF-C1", "RF-C3", "RF-C4"],
+  "nombre": "Generador QR",
+  "perfil": ["dev", "uxui", "grafico"],
+  "categoria": "generacion",
+  "prioridad": "P0",
+  "descripcionSeo": "Genera códigos QR para texto, URL, redes WiFi y contactos vCard, con descarga PNG y SVG.",
+  "palabrasClave": ["qr", "codigo", "wifi", "vcard", "contacto", "enlace", "url", "svg", "png"],
+  "entradas": [
+    { "nombre": "formato", "tipo": "opcion", "valores": ["texto", "url", "wifi", "vcard"] },
+    { "nombre": "correccion", "tipo": "opcion", "valores": ["L", "M", "Q", "H"] },
+    { "nombre": "tamano", "tipo": "opcion", "valores": ["4", "6", "8", "10", "12", "16"] },
+    { "nombre": "camposWifi", "tipo": "registro" },
+    { "nombre": "camposVCard", "tipo": "registro" }
+  ],
+  "salidas": [
+    { "nombre": "codigoQr", "tipo": "imagen" },
+    { "nombre": "png", "tipo": "archivo" },
+    { "nombre": "svg", "tipo": "archivo" }
+  ],
+  "errores": [
+    { "codigo": "QR_DEMASIADO_LARGO", "mensaje": "El texto es demasiado largo para un código QR con esta corrección." },
+    { "codigo": "QR_FORMATO_NO_ADMITIDO", "mensaje": "El formato {formato} no está admitido." },
+    { "codigo": "QR_WIFI_SSID", "mensaje": "Escribe el nombre de la red WiFi." },
+    { "codigo": "QR_WIFI_SEGURIDAD", "mensaje": "El tipo de seguridad WiFi no está admitido." },
+    { "codigo": "QR_WIFI_CLAVE", "mensaje": "Escribe la contraseña de la red WiFi." },
+    { "codigo": "QR_VCARD_NOMBRE", "mensaje": "Escribe al menos el nombre o el apellido del contacto." }
+  ],
+  "limites": { "versionMaxima": 40, "correccion": ["L", "M", "Q", "H"], "tamanoModuloPx": [4, 6, 8, 10, 12, 16] },
+  "criteriosAceptacion": [
+    "Genera códigos QR a partir de texto, URL, configuración WiFi o datos de contacto vCard 3.0",
+    "Escapa los separadores reservados en datos WiFi y vCard",
+    "Permite seleccionar los niveles de corrección L, M, Q y H",
+    "Permite ajustar el tamaño del módulo y exportar PNG o SVG",
+    "Muestra un error comprensible cuando faltan los datos obligatorios"
+  ],
+  "apisNativas": ["TextEncoder", "CanvasRenderingContext2D", "Blob"]
+}

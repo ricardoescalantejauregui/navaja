@@ -1,0 +1,21 @@
+{
+  "id": "escala-tonos",
+  "requerimientos": ["DIS-04", "RF-C1", "RF-C3", "RF-C4"],
+  "nombre": "Escala de tonos",
+  "perfil": ["uxui", "grafico"],
+  "categoria": "color",
+  "prioridad": "P0",
+  "descripcionSeo": "Genera nueve tonos HEX desde oscuro hasta claro, manteniendo el color base en el centro de la escala.",
+  "palabrasClave": ["color", "escala", "tonos", "tintes", "sombras", "hexadecimal"],
+  "entradas": [{ "nombre": "color", "tipo": "hexadecimal", "requerido": true }],
+  "salidas": [{ "nombre": "tonos", "tipo": "lista hexadecimal", "cantidad": 9 }],
+  "errores": [
+    { "codigo": "COLOR_INVALIDO", "mensaje": "Escribe un color HEX de 3 o 6 dígitos." }
+  ],
+  "criteriosAceptacion": [
+    "Genera nueve tonos HEX ordenados de oscuro a claro",
+    "Incluye el color base en la posición central",
+    "Mantiene el tono y la saturación del color base mientras varía la luminosidad"
+  ],
+  "apisNativas": []
+}

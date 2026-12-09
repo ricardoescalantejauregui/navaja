@@ -1,0 +1,32 @@
+{
+  "id": "convertidor-imagen",
+  "requerimientos": ["DIS-22", "RF-C1", "RF-C3", "RF-C4", "RF-C7"],
+  "nombre": "Convertidor de imágenes",
+  "perfil": ["uxui", "grafico"],
+  "categoria": "color",
+  "prioridad": "P1",
+  "descripcionSeo": "Convierte imágenes locales a PNG, JPEG o WebP con calidad configurable.",
+  "palabrasClave": ["imagen", "convertir", "png", "jpeg", "webp", "calidad", "formato"],
+  "entradas": [
+    { "nombre": "imagen", "tipo": "archivo", "aceptar": "image/*", "tamanoMaximo": 10485760 },
+    { "nombre": "formato", "tipo": "opcion", "valores": ["png", "jpeg", "webp"] },
+    { "nombre": "calidad", "tipo": "opcion", "valores": [0.1, 0.3, 0.5, 0.7, 0.9, 1] }
+  ],
+  "salidas": [{ "nombre": "imagen", "tipo": "archivo" }],
+  "errores": [
+    { "codigo": "IMAGEN_ARCHIVO_INVALIDO", "mensaje": "No se pudo leer la imagen seleccionada." },
+    { "codigo": "IMAGEN_DIMENSIONES_EXCESIVAS", "mensaje": "La imagen supera el límite de 40 megapíxeles." },
+    { "codigo": "IMAGEN_FORMATO_NO_DISPONIBLE", "mensaje": "El navegador no admite el formato de imagen solicitado." },
+    { "codigo": "IMAGEN_OPCIONES", "mensaje": "El formato o la calidad no están admitidos." },
+    { "codigo": "IMAGEN_WORKER", "mensaje": "No se pudo convertir la imagen localmente." }
+  ],
+  "limites": { "archivoMaximoBytes": 10485760, "pixelesMaximos": 40000000 },
+  "criteriosAceptacion": [
+    "Convierte imágenes a PNG, JPEG o WebP con calidad ajustable para formatos con pérdida",
+    "Muestra una vista previa, dimensiones y tamaño del resultado",
+    "Descarga el archivo convertido con su extensión correcta",
+    "Procesa la imagen en un Web Worker cuando está disponible y usa un fallback local",
+    "No envía la imagen a una red"
+  ],
+  "apisNativas": ["createImageBitmap", "OffscreenCanvas.convertToBlob", "HTMLCanvasElement.toBlob", "Worker"]
+}

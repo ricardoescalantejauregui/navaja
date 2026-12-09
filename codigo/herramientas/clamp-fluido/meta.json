@@ -1,0 +1,28 @@
+{
+  "id": "clamp-fluido",
+  "requerimientos": ["DIS-11", "RF-C1", "RF-C3", "RF-C4"],
+  "nombre": "Generador clamp() fluido",
+  "perfil": ["uxui"],
+  "categoria": "color",
+  "prioridad": "P1",
+  "descripcionSeo": "Genera CSS clamp() fluido entre tamaños de texto y anchos de viewport configurables.",
+  "palabrasClave": ["css", "clamp", "fluido", "responsive", "tipografia", "viewport", "rem", "vw"],
+  "entradas": [
+    { "nombre": "tamanoMinimo", "tipo": "numero", "minimo": 1, "maximo": 100 },
+    { "nombre": "tamanoMaximo", "tipo": "numero", "minimo": 1, "maximo": 100 },
+    { "nombre": "anchoMinimo", "tipo": "numero", "minimo": 100, "maximo": 10000 },
+    { "nombre": "anchoMaximo", "tipo": "numero", "minimo": 100, "maximo": 10000 }
+  ],
+  "salidas": [{ "nombre": "clamp", "tipo": "valor CSS" }],
+  "errores": [
+    { "codigo": "CLAMP_PARAMETRO_INVALIDO", "mensaje": "Los tamaños y anchos deben ser números positivos dentro de sus rangos." },
+    { "codigo": "CLAMP_RANGO_INVALIDO", "mensaje": "El tamaño y ancho máximos deben ser mayores que los mínimos." }
+  ],
+  "criteriosAceptacion": [
+    "Calcula una función CSS clamp() que interpola el tamaño según el ancho del viewport",
+    "Usa rem para los tamaños y vw para la pendiente",
+    "Permite ajustar los tamaños y anchos mínimo y máximo",
+    "Rechaza rangos no crecientes o parámetros fuera de límites"
+  ],
+  "apisNativas": []
+}

@@ -1,0 +1,33 @@
+{
+  "id": "uuid",
+  "requerimientos": ["DEV-22", "RF-C1", "RF-C3", "RF-C4", "RF-C5"],
+  "nombre": "Generador UUID, ULID y NanoID",
+  "perfil": ["dev"],
+  "categoria": "generacion",
+  "prioridad": "P0",
+  "descripcionSeo": "Genera UUID v4, UUID v7, ULID y NanoID con aleatoriedad criptográfica en tu navegador.",
+  "palabrasClave": ["uuid", "ulid", "nanoid", "identificador", "aleatorio", "criptografico"],
+  "entradas": [
+    { "nombre": "tipo", "tipo": "opcion", "requerido": true },
+    { "nombre": "cantidad", "tipo": "numero", "minimo": 1, "maximo": 1000 }
+  ],
+  "salidas": [
+    { "nombre": "identificadores", "tipo": "lista", "cantidadMaxima": 1000 }
+  ],
+  "errores": [
+    { "codigo": "TIPO_NO_ADMITIDO", "mensaje": "El tipo {tipo} no está admitido." },
+    { "codigo": "CANTIDAD_INVALIDA", "mensaje": "La cantidad debe ser un entero entre 1 y 1000." },
+    { "codigo": "FECHA_INVALIDA", "mensaje": "La fecha debe ser un entero válido para UUID v7 y ULID." },
+    { "codigo": "CRIPTO_NO_DISPONIBLE", "mensaje": "Tu navegador no admite la generación aleatoria segura necesaria." }
+  ],
+  "limites": { "cantidadMinima": 1, "cantidadMaxima": 1000, "longitudNanoid": 21 },
+  "criteriosAceptacion": [
+    "Genera UUID v4 con los bits de versión y variante establecidos según RFC 9562",
+    "Genera UUID v7 con marca de tiempo Unix en milisegundos y los bits de versión y variante establecidos según RFC 9562",
+    "Genera ULID de 26 caracteres usando el alfabeto Crockford Base32",
+    "Genera NanoID de 21 caracteres con alfabeto URL-safe y bytes aleatorios sin sesgo de módulo",
+    "Genera entre 1 y 1000 identificadores del tipo elegido",
+    "Usa crypto.getRandomValues y falla de forma explícita si la fuente criptográfica no está disponible"
+  ],
+  "apisNativas": ["Crypto.getRandomValues", "BigInt"]
+}

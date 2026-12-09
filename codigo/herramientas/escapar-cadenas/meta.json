@@ -1,0 +1,28 @@
+{
+  "id": "escapar-cadenas",
+  "requerimientos": ["DEV-31", "RF-C1", "RF-C3", "RF-C4"],
+  "nombre": "Escapar cadenas",
+  "perfil": ["dev"],
+  "categoria": "codificacion",
+  "prioridad": "P1",
+  "descripcionSeo": "Escapa o recupera literales de texto para JSON, JavaScript, C#, Python, SQL, HTML y URL.",
+  "palabrasClave": ["escapar", "desescapar", "cadena", "json", "javascript", "csharp", "python", "sql", "html", "url", "literal"],
+  "entradas": [
+    { "nombre": "texto", "tipo": "texto", "requerido": true },
+    { "nombre": "operacion", "tipo": "opcion", "valores": ["escapar", "desescapar"] },
+    { "nombre": "formato", "tipo": "opcion", "valores": ["json", "javascript", "csharp", "python", "sql", "html", "url"] }
+  ],
+  "salidas": [{ "nombre": "literal", "tipo": "texto" }],
+  "errores": [
+    { "codigo": "LITERAL_INVALIDO", "mensaje": "El texto no es un literal de cadena válido para el formato elegido." },
+    { "codigo": "FORMATO_NO_ADMITIDO", "mensaje": "El formato {formato} no está admitido." },
+    { "codigo": "OPERACION_NO_ADMITIDA", "mensaje": "La operación {operacion} no está admitida." }
+  ],
+  "criteriosAceptacion": [
+    "Escapa texto para literales JSON, JavaScript, C#, Python y SQL, además de HTML y URL",
+    "Desescapa los literales generados para recuperar el texto original",
+    "Escapa correctamente comillas, barras inversas, saltos de línea y caracteres de control",
+    "Muestra un error comprensible para literales inválidos o formatos no admitidos"
+  ],
+  "apisNativas": ["JSON.stringify", "JSON.parse", "encodeURIComponent", "decodeURIComponent"]
+}

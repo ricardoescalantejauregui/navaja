@@ -1,0 +1,27 @@
+{
+  "id": "glassmorphism",
+  "requerimientos": ["DIS-19", "RF-C1", "RF-C3", "RF-C4"],
+  "nombre": "Generador de glassmorphism",
+  "perfil": ["uxui", "grafico"],
+  "categoria": "color",
+  "prioridad": "P1",
+  "descripcionSeo": "Genera CSS de glassmorphism con color, opacidad, desenfoque y borde configurables.",
+  "palabrasClave": ["glassmorphism", "glass", "css", "backdrop-filter", "desenfoque", "transparencia", "cristal"],
+  "entradas": [
+    { "nombre": "color", "tipo": "hexadecimal" },
+    { "nombre": "opacidad", "tipo": "numero", "minimo": 0, "maximo": 100 },
+    { "nombre": "desenfoque", "tipo": "numero", "minimo": 0, "maximo": 40 },
+    { "nombre": "opacidadBorde", "tipo": "numero", "minimo": 0, "maximo": 100 }
+  ],
+  "salidas": [{ "nombre": "css", "tipo": "declaraciones CSS" }],
+  "errores": [
+    { "codigo": "GLASS_COLOR", "mensaje": "El color debe ser un HEX de 3 o 6 dígitos." },
+    { "codigo": "GLASS_PARAMETROS", "mensaje": "La opacidad debe estar entre 0 y 100 y el desenfoque entre 0 y 40 píxeles." }
+  ],
+  "criteriosAceptacion": [
+    "Genera background-color rgba(), backdrop-filter y borde translúcido",
+    "Incluye el prefijo -webkit-backdrop-filter para compatibilidad",
+    "Permite ajustar opacidades entre 0 y 100 y desenfoque entre 0 y 40 píxeles"
+  ],
+  "apisNativas": []
+}

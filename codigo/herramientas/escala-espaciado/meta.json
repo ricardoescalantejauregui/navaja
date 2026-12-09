@@ -1,0 +1,22 @@
+{
+  "id": "escala-espaciado",
+  "requerimientos": ["DIS-16", "RF-C1", "RF-C3", "RF-C4"],
+  "nombre": "Escala de espaciado",
+  "perfil": ["uxui", "grafico"],
+  "categoria": "color",
+  "prioridad": "P1",
+  "descripcionSeo": "Genera una escala de espacios en rem y píxeles desde una unidad base configurable.",
+  "palabrasClave": ["espaciado", "escala", "margen", "padding", "gap", "rem", "pixeles", "tokens"],
+  "entradas": [{ "nombre": "base", "tipo": "numero", "minimo": 1, "maximo": 32 }],
+  "salidas": [{ "nombre": "variablesCss", "tipo": "custom properties CSS" }],
+  "errores": [
+    { "codigo": "ESPACIADO_BASE_INVALIDA", "mensaje": "La base debe ser un número entre 1 y 32 píxeles." }
+  ],
+  "criteriosAceptacion": [
+    "Genera nueve pasos de espaciado con factores 0.25, 0.5, 1, 1.5, 2, 3, 4, 6 y 8",
+    "Devuelve cada paso en píxeles y rem suponiendo una raíz de 10 píxeles",
+    "Permite definir la unidad base entre 1 y 32 píxeles",
+    "Genera nombres de variables CSS en español y ASCII"
+  ],
+  "apisNativas": []
+}

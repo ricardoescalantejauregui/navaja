@@ -1,0 +1,28 @@
+{
+  "id": "utilidades-texto",
+  "requerimientos": ["DEV-32", "RF-C1", "RF-C3", "RF-C4"],
+  "nombre": "Utilidades de texto",
+  "perfil": ["dev", "uxui"],
+  "categoria": "texto",
+  "prioridad": "P0",
+  "descripcionSeo": "Cuenta caracteres Unicode, palabras y líneas; ordena, elimina duplicados y transforma el caso del texto.",
+  "palabrasClave": ["texto", "caracteres", "palabras", "lineas", "ordenar", "duplicados", "camelcase", "snake case", "kebab case"],
+  "entradas": [
+    { "nombre": "texto", "tipo": "texto", "requerido": true },
+    { "nombre": "accion", "tipo": "opcion", "valores": ["contar", "ordenar", "quitar-duplicados", "cambiar-caso"] },
+    { "nombre": "formato", "tipo": "opcion", "valores": ["camel", "snake", "kebab", "pascal", "titulo"] }
+  ],
+  "salidas": [{ "nombre": "resultado", "tipo": "texto o conteos" }],
+  "errores": [
+    { "codigo": "ACCION_NO_ADMITIDA", "mensaje": "La acción {accion} no está admitida." },
+    { "codigo": "FORMATO_NO_ADMITIDO", "mensaje": "El formato {formato} no está admitido." },
+    { "codigo": "SEGMENTER_NO_DISPONIBLE", "mensaje": "Tu navegador no admite el análisis de texto Unicode necesario." }
+  ],
+  "criteriosAceptacion": [
+    "Cuenta caracteres como grafemas y palabras con Intl.Segmenter, incluidas letras acentuadas y emojis",
+    "Cuenta las líneas y devuelve cero para una entrada vacía",
+    "Ordena líneas y elimina duplicados conservando la primera aparición",
+    "Convierte el texto a camelCase, snake_case, kebab-case, PascalCase o título"
+  ],
+  "apisNativas": ["Intl.Segmenter"]
+}

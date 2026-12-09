@@ -1,0 +1,137 @@
+/* SPDX-License-Identifier: AGPL-3.0-only */
+.flexbox__salida {
+  display: grid;
+  gap: var(--espacio-3);
+  padding: 0 var(--espacio-3) var(--espacio-3);
+}
+
+.flexbox__vista {
+  display: flex;
+  width: 100%;
+  min-height: 24rem;
+  max-height: 36rem;
+  gap: var(--espacio-3);
+  padding: var(--espacio-3);
+  overflow: auto;
+  border: 1px solid var(--color-resultado-division);
+  border-radius: var(--radio-control);
+}
+
+.flexbox__vista--direccion-row {
+  flex-direction: row;
+}
+
+.flexbox__vista--direccion-row-reverse {
+  flex-direction: row-reverse;
+}
+
+.flexbox__vista--direccion-column {
+  flex-direction: column;
+}
+
+.flexbox__vista--direccion-column-reverse {
+  flex-direction: column-reverse;
+}
+
+.flexbox__vista--justificacion-flex-start {
+  justify-content: flex-start;
+}
+
+.flexbox__vista--justificacion-center {
+  justify-content: center;
+}
+
+.flexbox__vista--justificacion-flex-end {
+  justify-content: flex-end;
+}
+
+.flexbox__vista--justificacion-space-between {
+  justify-content: space-between;
+}
+
+.flexbox__vista--justificacion-space-around {
+  justify-content: space-around;
+}
+
+.flexbox__vista--justificacion-space-evenly {
+  justify-content: space-evenly;
+}
+
+.flexbox__vista--alineacion-stretch {
+  align-items: stretch;
+}
+
+.flexbox__vista--alineacion-flex-start {
+  align-items: flex-start;
+}
+
+.flexbox__vista--alineacion-center {
+  align-items: center;
+}
+
+.flexbox__vista--alineacion-flex-end {
+  align-items: flex-end;
+}
+
+.flexbox__vista--alineacion-baseline {
+  align-items: baseline;
+}
+
+.flexbox__vista--envoltura-nowrap {
+  flex-wrap: nowrap;
+}
+
+.flexbox__vista--envoltura-wrap {
+  flex-wrap: wrap;
+}
+
+.flexbox__vista--envoltura-wrap-reverse {
+  flex-wrap: wrap-reverse;
+}
+
+.flexbox__vista--separacion-cero {
+  gap: 0;
+}
+
+.flexbox__vista--separacion-medio {
+  gap: 0.5rem;
+}
+
+.flexbox__vista--separacion-uno {
+  gap: 1rem;
+}
+
+.flexbox__vista--separacion-uno-medio {
+  gap: 1.5rem;
+}
+
+.flexbox__vista--separacion-dos {
+  gap: 2rem;
+}
+
+.flexbox__elemento {
+  display: grid;
+  flex: 0 0 6rem;
+  min-height: 6rem;
+  align-content: center;
+  justify-content: center;
+  border: 1px solid var(--color-acero);
+  border-radius: var(--radio-control);
+  background: var(--color-nogal);
+  color: var(--color-acero);
+  font-family: var(--tipografia-codigo);
+}
+
+.flexbox__codigo {
+  max-height: 24rem;
+  overflow: auto;
+  padding: var(--espacio-3);
+  border: 1px solid var(--color-resultado-division);
+  border-radius: var(--radio-control);
+  background: var(--color-resultado-fondo);
+  color: var(--color-resultado-texto);
+  font-family: var(--tipografia-codigo);
+  font-size: 1.4rem;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}

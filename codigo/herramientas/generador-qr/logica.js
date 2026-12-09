@@ -288,6 +288,9 @@ function calcularPenalizacion(matriz) {
 
 // Devuelve la matriz del código: true es un módulo oscuro.
 export function generarMatrizQr(texto, nivel = 'M') {
+  if (!Object.hasOwn(CORRECCION_POR_BLOQUE, nivel)) {
+    throw new ErrorHerramienta('QR_NIVEL_NO_ADMITIDO', { nivel });
+  }
   const bytes = [...new TextEncoder().encode(texto)];
   const version = elegirVersion(bytes.length, nivel);
   const palabras = entrelazarBloques(codificarDatos(bytes, version, nivel), version, nivel);
@@ -313,8 +316,9 @@ export function generarMatrizQr(texto, nivel = 'M') {
   return mejor;
 }
 
-export function matrizASvg(matriz, margen = 4) {
+export function matrizASvg(matriz, margen = 4, escala = 1) {
   const lado = matriz.length + margen * 2;
+  const dimension = lado * escala;
   const trazos = [];
   matriz.forEach((fila, y) => {
     fila.forEach((oscuro, x) => {
@@ -322,9 +326,60 @@ export function matrizASvg(matriz, margen = 4) {
     });
   });
   return [
-    `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${lado} ${lado}" shape-rendering="crispEdges">`,
+    `<svg xmlns="http://www.w3.org/2000/svg" width="${dimension}" height="${dimension}" viewBox="0 0 ${lado} ${lado}" shape-rendering="crispEdges">`,
     `<rect width="${lado}" height="${lado}" fill="#fff"/>`,
     `<path fill="#000" d="${trazos.join('')}"/>`,
     '</svg>',
   ].join('');
+}
+
+function escaparWifi(valor) {
+  return valor.replace(/[\\;,:\"]/g, '\\$&');
+}
+
+function prepararWifi(campos) {
+  const ssid = campos.ssid ?? '';
+  const seguridad = campos.seguridad ?? '';
+  const contrasena = campos.contrasena ?? '';
+  if (!ssid.trim()) throw new ErrorHerramienta('QR_WIFI_SSID');
+  if (!['WPA', 'WEP', 'nopass'].includes(seguridad)) {
+    throw new ErrorHerramienta('QR_WIFI_SEGURIDAD');
+  }
+  if (seguridad !== 'nopass' && !contrasena) throw new ErrorHerramienta('QR_WIFI_CLAVE');
+
+  const clave = seguridad === 'nopass' ? '' : `;P:${escaparWifi(contrasena)}`;
+  const oculta = campos.oculta ? ';H:true' : '';
+  return `WIFI:T:${seguridad};S:${escaparWifi(ssid)}${clave}${oculta};;`;
+}
+
+function escaparVCard(valor) {
+  return valor
+    .replace(/\\/g, '\\\\')
+    .replace(/\r\n|\r|\n/g, '\\n')
+    .replace(/([,;])/g, '\\$1');
+}
+
+function prepararVCard(campos) {
+  const nombre = (campos.nombre ?? '').trim();
+  const apellido = (campos.apellido ?? '').trim();
+  if (!nombre && !apellido) throw new ErrorHerramienta('QR_VCARD_NOMBRE');
+
+  const lineas = [
+    'BEGIN:VCARD',
+    'VERSION:3.0',
+    `N:${escaparVCard(apellido)};${escaparVCard(nombre)};;;`,
+    `FN:${escaparVCard([nombre, apellido].filter(Boolean).join(' '))}`,
+  ];
+  if (campos.organizacion?.trim()) lineas.push(`ORG:${escaparVCard(campos.organizacion.trim())}`);
+  if (campos.telefono?.trim()) lineas.push(`TEL;TYPE=CELL:${escaparVCard(campos.telefono.trim())}`);
+  if (campos.correo?.trim()) lineas.push(`EMAIL:${escaparVCard(campos.correo.trim())}`);
+  lineas.push('END:VCARD');
+  return lineas.join('\r\n');
+}
+
+export function prepararContenidoQr(formato, texto, campos = {}) {
+  if (formato === 'texto' || formato === 'url') return texto;
+  if (formato === 'wifi') return prepararWifi(campos);
+  if (formato === 'vcard') return prepararVCard(campos);
+  throw new ErrorHerramienta('QR_FORMATO_NO_ADMITIDO', { formato });
 }

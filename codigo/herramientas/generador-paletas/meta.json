@@ -1,0 +1,25 @@
+{
+  "id": "generador-paletas",
+  "requerimientos": ["DIS-03", "RF-C1", "RF-C3", "RF-C4"],
+  "nombre": "Generador de paletas",
+  "perfil": ["uxui", "grafico"],
+  "categoria": "color",
+  "prioridad": "P0",
+  "descripcionSeo": "Genera paletas de color complementarias, análogas, triádicas, tetrádicas y monocromáticas desde HEX.",
+  "palabrasClave": ["paleta", "color", "complementario", "analogos", "triada", "tetrada", "monocromatico"],
+  "entradas": [
+    { "nombre": "color", "tipo": "hexadecimal", "requerido": true },
+    { "nombre": "armonia", "tipo": "opcion", "valores": ["complementaria", "analoga", "triadica", "tetradica", "monocromatica"] }
+  ],
+  "salidas": [{ "nombre": "colores", "tipo": "lista hexadecimal" }],
+  "errores": [
+    { "codigo": "COLOR_INVALIDO", "mensaje": "Escribe un color HEX de 3 o 6 dígitos." },
+    { "codigo": "ARMONIA_NO_ADMITIDA", "mensaje": "La armonía {armonia} no está admitida." }
+  ],
+  "criteriosAceptacion": [
+    "Genera paletas de armonía complementaria, análoga, triádica, tetrádica o monocromática",
+    "Usa el color de entrada como base y devuelve colores en HEX de seis dígitos",
+    "Mantiene las armonías deterministas y no usa aleatoriedad"
+  ],
+  "apisNativas": []
+}

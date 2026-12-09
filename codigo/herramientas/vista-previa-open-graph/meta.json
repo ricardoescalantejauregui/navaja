@@ -1,0 +1,33 @@
+{
+  "id": "vista-previa-open-graph",
+  "requerimientos": ["DIS-29", "RF-C1", "RF-C3", "RF-C4"],
+  "nombre": "Vista previa Open Graph",
+  "perfil": ["uxui", "dev"],
+  "categoria": "codificacion",
+  "prioridad": "P1",
+  "descripcionSeo": "Previsualiza una tarjeta Open Graph y genera sus meta tags sin cargar URLs de imagen externas.",
+  "palabrasClave": ["open graph", "og", "meta tags", "vista previa", "redes sociales", "tarjeta"],
+  "entradas": [
+    { "nombre": "titulo", "tipo": "texto", "longitudMaxima": 120 },
+    { "nombre": "descripcion", "tipo": "texto", "longitudMaxima": 200 },
+    { "nombre": "sitio", "tipo": "texto" },
+    { "nombre": "url", "tipo": "url" },
+    { "nombre": "imagen", "tipo": "url" }
+  ],
+  "salidas": [
+    { "nombre": "vistaPrevia", "tipo": "tarjeta" },
+    { "nombre": "metaTags", "tipo": "texto" }
+  ],
+  "errores": [
+    { "codigo": "OG_TITULO", "mensaje": "Escribe un título para la vista previa." },
+    { "codigo": "OG_TITULO_LARGO", "mensaje": "El título no puede superar 120 caracteres." },
+    { "codigo": "OG_DESCRIPCION_LARGA", "mensaje": "La descripción no puede superar 200 caracteres." }
+  ],
+  "criteriosAceptacion": [
+    "Previsualiza título, descripción, sitio y referencia de imagen como una tarjeta social",
+    "Genera meta tags Open Graph y Twitter Cards",
+    "Escapa los valores al generar atributos HTML",
+    "No carga URLs de imagen proporcionadas por la persona ni las envía a una red"
+  ],
+  "apisNativas": []
+}

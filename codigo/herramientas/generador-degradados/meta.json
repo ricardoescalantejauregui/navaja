@@ -1,0 +1,29 @@
+{
+  "id": "generador-degradados",
+  "requerimientos": ["DIS-08", "RF-C1", "RF-C3", "RF-C4"],
+  "nombre": "Generador de degradados",
+  "perfil": ["uxui", "grafico"],
+  "categoria": "color",
+  "prioridad": "P0",
+  "descripcionSeo": "Genera CSS para degradados lineales y radiales con dos colores HEX configurables.",
+  "palabrasClave": ["degradado", "gradiente", "css", "linear-gradient", "radial-gradient", "color"],
+  "entradas": [
+    { "nombre": "colorInicio", "tipo": "hexadecimal", "requerido": true },
+    { "nombre": "colorFin", "tipo": "hexadecimal", "requerido": true },
+    { "nombre": "tipo", "tipo": "opcion", "valores": ["lineal", "radial"] },
+    { "nombre": "direccion", "tipo": "opcion", "valores": ["0deg", "45deg", "90deg", "135deg", "180deg", "225deg", "270deg", "315deg"] }
+  ],
+  "salidas": [{ "nombre": "css", "tipo": "declaracion CSS" }],
+  "errores": [
+    { "codigo": "COLOR_INVALIDO", "mensaje": "Los colores deben ser valores HEX de 3 o 6 dígitos." },
+    { "codigo": "DEGRADADO_TIPO", "mensaje": "El tipo de degradado {tipo} no está admitido." },
+    { "codigo": "DEGRADADO_DIRECCION", "mensaje": "La dirección {direccion} no está admitida." }
+  ],
+  "criteriosAceptacion": [
+    "Genera CSS para degradados lineales y radiales",
+    "Permite cambiar la dirección del degradado lineal",
+    "Normaliza los colores HEX a mayúsculas",
+    "Muestra un error comprensible para colores, tipos o direcciones no válidos"
+  ],
+  "apisNativas": []
+}

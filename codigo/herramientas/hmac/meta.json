@@ -1,0 +1,32 @@
+{
+  "id": "hmac",
+  "requerimientos": ["DEV-21", "RF-C1", "RF-C3", "RF-C4"],
+  "nombre": "Generador HMAC",
+  "perfil": ["dev"],
+  "categoria": "generacion",
+  "prioridad": "P1",
+  "descripcionSeo": "Calcula firmas HMAC-SHA con Web Crypto y muestra el resultado hexadecimal y Base64 sin guardar la clave.",
+  "palabrasClave": ["hmac", "sha-1", "sha-256", "sha-384", "sha-512", "firma", "clave", "rfc 4231"],
+  "entradas": [
+    { "nombre": "mensaje", "tipo": "texto", "requerido": true },
+    { "nombre": "clave", "tipo": "secreto", "requerido": true },
+    { "nombre": "algoritmo", "tipo": "opcion", "valores": ["SHA-256", "SHA-384", "SHA-512", "SHA-1"] }
+  ],
+  "salidas": [
+    { "nombre": "hexadecimal", "tipo": "texto" },
+    { "nombre": "base64", "tipo": "texto" }
+  ],
+  "errores": [
+    { "codigo": "HMAC_CLAVE", "mensaje": "Escribe una clave para calcular la firma HMAC." },
+    { "codigo": "HMAC_ALGORITMO", "mensaje": "El algoritmo {algoritmo} no está admitido." },
+    { "codigo": "HMAC_DATOS", "mensaje": "El mensaje y la clave deben ser texto o bytes." },
+    { "codigo": "HMAC_CRIPTO", "mensaje": "Tu navegador no admite el cálculo HMAC solicitado." }
+  ],
+  "criteriosAceptacion": [
+    "Calcula HMAC con SHA-1, SHA-256, SHA-384 o SHA-512 usando Web Crypto",
+    "Muestra la firma en hexadecimal y Base64",
+    "Coincide con los vectores de prueba de RFC 4231",
+    "No guarda ni envía el mensaje o la clave"
+  ],
+  "apisNativas": ["TextEncoder", "Crypto.subtle.importKey", "Crypto.subtle.sign"]
+}

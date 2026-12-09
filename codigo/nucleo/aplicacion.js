@@ -17,9 +17,12 @@ import { iniciarCargador, ocultarCargador, mostrarCargador } from '../componente
 const contenido = document.querySelector('#contenido');
 let ultimaHerramienta = null;
 let primeraPintura = true;
+let elementoActual = null;
 
 function pintar(hijo, titulo) {
+  elementoActual?.alDestruir?.();
   contenido.replaceChildren(hijo);
+  elementoActual = hijo;
   document.title = titulo;
 }
 
@@ -32,14 +35,16 @@ function enfocarTitulo() {
 
 async function abrirHerramienta(id) {
   const herramienta = obtenerHerramienta(id);
+  const clave = herramienta?.id ?? id;
+  const ruta = herramienta?.ruta ?? clave;
   mostrarCargador();
   try {
-    const { crearVista } = await import(`../herramientas/${id}/vista.js`);
+    const { crearVista } = await import(`../herramientas/${clave}/vista.js`);
     // Una vista puede ser asíncrona, por ejemplo si espera sus estilos propios.
     const vista = await crearVista(herramienta);
-    pintar(vista, `${t(`herramientas.${id}.nombre`)} | ${t('aplicacion.nombre')}`);
-    registrarReciente(id);
-    ultimaHerramienta = id;
+    pintar(vista, `${t(`herramientas.${clave}.nombre`)} | ${t('aplicacion.nombre')}`);
+    registrarReciente(clave);
+    ultimaHerramienta = ruta;
   } finally {
     ocultarCargador();
   }

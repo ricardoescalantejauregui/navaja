@@ -62,13 +62,14 @@ await escribir(
   }),
 );
 
-for (const { id } of manifiesto.herramientas) {
+for (const { id, ruta: rutaManifiesto } of manifiesto.herramientas) {
   const herramienta = textos.herramientas[id];
-  const ruta = `/${id}/`;
+  const segmento = rutaManifiesto ?? id;
+  const ruta = `/${segmento}/`;
   const uso = herramienta.uso.map((frase) => `<p>${escaparHtml(frase)}</p>`).join('');
   rutas.push(ruta);
   await escribir(
-    join(id, 'index.html'),
+    join(segmento, 'index.html'),
     crearPagina(plantilla, {
       ruta,
       titulo: `${herramienta.nombre} | ${marca}`,

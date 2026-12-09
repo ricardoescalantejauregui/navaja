@@ -1,0 +1,36 @@
+{
+  "id": "contrasenas",
+  "requerimientos": ["DEV-23", "RF-C1", "RF-C3", "RF-C4", "RF-C5"],
+  "nombre": "Generador de contraseñas",
+  "perfil": ["dev"],
+  "categoria": "generacion",
+  "prioridad": "P0",
+  "descripcionSeo": "Genera contraseñas seguras de 8 a 128 caracteres con minúsculas, mayúsculas, números y símbolos.",
+  "palabrasClave": ["contrasena", "password", "generador", "seguridad", "aleatorio", "entropia"],
+  "entradas": [
+    { "nombre": "longitud", "tipo": "numero", "minimo": 8, "maximo": 128 },
+    { "nombre": "minusculas", "tipo": "booleano" },
+    { "nombre": "mayusculas", "tipo": "booleano" },
+    { "nombre": "numeros", "tipo": "booleano" },
+    { "nombre": "simbolos", "tipo": "booleano" }
+  ],
+  "salidas": [
+    { "nombre": "contrasena", "tipo": "texto" },
+    { "nombre": "entropia", "tipo": "numero", "unidad": "bits" }
+  ],
+  "errores": [
+    { "codigo": "LONGITUD_INVALIDA", "mensaje": "La longitud debe ser un entero entre 8 y 128." },
+    { "codigo": "TIPOS_REQUERIDOS", "mensaje": "Selecciona al menos un tipo de carácter." },
+    { "codigo": "TIPO_NO_ADMITIDO", "mensaje": "El tipo de carácter {tipo} no está admitido." },
+    { "codigo": "CRIPTO_NO_DISPONIBLE", "mensaje": "Tu navegador no admite la generación aleatoria segura necesaria." }
+  ],
+  "limites": { "longitudMinima": 8, "longitudMaxima": 128 },
+  "criteriosAceptacion": [
+    "Genera contraseñas con una longitud entera de 8 a 128 caracteres",
+    "Permite combinar minúsculas, mayúsculas, números y símbolos y garantiza un carácter de cada tipo seleccionado",
+    "Calcula la entropía teórica en bits a partir de la longitud y el conjunto de caracteres",
+    "Usa crypto.getRandomValues sin recurrir a Math.random",
+    "No guarda ni envía la contraseña generada"
+  ],
+  "apisNativas": ["Crypto.getRandomValues"]
+}

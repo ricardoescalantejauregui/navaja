@@ -1,0 +1,20 @@
+/* SPDX-License-Identifier: AGPL-3.0-only */
+.compresor-imagen__salida {
+  display: grid;
+  justify-items: start;
+  gap: var(--espacio-2);
+  padding: 0 var(--espacio-3) var(--espacio-3);
+}
+
+.compresor-imagen__vista {
+  display: block;
+  max-width: 100%;
+  max-height: 48rem;
+  border: 1px solid var(--color-resultado-division);
+  border-radius: var(--radio-control);
+}
+
+.compresor-imagen__resumen {
+  color: var(--color-resultado-texto);
+  font-size: var(--texto-pequeno);
+}

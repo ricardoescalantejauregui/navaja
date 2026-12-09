@@ -135,6 +135,532 @@
     }
   },
   "herramientas": {
+    "escala-tipografica": {
+      "nombre": "Escala tipográfica",
+      "descripcion": "Genera tamaños para h1–h6, cuerpo y pequeño en rem y px, con vista previa editable y exportación CSS.",
+      "uso": [
+        "Escribe una base entre 8 y 32 píxeles y elige un ratio tipográfico.",
+        "La escala genera h1–h6, cuerpo y pequeño; puedes editar el texto de muestra para revisar cada tamaño.",
+        "Los valores se muestran en rem y px suponiendo que 1 rem equivale a 10 píxeles, y puedes descargar el CSS."
+      ],
+      "etiquetaEntrada": "Tamaño base en píxeles",
+      "ejemplo": "16",
+      "textoMuestraInicial": "Aa Bb 123",
+      "etiquetaVistaPrevia": "Vista previa de escala tipográfica",
+      "archivoCss": "escala-tipografica.css",
+      "campos": {
+        "textoMuestra": { "etiqueta": "Texto de muestra (editable)" }
+      },
+      "pasos": {
+        "pequeno": "Pequeño",
+        "cuerpo": "Cuerpo",
+        "h6": "Título h6",
+        "h5": "Título h5",
+        "h4": "Título h4",
+        "h3": "Título h3",
+        "h2": "Título h2",
+        "h1": "Título h1"
+      },
+      "opciones": {
+        "ratio": { "etiqueta": "Ratio modular", "1.125": "Segunda mayor (1.125)", "1.2": "Tercera menor (1.2)", "1.25": "Tercera mayor (1.25)", "1.333": "Cuarta justa (1.333)", "1.5": "Quinta justa (1.5)", "1.618": "Proporción áurea (1.618)" }
+      },
+      "errores": {
+        "BASE_INVALIDA": "La base debe ser un entero entre 8 y 32 píxeles.",
+        "RATIO_NO_ADMITIDO": "El ratio {ratio} no está admitido."
+      }
+    },
+    "probador-fuentes-locales": {
+      "nombre": "Probador de fuentes locales",
+      "descripcion": "Previsualiza una fuente WOFF, WOFF2, TTF u OTF elegida desde tu equipo con texto editable.",
+      "uso": [
+        "Carga una fuente local compatible y escribe un texto de muestra de hasta 5000 caracteres.",
+        "La fuente se carga en este navegador para dibujar la vista previa; no se envía ni se guarda.",
+        "Al quitar el archivo o cerrar la herramienta, la fuente deja de estar disponible en la página."
+      ],
+      "etiquetaEntrada": "Archivo de fuente",
+      "textoMuestraInicial": "Aa Bb 123: tipografía local",
+      "etiquetaVistaPrevia": "Vista previa de fuente local",
+      "campos": {
+        "textoMuestra": { "etiqueta": "Texto de muestra (editable)" }
+      },
+      "errores": {
+        "FUENTE_API_NO_DISPONIBLE": "Tu navegador no admite la carga local de fuentes.",
+        "FUENTE_ARCHIVO_INVALIDO": "El archivo de fuente no es válido o no se puede cargar.",
+        "FUENTE_MUESTRA_INVALIDA": "El texto de muestra debe tener entre 1 y 5000 caracteres."
+      }
+    },
+    "escala-tonos": {
+      "nombre": "Escala de tonos",
+      "descripcion": "Genera nueve tonos HEX desde oscuro hasta claro, manteniendo el color base en el centro.",
+      "uso": [
+        "Escribe un color base en formato HEX de 3 o 6 dígitos.",
+        "La escala genera cuatro tonos oscuros, el color base y cuatro tonos claros.",
+        "El tono y la saturación se mantienen; solo varía la luminosidad."
+      ],
+      "etiquetaEntrada": "Color base HEX",
+      "ejemplo": "#FF0000",
+      "color": "Tono {numero}: {color}",
+      "errores": {
+        "COLOR_INVALIDO": "Escribe un color HEX de 3 o 6 dígitos."
+      }
+    },
+    "redimensionar-imagen": {
+      "nombre": "Redimensionar y recortar imágenes",
+      "descripcion": "Redimensiona o recorta imágenes al centro con ancho y alto objetivo configurables.",
+      "uso": [
+        "Selecciona una imagen e indica el ancho y alto de salida.",
+        "Redimensionar ajusta toda la imagen; recortar centra el área para adaptarse a la proporción objetivo.",
+        "El resultado se genera en PNG y se procesa localmente."
+      ],
+      "opciones": {
+        "modo": { "etiqueta": "Operación", "redimensionar": "Redimensionar", "recortar": "Recortar al centro" }
+      },
+      "campos": {
+        "ancho": { "etiqueta": "Ancho destino (px)" },
+        "alto": { "etiqueta": "Alto destino (px)" }
+      },
+      "etiquetaVistaPrevia": "Vista previa de la imagen ajustada",
+      "descargar": "Descargar PNG",
+      "resumen": "Resultado: {ancho} × {alto} píxeles · {tamano}",
+      "errores": {
+        "IMAGEN_ARCHIVO_INVALIDO": "No se pudo leer la imagen seleccionada.",
+        "IMAGEN_DIMENSIONES_EXCESIVAS": "La imagen supera el límite de 40 megapíxeles.",
+        "DIMENSIONES_DESTINO_INVALIDAS": "El ancho y el alto deben ser enteros entre 1 y 8192 píxeles.",
+        "IMAGEN_FORMATO_NO_DISPONIBLE": "Tu navegador no admite el procesamiento de imágenes necesario.",
+        "IMAGEN_WORKER": "No se pudo procesar la imagen localmente.",
+        "IMAGEN_MODO": "El modo {modo} no está admitido."
+      }
+    },
+    "compresor-imagen": {
+      "nombre": "Compresor de imágenes",
+      "descripcion": "Comprime imágenes a JPEG o WebP con calidad configurable y compara el tamaño antes y después.",
+      "uso": [
+        "Selecciona una imagen, el formato de salida y la calidad de compresión.",
+        "La vista muestra dimensiones, tamaño original, tamaño comprimido y reducción porcentual.",
+        "Si el formato comprimido aumenta el tamaño, se indica con un porcentaje negativo."
+      ],
+      "etiquetaEntrada": "Imagen de origen",
+      "etiquetaVistaPrevia": "Vista previa de la imagen comprimida",
+      "descargar": "Descargar imagen comprimida",
+      "resumen": "Original: {antes} · Comprimido: {despues} · Reducción: {porcentaje} % · {ancho} × {alto} px",
+      "opciones": {
+        "formato": { "etiqueta": "Formato", "webp": "WebP", "jpeg": "JPEG" },
+        "calidad": { "etiqueta": "Calidad", "0.1": "10 %", "0.3": "30 %", "0.5": "50 %", "0.7": "70 %", "0.9": "90 %" }
+      },
+      "errores": {
+        "IMAGEN_ARCHIVO_INVALIDO": "No se pudo leer la imagen seleccionada.",
+        "IMAGEN_DIMENSIONES_EXCESIVAS": "La imagen supera el límite de 40 megapíxeles.",
+        "IMAGEN_FORMATO_NO_DISPONIBLE": "El navegador no admite el formato de imagen solicitado.",
+        "IMAGEN_OPCIONES": "El formato o la calidad no están admitidos.",
+        "IMAGEN_TIEMPO_AGOTADO": "La conversión tardó demasiado y se detuvo.",
+        "IMAGEN_WORKER": "No se pudo comprimir la imagen localmente.",
+        "IMAGEN_TAMANOS_INVALIDOS": "Los tamaños de imagen no son válidos."
+      }
+    },
+    "convertidor-imagen": {
+      "nombre": "Convertidor de imágenes",
+      "descripcion": "Convierte imágenes locales a PNG, JPEG o WebP con calidad configurable.",
+      "uso": [
+        "Selecciona una imagen y elige el formato de salida.",
+        "JPEG y WebP permiten ajustar la calidad; PNG conserva la calidad sin pérdida.",
+        "La conversión se procesa localmente y puedes descargar el resultado."
+      ],
+      "etiquetaEntrada": "Imagen de origen",
+      "etiquetaVistaPrevia": "Vista previa de la imagen convertida",
+      "descargar": "Descargar imagen",
+      "resumen": "{ancho} × {alto} píxeles · {tamano}",
+      "opciones": {
+        "formato": { "etiqueta": "Formato de salida", "png": "PNG", "jpeg": "JPEG", "webp": "WebP" },
+        "calidad": { "etiqueta": "Calidad", "0.1": "10 %", "0.3": "30 %", "0.5": "50 %", "0.7": "70 %", "0.9": "90 %", "1": "100 %" }
+      },
+      "errores": {
+        "IMAGEN_ARCHIVO_INVALIDO": "No se pudo leer la imagen seleccionada.",
+        "IMAGEN_DIMENSIONES_EXCESIVAS": "La imagen supera el límite de 40 megapíxeles.",
+        "IMAGEN_FORMATO_NO_DISPONIBLE": "El navegador no admite el formato de imagen solicitado.",
+        "IMAGEN_OPCIONES": "El formato o la calidad no están admitidos.",
+        "IMAGEN_TIEMPO_AGOTADO": "La conversión tardó demasiado y se detuvo.",
+        "IMAGEN_WORKER": "No se pudo convertir la imagen localmente."
+      }
+    },
+    "paleta-imagen": {
+      "nombre": "Paleta desde imagen",
+      "descripcion": "Extrae colores dominantes de una imagen local y genera una paleta HEX.",
+      "uso": [
+        "Selecciona una imagen de hasta 10 MB y elige cuántos colores quieres extraer.",
+        "La imagen se reduce a una muestra de hasta 128 × 128 píxeles y se analiza en un Web Worker cuando está disponible; si no, usa un canvas local.",
+        "Los píxeles transparentes se ignoran; la imagen no se envía a ningún servidor."
+      ],
+      "etiquetaEntrada": "Imagen de origen",
+      "etiquetaImagen": "Muestra de colores extraídos",
+      "color": "Color {numero}: {color}",
+      "opciones": {
+        "cantidad": { "etiqueta": "Cantidad de colores", "3": "3 colores", "5": "5 colores", "8": "8 colores", "10": "10 colores" }
+      },
+      "errores": {
+        "PALETA_CANTIDAD": "La cantidad debe ser un entero entre 1 y 10.",
+        "PALETA_DATOS_INVALIDOS": "Los píxeles de la imagen no tienen un formato válido.",
+        "PALETA_SIN_COLORES": "No se encontraron colores opacos en la imagen.",
+        "PALETA_IMAGEN_INVALIDA": "No se pudo decodificar la imagen seleccionada.",
+        "PALETA_NO_DISPONIBLE": "Tu navegador no admite el procesamiento de imágenes necesario.",
+        "PALETA_WORKER": "No se pudo procesar la imagen localmente."
+      }
+    },
+    "cuentagotas": {
+      "nombre": "Cuentagotas de pantalla",
+      "descripcion": "Selecciona un color visible en la pantalla con EyeDropper y obtén su valor HEX.",
+      "uso": [
+        "Pulsa el botón para activar el selector de color del navegador y elige un punto de la pantalla.",
+        "El color se muestra en hexadecimal y puedes editarlo manualmente en la entrada.",
+        "La selección ocurre localmente; si el selector no está disponible o se cancela, verás un aviso."
+      ],
+      "etiquetaEntrada": "Color HEX",
+      "ejemplo": "#FFFFFF",
+      "boton": "Tomar color de la pantalla",
+      "errores": {
+        "CUENTAGOTAS_NO_DISPONIBLE": "Tu navegador no admite el cuentagotas de pantalla.",
+        "CUENTAGOTAS_CANCELADO": "Se canceló la selección de color.",
+        "CUENTAGOTAS_ERROR": "No se pudo seleccionar el color de pantalla.",
+        "COLOR_INVALIDO": "El navegador devolvió un valor HEX inválido."
+      }
+    },
+    "editor-bezier": {
+      "nombre": "Editor cubic-bezier",
+      "descripcion": "Edita los puntos de control de una curva de transición, visualízala y copia la función CSS.",
+      "uso": [
+        "Ajusta x1 y x2 entre 0 y 1, y y1 e y2 entre -2 y 2.",
+        "Los valores de Y fuera de 0 y 1 crean sobreimpulso y se muestran en el rango de la gráfica.",
+        "Copia la función cubic-bezier() para usarla en transition-timing-function o animation-timing-function."
+      ],
+      "campos": {
+        "x1": { "etiqueta": "Punto x1" },
+        "y1": { "etiqueta": "Punto y1" },
+        "x2": { "etiqueta": "Punto x2" },
+        "y2": { "etiqueta": "Punto y2" }
+      },
+      "etiquetaCurva": "Curva cubic-bezier",
+      "errores": {
+        "BEZIER_X_INVALIDA": "Los puntos X deben estar entre 0 y 1.",
+        "BEZIER_Y_INVALIDA": "Los puntos Y deben estar entre -2 y 2."
+      }
+    },
+    "generador-degradados": {
+      "nombre": "Generador de degradados",
+      "descripcion": "Genera CSS para degradados lineales y radiales con dos colores HEX configurables.",
+      "uso": [
+        "Escribe los colores HEX inicial y final y elige el tipo de degradado.",
+        "Los degradados lineales permiten seleccionar el ángulo; los radiales se centran en círculo.",
+        "Copia la declaración CSS del resultado para usarla en tus estilos."
+      ],
+      "campos": {
+        "colorInicio": { "etiqueta": "Color inicial" },
+        "colorFin": { "etiqueta": "Color final" }
+      },
+      "opciones": {
+        "tipo": { "etiqueta": "Tipo de degradado", "lineal": "Lineal", "radial": "Radial" },
+        "direccion": { "etiqueta": "Dirección", "0deg": "0°", "45deg": "45°", "90deg": "90°", "135deg": "135°", "180deg": "180°", "225deg": "225°", "270deg": "270°", "315deg": "315°" }
+      },
+      "errores": {
+        "COLOR_INVALIDO": "Los colores deben ser valores HEX de 3 o 6 dígitos.",
+        "DEGRADADO_TIPO": "El tipo de degradado {tipo} no está admitido.",
+        "DEGRADADO_DIRECCION": "La dirección {direccion} no está admitida."
+      }
+    },
+    "mezclador-colores": {
+      "nombre": "Mezclador de colores",
+      "descripcion": "Mezcla dos colores HEX con proporción configurable en RGB o HSL.",
+      "uso": [
+        "Escribe los dos colores HEX y el porcentaje que aportará el primero.",
+        "En RGB se interpolan los canales; en HSL se interpola el tono por el camino circular más corto.",
+        "El resultado se entrega como un color HEX de seis dígitos."
+      ],
+      "campos": {
+        "colorA": { "etiqueta": "Primer color" },
+        "colorB": { "etiqueta": "Segundo color" }
+      },
+      "opciones": {
+        "proporcion": { "etiqueta": "Proporción del primer color", "0": "0 %", "25": "25 %", "50": "50 %", "75": "75 %", "100": "100 %" },
+        "modelo": { "etiqueta": "Modelo de mezcla", "rgb": "RGB", "hsl": "HSL" }
+      },
+      "resultado": "Color mezclado: {color}",
+      "errores": {
+        "COLOR_INVALIDO": "Los colores deben ser valores HEX de 3 o 6 dígitos.",
+        "PROPORCION_INVALIDA": "La proporción debe ser un número entre 0 y 100.",
+        "MODELO_NO_ADMITIDO": "El modelo {modelo} no está admitido."
+      }
+    },
+    "clamp-fluido": {
+      "nombre": "Generador clamp() fluido",
+      "descripcion": "Genera CSS clamp() fluido entre tamaños de texto y anchos de viewport configurables.",
+      "uso": [
+        "Indica los tamaños mínimo y máximo en píxeles, así como el rango de ancho del viewport.",
+        "El cálculo asume una raíz de 10 píxeles y genera valores rem y vw.",
+        "Copia la expresión clamp() y pégala en tus estilos CSS."
+      ],
+      "etiquetaEntrada": "Tamaño mínimo (px)",
+      "ejemplo": "16",
+      "campos": {
+        "tamanoMaximo": { "etiqueta": "Tamaño máximo (px)" },
+        "anchoMinimo": { "etiqueta": "Viewport mínimo (px)" },
+        "anchoMaximo": { "etiqueta": "Viewport máximo (px)" }
+      },
+      "errores": {
+        "CLAMP_PARAMETRO_INVALIDO": "Los tamaños deben estar entre 1 y 100 píxeles y los viewports entre 100 y 10000 píxeles.",
+        "CLAMP_RANGO_INVALIDO": "El tamaño y ancho máximos deben ser mayores que los mínimos."
+      }
+    },
+    "escala-espaciado": {
+      "nombre": "Escala de espaciado",
+      "descripcion": "Genera una escala de espacios en rem y píxeles desde una unidad base configurable.",
+      "uso": [
+        "Escribe una unidad base entre 1 y 32 píxeles.",
+        "La escala genera pasos desde micro hasta máximo mediante factores predefinidos.",
+        "Copia las custom properties CSS para usarlas en márgenes, rellenos y separaciones."
+      ],
+      "etiquetaEntrada": "Unidad base (px)",
+      "ejemplo": "4",
+      "errores": {
+        "ESPACIADO_BASE_INVALIDA": "La base debe ser un número entre 1 y 32 píxeles."
+      }
+    },
+    "radius-formas": {
+      "nombre": "Border-radius y formas",
+      "descripcion": "Genera CSS border-radius para radios personalizados, círculos y formas tipo píldora.",
+      "uso": [
+        "Elige una forma predefinida o personaliza el radio de cada esquina.",
+        "Los radios personalizados se expresan en rem y admiten valores entre 0 y 50.",
+        "La forma circular usa aspect-ratio: 1 y border-radius: 50%."
+      ],
+      "opciones": {
+        "tipo": { "etiqueta": "Forma", "rectangulo": "Rectángulo", "personalizado": "Personalizado", "pildora": "Píldora", "circulo": "Círculo" }
+      },
+      "campos": {
+        "arribaIzquierda": { "etiqueta": "Esquina superior izquierda (rem)" },
+        "arribaDerecha": { "etiqueta": "Esquina superior derecha (rem)" },
+        "abajoDerecha": { "etiqueta": "Esquina inferior derecha (rem)" },
+        "abajoIzquierda": { "etiqueta": "Esquina inferior izquierda (rem)" }
+      },
+      "errores": {
+        "RADIO_TIPO": "La forma {tipo} no está admitida.",
+        "RADIO_ESQUINAS": "Cada radio debe ser un número entre 0 y 50 rem."
+      }
+    },
+    "glassmorphism": {
+      "nombre": "Generador de glassmorphism",
+      "descripcion": "Genera CSS de glassmorphism con color, opacidad, desenfoque y borde configurables.",
+      "uso": [
+        "Ajusta el color del fondo, la opacidad, el desenfoque y la transparencia del borde.",
+        "El resultado incluye backdrop-filter y su prefijo de compatibilidad para WebKit.",
+        "Copia las declaraciones CSS y aplícalas a un elemento con fondo visible detrás."
+      ],
+      "campos": {
+        "color": { "etiqueta": "Color HEX" },
+        "opacidad": { "etiqueta": "Opacidad del fondo (0–100)" },
+        "desenfoque": { "etiqueta": "Desenfoque (0–40 px)" },
+        "opacidadBorde": { "etiqueta": "Opacidad del borde (0–100)" }
+      },
+      "errores": {
+        "GLASS_COLOR": "El color debe ser un HEX de 3 o 6 dígitos.",
+        "GLASS_PARAMETROS": "La opacidad debe estar entre 0 y 100 y el desenfoque entre 0 y 40 píxeles."
+      }
+    },
+    "generador-sombras": {
+      "nombre": "Generador de sombras",
+      "descripcion": "Genera CSS box-shadow con desplazamiento, desenfoque, expansión, color, opacidad e inset configurables.",
+      "uso": [
+        "Ajusta los desplazamientos X/Y, el desenfoque y la expansión en píxeles.",
+        "Elige un color HEX, una opacidad de 0 a 100 y si la sombra será interior o exterior.",
+        "Copia la declaración box-shadow generada para usarla en CSS."
+      ],
+      "campos": {
+        "desplazamientoX": { "etiqueta": "Desplazamiento X (px)" },
+        "desplazamientoY": { "etiqueta": "Desplazamiento Y (px)" },
+        "desenfoque": { "etiqueta": "Desenfoque (px)" },
+        "expansion": { "etiqueta": "Expansión (px)" },
+        "color": { "etiqueta": "Color HEX" },
+        "opacidad": { "etiqueta": "Opacidad (0–100)" }
+      },
+      "opciones": {
+        "modo": { "etiqueta": "Tipo de sombra", "exterior": "Exterior", "interior": "Interior (inset)" }
+      },
+      "errores": {
+        "SOMBRA_DIMENSIONES": "Uno o más valores de sombra están fuera del rango permitido.",
+        "SOMBRA_COLOR": "El color de sombra debe ser un HEX de 3 o 6 dígitos."
+      }
+    },
+    "playground-flexbox": {
+      "nombre": "Playground Flexbox",
+      "descripcion": "Explora flex-direction, justify-content, align-items, flex-wrap y gap con un preview y CSS copiable.",
+      "uso": [
+        "Cambia las propiedades para actualizar el preview y el CSS generado.",
+        "Prueba direcciones, distribución, alineación, envoltura y separación con distintos números de elementos.",
+        "La vista se construye con clases CSS predefinidas y no aplica estilos inline."
+      ],
+      "etiquetaEntrada": "Opciones Flexbox",
+      "campos": {
+        "separacion": { "etiqueta": "Separación (rem)" }
+      },
+      "opciones": {
+        "direccion": { "etiqueta": "Dirección", "row": "Fila", "row-reverse": "Fila inversa", "column": "Columna", "column-reverse": "Columna inversa" },
+        "justificacion": { "etiqueta": "Justificación", "flex-start": "Inicio", "center": "Centro", "flex-end": "Final", "space-between": "Espacio entre", "space-around": "Espacio alrededor", "space-evenly": "Espacio uniforme" },
+        "alineacion": { "etiqueta": "Alineación", "stretch": "Estirar", "flex-start": "Inicio", "center": "Centro", "flex-end": "Final", "baseline": "Línea base" },
+        "envoltura": { "etiqueta": "Envoltura", "nowrap": "Sin ajuste", "wrap": "Ajustar", "wrap-reverse": "Ajuste inverso" },
+        "cantidadElementos": { "etiqueta": "Elementos", "3": "3 elementos", "5": "5 elementos", "8": "8 elementos" }
+      },
+      "etiquetaVistaPrevia": "Vista previa de Flexbox",
+      "errores": {
+        "FLEXBOX_CONFIGURACION": "Una o más opciones de Flexbox no están admitidas.",
+        "FLEXBOX_SEPARACION": "La separación debe ser 0, 0.5, 1, 1.5 o 2 rem."
+      }
+    },
+    "relacion-aspecto": {
+      "nombre": "Calculadora de relación de aspecto",
+      "descripcion": "Calcula la relación de aspecto simplificada y el factor decimal desde el ancho y alto de un elemento.",
+      "uso": [
+        "Escribe el ancho y el alto en píxeles para obtener la proporción reducida.",
+        "El factor decimal se redondea a cuatro cifras decimales.",
+        "Las dimensiones deben ser enteros positivos de hasta 100000 píxeles."
+      ],
+      "etiquetaEntrada": "Ancho (px)",
+      "ejemplo": "1920",
+      "campos": {
+        "alto": { "etiqueta": "Alto (px)" }
+      },
+      "resultado": "Proporción: {proporcion}\nFactor: {factor}",
+      "errores": {
+        "DIMENSIONES_INVALIDAS": "El ancho y el alto deben ser enteros entre 1 y 100000."
+      }
+    },
+    "generador-grid": {
+      "nombre": "Generador de grid CSS",
+      "descripcion": "Genera CSS Grid adaptable con columnas, filas, separación y unidad configurables.",
+      "uso": [
+        "Indica la cantidad de columnas y filas y el espacio entre ellas.",
+        "El CSS usa minmax(0, 1fr) para que cada columna pueda reducirse sin desbordar.",
+        "Elige rem o px para la separación."
+      ],
+      "etiquetaEntrada": "Columnas",
+      "ejemplo": "3",
+      "campos": {
+        "filas": { "etiqueta": "Filas" },
+        "separacion": { "etiqueta": "Separación" }
+      },
+      "opciones": {
+        "unidad": { "etiqueta": "Unidad de separación", "rem": "rem", "px": "px" }
+      },
+      "errores": {
+        "GRID_DIMENSIONES": "Columnas y filas deben ser enteros entre 1 y 12.",
+        "GRID_SEPARACION": "La separación debe estar entre 0 y 20.",
+        "GRID_UNIDAD": "La unidad {unidad} no está admitida."
+      }
+    },
+    "generador-patrones": {
+      "nombre": "Generador de patrones CSS",
+      "descripcion": "Genera patrones CSS repetibles de cuadrícula, puntos, tablero o rayas con colores y tamaño configurables.",
+      "uso": [
+        "Elige un tipo de patrón, sus colores y el tamaño de celda.",
+        "El resultado son declaraciones CSS para background-color, background-image y background-size.",
+        "Copia el CSS generado y aplícalo a un elemento de tu proyecto."
+      ],
+      "campos": {
+        "colorFondo": { "etiqueta": "Color de fondo" },
+        "colorAcento": { "etiqueta": "Color de acento" },
+        "tamano": { "etiqueta": "Tamaño de celda (px)" }
+      },
+      "opciones": {
+        "tipo": { "etiqueta": "Tipo de patrón", "cuadricula": "Cuadrícula", "puntos": "Puntos", "tablero": "Tablero", "rayas": "Rayas" }
+      },
+      "errores": {
+        "PATRON_TIPO": "El tipo de patrón {tipo} no está admitido.",
+        "PATRON_COLOR": "Los colores deben ser valores HEX de 3 o 6 dígitos.",
+        "PATRON_TAMANO": "El tamaño de celda debe ser un entero entre 2 y 100 píxeles."
+      }
+    },
+    "generador-paletas": {
+      "nombre": "Generador de paletas",
+      "descripcion": "Genera combinaciones de color armónicas desde una base HEX.",
+      "uso": [
+        "Escribe un color base en formato HEX y elige una armonía.",
+        "Las paletas se calculan de forma determinista en HSL; la opción monocromática varía la luminosidad.",
+        "Copia la lista de colores HEX para usarla en tus diseños."
+      ],
+      "etiquetaEntrada": "Color base HEX",
+      "ejemplo": "#FF0000",
+      "color": "Color {numero}: {color}",
+      "opciones": {
+        "armonia": {
+          "etiqueta": "Armonía",
+          "complementaria": "Complementaria",
+          "analoga": "Análoga",
+          "triadica": "Triádica",
+          "tetradica": "Tetrádica",
+          "monocromatica": "Monocromática"
+        }
+      },
+      "errores": {
+        "COLOR_INVALIDO": "Escribe un color HEX de 3 o 6 dígitos.",
+        "ARMONIA_NO_ADMITIDA": "La armonía {armonia} no está admitida."
+      }
+    },
+    "mezclador-colores": {
+      "nombre": "Mezclador de colores",
+      "descripcion": "Mezcla dos colores HEX con proporción configurable en RGB o HSL.",
+      "uso": [
+        "Escribe los dos colores HEX y el porcentaje que aportará el primero.",
+        "En RGB se interpolan los canales; en HSL se interpola el tono por el camino circular más corto.",
+        "El resultado se entrega como un color HEX de seis dígitos."
+      ],
+      "campos": {
+        "colorA": { "etiqueta": "Primer color" },
+        "colorB": { "etiqueta": "Segundo color" }
+      },
+      "opciones": {
+        "proporcion": { "etiqueta": "Proporción del primer color", "0": "0 %", "25": "25 %", "50": "50 %", "75": "75 %", "100": "100 %" },
+        "modelo": { "etiqueta": "Modelo de mezcla", "rgb": "RGB", "hsl": "HSL" }
+      },
+      "resultado": "Color mezclado: {color}",
+      "errores": {
+        "COLOR_INVALIDO": "Los colores deben ser valores HEX de 3 o 6 dígitos.",
+        "PROPORCION_INVALIDA": "La proporción debe ser un número entre 0 y 100.",
+        "MODELO_NO_ADMITIDO": "El modelo {modelo} no está admitido."
+      }
+    },
+    "convertidor-color": {
+      "nombre": "Convertidor de color",
+      "descripcion": "Convierte colores CSS entre HEX, RGB, HSL, HWB, OKLCH y CMYK aproximado.",
+      "uso": [
+        "Escribe un color en cualquier formato CSS que admita este navegador.",
+        "El resultado incluye equivalencias HEX, RGB, HSL, HWB y OKLCH.",
+        "CMYK es una conversión matemática aproximada y no sustituye un perfil de impresión."
+      ],
+      "etiquetaEntrada": "Color CSS",
+      "ejemplo": "#FF0000",
+      "resultado": "HEX: {hexadecimal}\nRGB: {rgb}\nHSL: {hsl}\nHWB: {hwb}\nOKLCH: {oklch}\nCMYK aproximado: {cmyk}",
+      "errores": {
+        "COLOR_INVALIDO": "Escribe un color en un formato CSS válido.",
+        "COLOR_API_NO_DISPONIBLE": "Tu navegador no admite el análisis de colores CSS necesario.",
+        "COLOR_COMPONENTE_INVALIDO": "Los componentes RGB o alfa no están dentro del rango válido."
+      }
+    },
+    "verificador-contraste": {
+      "nombre": "Verificador de contraste",
+      "descripcion": "Calcula la relación de contraste entre dos colores y comprueba los criterios WCAG AA y AAA.",
+      "uso": [
+        "Escribe los colores de texto y fondo en hexadecimal de 3, 4, 6 u 8 dígitos.",
+        "Se calcula el contraste de los colores compuestos, incluido el alfa, sobre el fondo elegido.",
+        "AA requiere 4.5:1 para texto normal y 3:1 para texto grande; AAA requiere 7:1 y 4.5:1, respectivamente."
+      ],
+      "etiquetaEntrada": "Color de texto",
+      "ejemplo": "#000000",
+      "campos": {
+        "fondo": { "etiqueta": "Color de fondo" }
+      },
+      "resultado": "Relación de contraste: {relacion}:1\nAA texto normal: {aaNormal}\nAA texto grande: {aaGrande}\nAAA texto normal: {aaaNormal}\nAAA texto grande: {aaaGrande}",
+      "cumple": "Cumple",
+      "noCumple": "No cumple",
+      "errores": {
+        "COLOR_INVALIDO": "El color {campo} debe ser un hexadecimal válido de 3, 4, 6 u 8 dígitos."
+      }
+    },
     "formateador-json": {
       "nombre": "Formateador JSON",
       "descripcion": "Da formato, valida o minifica datos JSON.",
@@ -145,12 +671,289 @@
       ],
       "ejemplo": "{\"nombre\":\"Navaja\",\"herramientas\":14,\"local\":true,\"perfiles\":[\"dev\",\"uxui\"]}",
       "opciones": {
-        "accion": { "etiqueta": "Acción", "formatear": "Dar formato", "minificar": "Minificar" },
+        "accion": { "etiqueta": "Acción", "formatear": "Dar formato", "minificar": "Minificar", "arbol": "Vista de árbol" },
         "sangria": { "etiqueta": "Sangría", "2": "2 espacios", "4": "4 espacios", "tab": "Tabulador" }
       },
+      "raiz": "Raíz",
+      "tipoObjeto": "Objeto con {cantidad} propiedades",
+      "tipoArreglo": "Arreglo con {cantidad} elementos",
+      "valorNulo": "null",
+      "sinElementos": "Sin elementos.",
       "errores": {
         "JSON_INVALIDO": "JSON no válido en la línea {linea}, columna {columna}",
         "JSON_INVALIDO_SIN_POSICION": "JSON no válido. Revisa comas, comillas y llaves."
+      }
+    },
+    "validador-esquema-json": {
+      "nombre": "Validador JSON Schema",
+      "descripcion": "Valida datos JSON con el subconjunto de JSON Schema admitido y muestra las rutas de los errores.",
+      "uso": [
+        "Pega el JSON que quieres revisar y un esquema JSON Schema válido.",
+        "Se admiten type, required, properties, items, enum, minimum, maximum y pattern; las palabras clave desconocidas producen un error.",
+        "Los patrones se evalúan en un Web Worker que se detiene después de 500 ms."
+      ],
+      "etiquetaEntrada": "JSON para validar",
+      "ejemplo": "{\"nombre\":\"Ana\",\"edad\":30}",
+      "campos": {
+        "esquema": { "etiqueta": "Esquema JSON" }
+      },
+      "resultadoValido": "JSON válido: todos los datos cumplen el esquema.",
+      "resultadoInvalido": "JSON inválido: {cantidad} errores de validación.",
+      "erroresTruncados": "Se muestran los primeros 100 errores.",
+      "descargarErrores": "Descargar resultado JSON",
+      "archivoErrores": "validacion-json-schema.json",
+      "errores": {
+        "JSON_INVALIDO": "El texto no contiene un JSON válido.",
+        "ESQUEMA_JSON_INVALIDO": "El esquema no contiene un JSON válido.",
+        "ESQUEMA_INVALIDO": "La definición del esquema es inválida: {detalle}.",
+        "ESQUEMA_OBJETO_REQUERIDO": "El esquema en {ruta} debe ser un objeto JSON.",
+        "ESQUEMA_CLAVE_NO_ADMITIDA": "La palabra clave {clave} en {ruta} no está admitida.",
+        "ESQUEMA_PATRON_INVALIDO": "El patrón del esquema en {ruta} no es una expresión regular válida.",
+        "ESQUEMA_TIEMPO_AGOTADO": "La validación tardó más de 500 ms y se detuvo para proteger la página.",
+        "ESQUEMA_WORKER": "No se pudo iniciar el proceso aislado de validación.",
+        "TIPO_INCORRECTO": "Se esperaba {esperado}, pero se recibió {actual}.",
+        "PROPIEDAD_REQUERIDA": "Falta la propiedad requerida {propiedad}.",
+        "ENUM_NO_ADMITIDO": "El valor debe ser uno de: {valores}.",
+        "MINIMO": "El valor {valor} es menor que el mínimo {minimo}.",
+        "MAXIMO": "El valor {valor} es mayor que el máximo {maximo}.",
+        "PATRON_NO_COINCIDE": "El texto no coincide con el patrón {patron}."
+      }
+    },
+    "formateador-sql": {
+      "nombre": "Formateador SQL",
+      "descripcion": "Indenta consultas SQL y pone las palabras clave en mayúsculas sin alterar literales ni comentarios.",
+      "uso": [
+        "Pega una consulta SQL para separar sus cláusulas y ordenar listas y condiciones.",
+        "Las palabras clave reconocidas se ponen en mayúsculas; el contenido de cadenas, identificadores citados y comentarios se conserva.",
+        "La herramienta da formato al texto, pero no valida la sintaxis específica de cada motor SQL."
+      ],
+      "etiquetaEntrada": "Consulta SQL",
+      "ejemplo": "select id, nombre from clientes where activo = 1 and nombre = 'from  x' order by nombre;"
+    },
+    "formateador-xml": {
+      "nombre": "Formateador XML",
+      "descripcion": "Valida, indenta y minifica documentos XML en tu navegador.",
+      "uso": [
+        "Pega un documento XML válido y elige formatear o minificar.",
+        "El formateado usa dos espacios por nivel y conserva el contenido mixto y los espacios indicados con xml:space.",
+        "Los documentos con DOCTYPE no se admiten para evitar perder declaraciones y entidades."
+      ],
+      "etiquetaEntrada": "XML para procesar",
+      "ejemplo": "<?xml version=\"1.0\"?><biblioteca><libro id=\"1\">Ejemplo</libro><libro id=\"2\"/></biblioteca>",
+      "opciones": {
+        "accion": { "etiqueta": "Acción", "formatear": "Formatear", "minificar": "Minificar" }
+      },
+      "errores": {
+        "XML_INVALIDO": "El XML no es válido. Error de DOMParser: {detalle}",
+        "XML_DOCTYPE_NO_ADMITIDO": "Los documentos con DOCTYPE no se admiten para evitar perder declaraciones y entidades.",
+        "XML_ACCION_NO_ADMITIDA": "La acción {accion} no está admitida.",
+        "XML_NODO_NO_ADMITIDO": "El nodo XML de tipo {tipo} no está admitido."
+      }
+    },
+    "tabla-markdown": {
+      "nombre": "Generador de tablas Markdown",
+      "descripcion": "Convierte CSV o celdas separadas por tabuladores en una tabla Markdown con alineación por columna.",
+      "uso": [
+        "Pega un CSV con encabezados o filas separadas por tabuladores.",
+        "Para indicar alineación individual, añade después del encabezado una fila con left, center o right.",
+        "Las barras verticales y las barras inversas dentro de las celdas se escapan para conservar la tabla."
+      ],
+      "etiquetaEntrada": "CSV o celdas",
+      "ejemplo": "Nombre,Precio,Estado\nleft,right,center\nAna,12.50,Activo",
+      "opciones": {
+        "modo": { "etiqueta": "Entrada", "csv": "CSV", "tabuladores": "Celdas (tabuladores)" },
+        "alineacion": { "etiqueta": "Alineación", "automatica": "Por columna", "izquierda": "Izquierda", "centrada": "Centrada", "derecha": "Derecha" }
+      },
+      "errores": {
+        "CSV_COMILLAS": "El CSV contiene una celda con comillas sin cerrar.",
+        "TABLA_MODO": "El modo {modo} no está admitido.",
+        "TABLA_ALINEACION": "La alineación {alineacion} no está admitida."
+      }
+    },
+    "json-yaml": {
+      "nombre": "JSON ↔ YAML",
+      "descripcion": "Convierte datos entre JSON y YAML sin que salgan de tu navegador.",
+      "uso": [
+        "Elige el sentido de la conversión y pega, escribe o abre un archivo JSON, YAML o YML.",
+        "El resultado se actualiza mientras escribes y conserva mapas, listas, cadenas, números, booleanos y valores null.",
+        "Esta herramienta admite el YAML de uso común. Si encuentra etiquetas, anclas u otras características avanzadas, muestra un error en lugar de alterar los datos."
+      ],
+      "ejemplo": "{\"proyecto\":\"Navaja\",\"version\":1,\"perfiles\":[\"dev\",\"uxui\"],\"sinConexion\":true}",
+      "etiquetaEntrada": "Datos para convertir",
+      "archivoYaml": "resultado.yaml",
+      "archivoJson": "resultado.json",
+      "opciones": {
+        "conversion": {
+          "etiqueta": "Conversión",
+          "json-a-yaml": "JSON a YAML",
+          "yaml-a-json": "YAML a JSON"
+        }
+      },
+      "errores": {
+        "JSON_INVALIDO": "El JSON no es válido: {detalle}.",
+        "YAML_INVALIDO": "El YAML no es válido en la línea {linea}: {detalle}.",
+        "YAML_TIPO_NO_ADMITIDO": "El YAML contiene una característica no admitida en la línea {linea}."
+      }
+    },
+    "json-csv": {
+      "nombre": "JSON ↔ CSV",
+      "descripcion": "Convierte arreglos de objetos JSON a CSV y CSV a JSON con separador configurable.",
+      "uso": [
+        "Elige el sentido de conversión y el separador: coma, punto y coma o tabulador.",
+        "Al convertir a JSON, la primera fila del CSV se usa como encabezado y todos los valores se conservan como cadenas.",
+        "Las comillas dobles y los separadores dentro de una celda se escapan según las reglas CSV."
+      ],
+      "etiquetaEntrada": "Datos para convertir",
+      "ejemplo": "[{\"id\":1,\"nombre\":\"Ana\"},{\"id\":2,\"nombre\":\"Beto\"}]",
+      "opciones": {
+        "sentido": { "etiqueta": "Conversión", "json-csv": "JSON a CSV", "csv-json": "CSV a JSON" },
+        "separador": { "etiqueta": "Separador CSV", "coma": "Coma", "puntoComa": "Punto y coma", "tabulador": "Tabulador" }
+      },
+      "errores": {
+        "JSON_INVALIDO": "El texto no contiene un JSON válido.",
+        "JSON_ARREGLO_REQUERIDO": "La raíz JSON debe ser un arreglo de objetos.",
+        "CSV_INVALIDO": "El CSV contiene comillas o separadores mal formados.",
+        "CSV_ENCABEZADOS": "El CSV debe incluir una fila de encabezados.",
+        "CSV_ENCABEZADO_DUPLICADO": "La fila de encabezados contiene nombres de columna repetidos.",
+        "CSV_COLUMNAS": "Una fila CSV no tiene la misma cantidad de columnas que los encabezados.",
+        "CSV_SEPARADOR": "El separador CSV no está admitido.",
+        "JSON_CSV_SENTIDO": "El sentido de conversión {sentido} no está admitido."
+      }
+    },
+    "json-a-tipos": {
+      "nombre": "Convertidor de JSON a tipos",
+      "descripcion": "Genera interfaces TypeScript, clases C# y modelos Pydantic a partir de un objeto JSON.",
+      "uso": [
+        "Pega un objeto JSON válido y elige el lenguaje de destino.",
+        "Los objetos anidados y las listas generan modelos relacionados; las propiedades ausentes en algunos elementos se marcan como opcionales.",
+        "La raíz debe ser un objeto JSON. La conversión ocurre en tu navegador."
+      ],
+      "etiquetaEntrada": "JSON de entrada",
+      "ejemplo": "{\"usuario\":{\"nombre\":\"Ada\"},\"pedidos\":[{\"id\":1,\"nota\":\"urgente\"},{\"id\":2}]}",
+      "opciones": {
+        "formato": {
+          "etiqueta": "Lenguaje de destino",
+          "typescript": "TypeScript",
+          "csharp": "C#",
+          "pydantic": "Pydantic"
+        }
+      },
+      "errores": {
+        "JSON_INVALIDO": "El texto no contiene un JSON válido.",
+        "JSON_OBJETO_REQUERIDO": "El JSON raíz debe ser un objeto.",
+        "FORMATO_NO_ADMITIDO": "El formato {formato} no está admitido."
+      }
+    },
+    "jsonpath": {
+      "nombre": "Probador JSONPath",
+      "descripcion": "Consulta datos JSON con propiedades, arreglos, comodines, descenso recursivo y filtros simples.",
+      "uso": [
+        "Escribe el JSON y una expresión que comience con $.",
+        "Puedes seleccionar propiedades con punto o corchetes, índices, comodines y descenso recursivo.",
+        "Los filtros simples admiten igualdad sobre una propiedad directa, por ejemplo ?(@.activo == true)."
+      ],
+      "etiquetaEntrada": "Expresión JSONPath",
+      "ejemplo": "$.items[*].id",
+      "resumen": "Resultados encontrados: {cantidad}",
+      "campos": {
+        "json": { "etiqueta": "JSON de entrada" }
+      },
+      "errores": {
+        "JSON_INVALIDO": "El texto no contiene un JSON válido.",
+        "JSONPATH_EXPRESION_INVALIDA": "La expresión JSONPath no es válida.",
+        "JSONPATH_DEMASIADOS_RESULTADOS": "La expresión produjo más de 1000 resultados; limita la consulta."
+      }
+    },
+    "bases-numericas": {
+      "nombre": "Bases numéricas",
+      "descripcion": "Convierte enteros entre binario, octal, decimal y hexadecimal sin perder precisión.",
+      "uso": [
+        "Elige la base del número de entrada y escribe, pega o abre un entero.",
+        "La conversión usa BigInt, por lo que también conserva exactamente los enteros mayores que el rango seguro de JavaScript.",
+        "Puedes usar un signo negativo y letras mayúsculas o minúsculas para los dígitos hexadecimales."
+      ],
+      "ejemplo": "9007199254740993",
+      "etiquetaEntrada": "Número entero",
+      "archivo": "bases-numericas.txt",
+      "etiquetas": {
+        "binario": "Binario",
+        "octal": "Octal",
+        "decimal": "Decimal",
+        "hexadecimal": "Hexadecimal"
+      },
+      "opciones": {
+        "base": {
+          "etiqueta": "Base de entrada",
+          "2": "Binaria (base 2)",
+          "8": "Octal (base 8)",
+          "10": "Decimal (base 10)",
+          "16": "Hexadecimal (base 16)"
+        }
+      },
+      "errores": {
+        "NUMERO_REQUERIDO": "Escribe un número entero para convertir.",
+        "BASE_NO_ADMITIDA": "La base {base} no está admitida.",
+        "DIGITO_INVALIDO": "El carácter «{digito}» no es válido en base {base}."
+      }
+    },
+    "unidades-css": {
+      "nombre": "Unidades CSS",
+      "descripcion": "Convierte medidas entre px, rem, em, porcentaje, vw y vh con un contexto ajustable.",
+      "uso": [
+        "Escribe un valor, elige su unidad y ajusta el tamaño base que usarán rem, em y porcentaje.",
+        "El ancho y el alto del viewport determinan las equivalencias de vw y vh.",
+        "Los resultados se calculan al escribir y se redondean a un máximo de seis decimales."
+      ],
+      "archivo": "unidades-css.txt",
+      "campos": {
+        "valor": "Valor",
+        "unidad": "Unidad de entrada",
+        "tamanoBase": "Tamaño base (px)",
+        "anchoViewport": "Ancho del viewport (px)",
+        "altoViewport": "Alto del viewport (px)"
+      },
+      "unidades": {
+        "px": "px",
+        "rem": "rem",
+        "em": "em",
+        "porcentaje": "%",
+        "vw": "vw",
+        "vh": "vh"
+      },
+      "errores": {
+        "VALOR_INVALIDO": "Escribe un valor numérico válido.",
+        "UNIDAD_NO_ADMITIDA": "La unidad {unidad} no está admitida.",
+        "BASE_INVALIDA": "El tamaño base debe ser mayor que cero.",
+        "VIEWPORT_INVALIDO": "El ancho y el alto del viewport deben ser mayores que cero."
+      }
+    },
+    "curl-a-codigo": {
+      "nombre": "cURL a código",
+      "descripcion": "Convierte comandos cURL a fetch de JavaScript, requests de Python o HttpClient de C#.",
+      "uso": [
+        "Pega un comando cURL y elige el lenguaje o API de destino.",
+        "La conversión conserva la URL, el método, las cabeceras, el cuerpo y la autenticación básica.",
+        "El comando solo se analiza en tu navegador: no se ejecuta ni se envía la petición."
+      ],
+      "etiquetaEntrada": "Comando cURL",
+      "ejemplo": "curl 'https://api.ejemplo.test/notas' -X POST -H 'Content-Type: application/json' --data-raw '{\"titulo\":\"Prueba\"}'",
+      "archivo": "codigo-generado.txt",
+      "opciones": {
+        "destino": {
+          "etiqueta": "Convertir a",
+          "fetch": "fetch de JavaScript",
+          "python": "requests de Python",
+          "csharp": "HttpClient de C#"
+        }
+      },
+      "errores": {
+        "ENTRADA_VACIA": "Pega un comando cURL para convertirlo.",
+        "COMANDO_INVALIDO": "El comando debe comenzar con cURL y tener comillas completas.",
+        "URL_FALTANTE": "El comando cURL debe incluir una URL.",
+        "OPCION_NO_ADMITIDA": "La opción {opcion} todavía no está admitida.",
+        "CABECERA_INVALIDA": "La cabecera «{cabecera}» debe tener nombre y valor separados por dos puntos.",
+        "USUARIO_INVALIDO": "La autenticación -u debe incluir usuario y contraseña separados por dos puntos.",
+        "DESTINO_NO_ADMITIDO": "El destino {destino} no está admitido."
       }
     },
     "vista-previa-markdown": {
@@ -225,6 +1028,117 @@
         "ARCHIVO_BINARIO": "El archivo parece binario. Solo se pueden comparar archivos de texto."
       }
     },
+    "slug": {
+      "nombre": "Generador de slug",
+      "descripcion": "Convierte títulos y frases en slugs web legibles, sin acentos ni signos.",
+      "uso": [
+        "Escribe o pega el texto que quieras convertir en una dirección legible.",
+        "Las letras acentuadas se normalizan y los espacios o signos repetidos se convierten en un solo guion.",
+        "Si el texto no contiene letras ni números, el resultado queda vacío."
+      ],
+      "etiquetaEntrada": "Texto para convertir",
+      "ejemplo": "¡Hola, Mañana Ñu!"
+    },
+    "regex": {
+      "nombre": "Probador de regex",
+      "descripcion": "Prueba expresiones regulares con coincidencias resaltadas, grupos y vista previa del reemplazo.",
+      "uso": [
+        "Escribe un patrón, sus banderas y el texto que quieres probar; la bandera g está activa por defecto.",
+        "Cada coincidencia aparece resaltada y sus grupos se muestran junto con el reemplazo resultante.",
+        "El patrón se evalúa en un Web Worker que se detiene después de 500 ms para mantener la página disponible."
+      ],
+      "etiquetaEntrada": "Texto para probar",
+      "ejemplo": "abc-12 xy-3",
+      "campos": {
+        "patron": { "etiqueta": "Patrón" },
+        "banderas": { "etiqueta": "Banderas" },
+        "reemplazo": { "etiqueta": "Reemplazo" }
+      },
+      "etiquetaVista": "Texto original con coincidencias",
+      "etiquetaCoincidencias": "Coincidencias: {cantidad}",
+      "etiquetaReemplazo": "Resultado del reemplazo",
+      "coincidencia": "Coincidencia {numero}, posición {posicion}",
+      "coincidenciaVacia": "Coincidencia vacía",
+      "grupos": "Grupos: {valores}",
+      "grupoNumerado": "Grupo {numero}: {valor}",
+      "grupoNombrado": "{nombre}: {valor}",
+      "sinCaptura": "sin captura",
+      "sinGrupos": "Sin grupos de captura.",
+      "sinCoincidencias": "No se encontraron coincidencias.",
+      "textoVacio": "Sin contenido.",
+      "descargarReemplazo": "Descargar reemplazo",
+      "archivoReemplazo": "reemplazo.txt",
+      "errores": {
+        "REGEX_PATRON_REQUERIDO": "Escribe un patrón de expresión regular.",
+        "REGEX_INVALIDA": "La expresión regular no es válida: {detalle}",
+        "REGEX_TIEMPO_AGOTADO": "La expresión tardó más de 500 ms y se detuvo para proteger la página.",
+        "REGEX_WORKER": "No se pudo iniciar el proceso aislado para probar la expresión."
+      }
+    },
+    "comparar-listas": {
+      "nombre": "Comparador de listas",
+      "descripcion": "Compara dos listas para obtener unión, intersección, diferencias y duplicados.",
+      "uso": [
+        "Escribe un valor por línea en cada lista y elige qué resultado quieres obtener.",
+        "La unión y las diferencias conservan el orden de primera aparición y no repiten valores.",
+        "Activa las opciones para ignorar mayúsculas o espacios internos al comparar."
+      ],
+      "etiquetaEntrada": "Lista B",
+      "ejemplo": "pera\nuvas\nkiwi",
+      "resumen": "{operacion}: {cantidad} valores",
+      "campos": {
+        "listaA": { "etiqueta": "Lista A" },
+        "ignorarMayusculas": { "etiqueta": "Ignorar mayúsculas y minúsculas" },
+        "ignorarEspacios": { "etiqueta": "Ignorar espacios internos" }
+      },
+      "opciones": {
+        "operacion": {
+          "etiqueta": "Operación",
+          "union": "Unión",
+          "interseccion": "Intersección",
+          "solo-a": "Solo en A",
+          "solo-b": "Solo en B",
+          "duplicados": "Duplicados"
+        }
+      },
+      "errores": {
+        "OPERACION_NO_ADMITIDA": "La operación {operacion} no está admitida."
+      }
+    },
+    "utilidades-texto": {
+      "nombre": "Utilidades de texto",
+      "descripcion": "Cuenta caracteres, palabras y líneas; ordena, quita duplicados y cambia el caso.",
+      "uso": [
+        "Escribe el texto y elige una acción; los conteos consideran emojis y acentos como caracteres individuales.",
+        "El ordenamiento y la eliminación de duplicados trabajan con líneas y respetan el contenido original.",
+        "Al cambiar el caso, elige camelCase, snake_case, kebab-case, PascalCase o título."
+      ],
+      "etiquetaEntrada": "Texto para procesar",
+      "ejemplo": "¡Hola, Mañana Ñu!\nHola, mundo",
+      "resultadoConteo": "Caracteres: {caracteres}\nPalabras: {palabras}\nLíneas: {lineas}",
+      "opciones": {
+        "accion": {
+          "etiqueta": "Acción",
+          "contar": "Contar",
+          "ordenar": "Ordenar líneas",
+          "quitar-duplicados": "Quitar duplicados",
+          "cambiar-caso": "Cambiar caso"
+        },
+        "formato": {
+          "etiqueta": "Formato",
+          "camel": "camelCase",
+          "snake": "snake_case",
+          "kebab": "kebab-case",
+          "pascal": "PascalCase",
+          "titulo": "Título"
+        }
+      },
+      "errores": {
+        "ACCION_NO_ADMITIDA": "La acción {accion} no está admitida.",
+        "FORMATO_NO_ADMITIDO": "El formato {formato} no está admitido.",
+        "SEGMENTER_NO_DISPONIBLE": "Tu navegador no admite el análisis de texto Unicode necesario."
+      }
+    },
     "base64": {
       "nombre": "Base64 de texto",
       "descripcion": "Codifica y decodifica texto en Base64, con soporte para acentos y emojis.",
@@ -279,32 +1193,58 @@
         "URL_INVALIDA": "El texto tiene una secuencia % que no se puede decodificar."
       }
     },
+    "entidades-html": {
+      "nombre": "Entidades HTML",
+      "descripcion": "Codifica y decodifica caracteres especiales y referencias Unicode para usarlos en HTML.",
+      "uso": [
+        "Codifica los caracteres <, >, &, comillas dobles y comillas simples para representarlos de forma segura en HTML.",
+        "Activa «También caracteres no ASCII» para convertir acentos, símbolos y emojis en referencias numéricas.",
+        "Al decodificar se admiten las cinco entidades básicas y referencias numéricas decimales o hexadecimales."
+      ],
+      "ejemplo": "<p título=\"Café\">Tomás & 'Ana' ☕</p>",
+      "etiquetaEntrada": "Texto",
+      "archivo": "entidades-html.txt",
+      "opciones": {
+        "accion": { "etiqueta": "Acción", "codificar": "Codificar", "decodificar": "Decodificar" },
+        "alcance": { "etiqueta": "Alcance", "basico": "Solo caracteres HTML", "no-ascii": "También caracteres no ASCII" }
+      },
+      "errores": {
+        "ENTIDAD_INVALIDA": "La entidad {entidad} no es una entidad HTML admitida.",
+        "ALCANCE_NO_ADMITIDO": "El alcance {alcance} no está admitido."
+      }
+    },
     "escapar-cadenas": {
       "nombre": "Escapar cadenas",
-      "descripcion": "Escapa y desescapa texto para HTML, JSON, JavaScript o URL.",
+      "descripcion": "Escapa o recupera literales de texto para JSON, JavaScript, C#, Python, SQL, HTML y URL.",
       "uso": [
         "Elige el formato de destino y si quieres escapar o desescapar.",
         "Escapar y luego desescapar con el mismo formato devuelve el texto original.",
-        "Por ejemplo, en HTML el signo < se convierte en &lt;."
+        "Los literales JSON, JavaScript, C# y Python usan comillas dobles; SQL usa comillas simples duplicadas."
       ],
       "ejemplo": "<a href=\"/buscar\">Café & \"té\"</a>",
       "opciones": {
         "accion": { "etiqueta": "Acción", "escapar": "Escapar", "desescapar": "Desescapar" },
-        "formato": { "etiqueta": "Formato", "html": "HTML", "json": "JSON", "javascript": "JavaScript", "url": "URL" }
+        "formato": { "etiqueta": "Formato", "json": "JSON", "javascript": "JavaScript", "csharp": "C#", "python": "Python", "sql": "SQL", "html": "HTML", "url": "URL" }
       },
       "errores": {
+        "LITERAL_INVALIDO": "El texto no es un literal de cadena válido para el formato elegido.",
+        "FORMATO_NO_ADMITIDO": "El formato {formato} no está admitido.",
+        "OPERACION_NO_ADMITIDA": "La operación {operacion} no está admitida.",
         "ESCAPE_INVALIDO": "El texto tiene una secuencia que no se puede desescapar con este formato."
       }
     },
     "jwt": {
       "nombre": "Decodificador JWT",
-      "descripcion": "Muestra la cabecera, la carga y las fechas de un token JWT.",
+      "descripcion": "Decodifica un JWT y, si proporcionas una clave, verifica su firma HS256 en tu navegador.",
       "uso": [
         "Pega un token para ver su contenido y sus fechas en tu zona horaria.",
-        "Esta herramienta decodifica el token, pero no verifica su firma.",
-        "Por seguridad, lo que escribes no se guarda."
+        "Para comprobar una firma HS256, escribe su clave; otros algoritmos no se verifican.",
+        "El token y la clave se procesan en tu navegador y no se guardan."
       ],
       "ejemplo": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiIxMjM0IiwibmFtZSI6Ik5hdmFqYSIsImlhdCI6MTcwMDAwMDAwMCwiZXhwIjoxNzAwMDAzNjAwfQ.c2luLXZlcmlmaWNhcg",
+      "campos": {
+        "clave": { "etiqueta": "Clave de firma (opcional)" }
+      },
       "etiquetaCabecera": "Cabecera",
       "etiquetaCarga": "Carga",
       "etiquetaFechas": "Fechas",
@@ -313,10 +1253,14 @@
       "noAntes": "Válido desde",
       "expirado": "Expirado",
       "vigente": "Vigente",
-      "sinFirma": "La firma no se verifica.",
+      "firmaValida": "Firma válida.",
+      "firmaInvalida": "Firma no válida.",
+      "sinFirma": "No se proporcionó una clave; la firma no se verifica.",
       "errores": {
         "JWT_SEGMENTOS": "Un JWT debe tener 3 partes separadas por puntos.",
-        "JWT_INVALIDO": "La cabecera o la carga del token no se pueden leer."
+        "JWT_INVALIDO": "La cabecera o la carga del token no se pueden leer.",
+        "JWT_ALGORITMO_NO_ADMITIDO": "Solo se puede verificar HS256; el token usa {algoritmo}.",
+        "JWT_CRIPTO_NO_DISPONIBLE": "Tu navegador no admite la verificación criptográfica necesaria."
       }
     },
     "gzip": {
@@ -396,34 +1340,603 @@
     },
     "hash": {
       "nombre": "Hash y checksum",
-      "descripcion": "Calcula hashes SHA de un texto o de un archivo.",
+      "descripcion": "Calcula MD5 y hashes SHA de texto o archivos para comparar su integridad.",
       "uso": [
         "Escribe un texto o abre un archivo y elige el algoritmo.",
         "Compara el resultado con el valor publicado para comprobar que un archivo no cambió.",
-        "SHA-1 ya no se considera seguro; úsalo solo para compatibilidad."
+        "MD5 y SHA-1 no son seguros; úsalos solo para compatibilidad, nunca para contraseñas ni datos sensibles. Los archivos se procesan en un Web Worker."
       ],
       "ejemplo": "abc",
       "opciones": {
-        "algoritmo": { "etiqueta": "Algoritmo", "SHA-256": "SHA-256", "SHA-384": "SHA-384", "SHA-512": "SHA-512", "SHA-1": "SHA-1" }
+        "algoritmo": { "etiqueta": "Algoritmo", "SHA-256": "SHA-256", "SHA-384": "SHA-384", "SHA-512": "SHA-512", "SHA-1": "SHA-1", "MD5": "MD5 (solo compatibilidad)" }
+      },
+      "errores": {
+        "HASH_ALGORITMO": "El algoritmo {algoritmo} no está admitido.",
+        "HASH_DATOS": "Los datos deben ser texto o bytes.",
+        "HASH_CRIPTO": "Tu navegador no admite el cálculo SHA solicitado.",
+        "HASH_WORKER": "No se pudo calcular el hash del archivo en el proceso aislado."
+      }
+    },
+    "hmac": {
+      "nombre": "Generador HMAC",
+      "descripcion": "Calcula firmas HMAC-SHA y muestra el resultado hexadecimal y Base64.",
+      "uso": [
+        "Escribe el mensaje, la clave secreta y el algoritmo que quieras usar.",
+        "La clave se conserva solo en memoria; el mensaje y la clave no se guardan ni se envían.",
+        "HMAC-SHA-1 se incluye por compatibilidad; prefiere SHA-256 o superior cuando sea posible."
+      ],
+      "etiquetaEntrada": "Mensaje",
+      "ejemplo": "Hi There",
+      "campos": {
+        "clave": { "etiqueta": "Clave secreta" }
+      },
+      "opciones": {
+        "algoritmo": { "etiqueta": "Algoritmo", "SHA-256": "SHA-256", "SHA-384": "SHA-384", "SHA-512": "SHA-512", "SHA-1": "SHA-1 (compatibilidad)" }
+      },
+      "resultado": "Hexadecimal\n{hexadecimal}\n\nBase64\n{base64}",
+      "errores": {
+        "HMAC_CLAVE": "Escribe una clave para calcular la firma HMAC.",
+        "HMAC_ALGORITMO": "El algoritmo {algoritmo} no está admitido.",
+        "HMAC_DATOS": "El mensaje y la clave deben ser texto o bytes.",
+        "HMAC_CRIPTO": "Tu navegador no admite el cálculo HMAC solicitado."
+      }
+    },
+    "codigos-http": {
+      "nombre": "Códigos HTTP",
+      "descripcion": "Busca códigos de estado HTTP por número o nombre y filtra por familia 1xx a 5xx.",
+      "uso": [
+        "Busca por número, nombre o una palabra relacionada con la respuesta.",
+        "Usa el filtro para limitar los resultados a información, éxito, redirección o errores.",
+        "Las descripciones se muestran en español y el catálogo funciona sin conexión."
+      ],
+      "etiquetaEntrada": "Buscar código o nombre",
+      "ejemplo": "404",
+      "etiquetaFamilia": "Familia: {familia}",
+      "sinResultados": "No se encontraron códigos HTTP para esta búsqueda.",
+      "familias": {
+        "todos": "Todas",
+        "informacion": "Información",
+        "exito": "Éxito",
+        "redireccion": "Redirección",
+        "error-cliente": "Error del cliente",
+        "error-servidor": "Error del servidor"
+      },
+      "opciones": {
+        "familia": {
+          "etiqueta": "Familia de código",
+          "todos": "Todas",
+          "informacion": "Información 1xx",
+          "exito": "Éxito 2xx",
+          "redireccion": "Redirección 3xx",
+          "error-cliente": "Error del cliente 4xx",
+          "error-servidor": "Error del servidor 5xx"
+        }
+      },
+      "errores": {
+        "CATEGORIA_NO_ADMITIDA": "La familia {familia} no está admitida."
+      },
+      "codigos": {
+        "100": { "nombre": "Continuar", "descripcion": "El servidor recibió los encabezados y el cliente puede continuar la solicitud." },
+        "101": { "nombre": "Cambio de protocolo", "descripcion": "El servidor acepta cambiar al protocolo indicado por el cliente." },
+        "102": { "nombre": "Procesando", "descripcion": "El servidor recibió la solicitud y continúa procesándola." },
+        "103": { "nombre": "Sugerencias tempranas", "descripcion": "El servidor envía encabezados preliminares mientras prepara la respuesta final." },
+        "200": { "nombre": "Correcto", "descripcion": "La solicitud se completó correctamente." },
+        "201": { "nombre": "Creado", "descripcion": "La solicitud se completó y creó uno o más recursos." },
+        "202": { "nombre": "Aceptado", "descripcion": "La solicitud fue aceptada para procesamiento, pero aún no se completa." },
+        "203": { "nombre": "Información no autoritativa", "descripcion": "La respuesta procede de una copia o intermediario que modificó los metadatos." },
+        "204": { "nombre": "Sin contenido", "descripcion": "La solicitud se completó y no hay contenido adicional en la respuesta." },
+        "205": { "nombre": "Restablecer contenido", "descripcion": "El cliente debe restablecer la vista que originó la solicitud." },
+        "206": { "nombre": "Contenido parcial", "descripcion": "El servidor devolvió solo el rango de contenido solicitado." },
+        "207": { "nombre": "Multistatus", "descripcion": "La respuesta contiene resultados para varias operaciones independientes." },
+        "208": { "nombre": "Ya informado", "descripcion": "El recurso ya se informó en una respuesta anterior de la misma operación." },
+        "226": { "nombre": "Instancia manipulada", "descripcion": "El servidor devolvió una representación modificada mediante delta." },
+        "300": { "nombre": "Varias opciones", "descripcion": "El recurso tiene varias representaciones posibles." },
+        "301": { "nombre": "Movido permanentemente", "descripcion": "El recurso tiene una nueva dirección permanente." },
+        "302": { "nombre": "Encontrado", "descripcion": "El recurso está disponible temporalmente en otra dirección." },
+        "303": { "nombre": "Ver otro", "descripcion": "El cliente debe consultar otra dirección mediante GET." },
+        "304": { "nombre": "Sin cambios", "descripcion": "La representación no cambió y puede usarse la copia almacenada." },
+        "307": { "nombre": "Redirección temporal", "descripcion": "El cliente debe repetir la solicitud en otra dirección y conservar el método." },
+        "308": { "nombre": "Redirección permanente", "descripcion": "El recurso tiene una nueva dirección permanente; se conserva el método." },
+        "400": { "nombre": "Solicitud incorrecta", "descripcion": "El servidor no puede procesar la solicitud por un error del cliente." },
+        "401": { "nombre": "No autorizado", "descripcion": "La solicitud requiere autenticación válida." },
+        "402": { "nombre": "Pago requerido", "descripcion": "Código reservado para usos futuros relacionados con pagos." },
+        "403": { "nombre": "Prohibido", "descripcion": "El servidor entiende la solicitud, pero rechaza autorizarla." },
+        "404": { "nombre": "No encontrado", "descripcion": "El servidor no encontró el recurso solicitado." },
+        "405": { "nombre": "Método no permitido", "descripcion": "El recurso no admite el método HTTP utilizado." },
+        "406": { "nombre": "No aceptable", "descripcion": "No hay una representación disponible que satisfaga los encabezados Accept." },
+        "407": { "nombre": "Autenticación de proxy requerida", "descripcion": "El cliente debe autenticarse con el proxy antes de continuar." },
+        "408": { "nombre": "Tiempo de espera agotado", "descripcion": "El servidor no recibió la solicitud completa a tiempo." },
+        "409": { "nombre": "Conflicto", "descripcion": "La solicitud entra en conflicto con el estado actual del recurso." },
+        "410": { "nombre": "Recurso eliminado", "descripcion": "El recurso ya no está disponible y probablemente no volverá." },
+        "411": { "nombre": "Longitud requerida", "descripcion": "El servidor requiere el encabezado Content-Length." },
+        "412": { "nombre": "Condición previa fallida", "descripcion": "Una condición de la solicitud no se cumplió para el recurso." },
+        "413": { "nombre": "Contenido demasiado grande", "descripcion": "El cuerpo de la solicitud supera el tamaño que el servidor puede procesar." },
+        "414": { "nombre": "URI demasiado larga", "descripcion": "La dirección de la solicitud es demasiado larga para procesarla." },
+        "415": { "nombre": "Tipo de medio no admitido", "descripcion": "El formato del cuerpo de la solicitud no es compatible." },
+        "416": { "nombre": "Rango no satisfacible", "descripcion": "El rango solicitado no está disponible para el recurso." },
+        "417": { "nombre": "Expectativa fallida", "descripcion": "El servidor no puede cumplir la expectativa del encabezado Expect." },
+        "418": { "nombre": "Soy una tetera", "descripcion": "Código humorístico definido como una broma de protocolo." },
+        "421": { "nombre": "Solicitud mal dirigida", "descripcion": "La solicitud se envió a un servidor que no puede responder por ese recurso." },
+        "422": { "nombre": "Contenido no procesable", "descripcion": "La sintaxis es válida, pero el contenido no puede procesarse." },
+        "423": { "nombre": "Bloqueado", "descripcion": "El recurso está bloqueado y no puede modificarse." },
+        "424": { "nombre": "Dependencia fallida", "descripcion": "La solicitud falló porque dependía de otra operación que no se completó." },
+        "425": { "nombre": "Demasiado pronto", "descripcion": "El servidor no procesará una solicitud que podría repetirse de forma insegura." },
+        "426": { "nombre": "Actualización requerida", "descripcion": "El cliente debe cambiar a otro protocolo para continuar." },
+        "428": { "nombre": "Condición previa requerida", "descripcion": "El servidor requiere una solicitud condicional para evitar conflictos." },
+        "429": { "nombre": "Demasiadas solicitudes", "descripcion": "El cliente envió demasiadas solicitudes en un periodo determinado." },
+        "431": { "nombre": "Encabezados demasiado grandes", "descripcion": "Uno o más encabezados de la solicitud superan el tamaño permitido." },
+        "451": { "nombre": "No disponible por razones legales", "descripcion": "El acceso al recurso se deniega por una restricción legal." },
+        "500": { "nombre": "Error interno del servidor", "descripcion": "El servidor encontró una condición inesperada." },
+        "501": { "nombre": "No implementado", "descripcion": "El servidor no admite la funcionalidad necesaria para la solicitud." },
+        "502": { "nombre": "Puerta de enlace incorrecta", "descripcion": "Un servidor intermediario recibió una respuesta inválida." },
+        "503": { "nombre": "Servicio no disponible", "descripcion": "El servidor no puede atender la solicitud temporalmente." },
+        "504": { "nombre": "Tiempo de espera de puerta de enlace", "descripcion": "Un servidor intermediario no recibió respuesta a tiempo." },
+        "505": { "nombre": "Versión HTTP no admitida", "descripcion": "El servidor no admite la versión HTTP utilizada." },
+        "506": { "nombre": "Variante también negocia", "descripcion": "La negociación de contenido produjo una configuración circular." },
+        "507": { "nombre": "Almacenamiento insuficiente", "descripcion": "El servidor no tiene espacio suficiente para completar la operación." },
+        "508": { "nombre": "Bucle detectado", "descripcion": "El servidor detectó un ciclo al procesar la solicitud." },
+        "510": { "nombre": "No extendido", "descripcion": "La solicitud necesita extensiones que el servidor no admite." },
+        "511": { "nombre": "Autenticación de red requerida", "descripcion": "El cliente debe autenticarse para obtener acceso a la red." }
+      }
+    },
+    "codigos-http": {
+      "nombre": "Códigos HTTP",
+      "descripcion": "Busca códigos de estado HTTP por número o nombre y filtra por familia 1xx a 5xx.",
+      "uso": [
+        "Busca por número, nombre o una palabra relacionada con la respuesta.",
+        "Usa el filtro para limitar los resultados a información, éxito, redirección o errores.",
+        "Las descripciones se muestran en español y el catálogo funciona sin conexión."
+      ],
+      "etiquetaEntrada": "Buscar código o nombre",
+      "ejemplo": "404",
+      "etiquetaFamilia": "Familia: {familia}",
+      "sinResultados": "No se encontraron códigos HTTP para esta búsqueda.",
+      "familias": {
+        "todos": "Todas",
+        "informacion": "Información",
+        "exito": "Éxito",
+        "redireccion": "Redirección",
+        "error-cliente": "Error del cliente",
+        "error-servidor": "Error del servidor"
+      },
+      "opciones": {
+        "familia": {
+          "etiqueta": "Familia de código",
+          "todos": "Todas",
+          "informacion": "Información 1xx",
+          "exito": "Éxito 2xx",
+          "redireccion": "Redirección 3xx",
+          "error-cliente": "Error del cliente 4xx",
+          "error-servidor": "Error del servidor 5xx"
+        }
+      },
+      "errores": {
+        "CATEGORIA_NO_ADMITIDA": "La familia {familia} no está admitida."
+      },
+      "codigos": {
+        "100": { "nombre": "Continuar", "descripcion": "El servidor recibió los encabezados y el cliente puede continuar la solicitud." },
+        "101": { "nombre": "Cambio de protocolo", "descripcion": "El servidor acepta cambiar al protocolo indicado por el cliente." },
+        "102": { "nombre": "Procesando", "descripcion": "El servidor recibió la solicitud y continúa procesándola." },
+        "103": { "nombre": "Sugerencias tempranas", "descripcion": "El servidor envía encabezados preliminares mientras prepara la respuesta final." },
+        "200": { "nombre": "Correcto", "descripcion": "La solicitud se completó correctamente." },
+        "201": { "nombre": "Creado", "descripcion": "La solicitud se completó y creó uno o más recursos." },
+        "202": { "nombre": "Aceptado", "descripcion": "La solicitud fue aceptada para procesamiento, pero aún no se completa." },
+        "203": { "nombre": "Información no autoritativa", "descripcion": "La respuesta procede de una copia o intermediario que modificó los metadatos." },
+        "204": { "nombre": "Sin contenido", "descripcion": "La solicitud se completó y no hay contenido adicional en la respuesta." },
+        "205": { "nombre": "Restablecer contenido", "descripcion": "El cliente debe restablecer la vista que originó la solicitud." },
+        "206": { "nombre": "Contenido parcial", "descripcion": "El servidor devolvió solo el rango de contenido solicitado." },
+        "207": { "nombre": "Multistatus", "descripcion": "La respuesta contiene resultados para varias operaciones independientes." },
+        "208": { "nombre": "Ya informado", "descripcion": "El recurso ya se informó en una respuesta anterior de la misma operación." },
+        "226": { "nombre": "Instancia manipulada", "descripcion": "El servidor devolvió una representación modificada mediante delta." },
+        "300": { "nombre": "Varias opciones", "descripcion": "El recurso tiene varias representaciones posibles." },
+        "301": { "nombre": "Movido permanentemente", "descripcion": "El recurso tiene una nueva dirección permanente." },
+        "302": { "nombre": "Encontrado", "descripcion": "El recurso está disponible temporalmente en otra dirección." },
+        "303": { "nombre": "Ver otro", "descripcion": "El cliente debe consultar otra dirección mediante GET." },
+        "304": { "nombre": "Sin cambios", "descripcion": "La representación no cambió y puede usarse la copia almacenada." },
+        "307": { "nombre": "Redirección temporal", "descripcion": "El cliente debe repetir la solicitud en otra dirección y conservar el método." },
+        "308": { "nombre": "Redirección permanente", "descripcion": "El recurso tiene una nueva dirección permanente; se conserva el método." },
+        "400": { "nombre": "Solicitud incorrecta", "descripcion": "El servidor no puede procesar la solicitud por un error del cliente." },
+        "401": { "nombre": "No autorizado", "descripcion": "La solicitud requiere autenticación válida." },
+        "402": { "nombre": "Pago requerido", "descripcion": "Código reservado para usos futuros relacionados con pagos." },
+        "403": { "nombre": "Prohibido", "descripcion": "El servidor entiende la solicitud, pero rechaza autorizarla." },
+        "404": { "nombre": "No encontrado", "descripcion": "El servidor no encontró el recurso solicitado." },
+        "405": { "nombre": "Método no permitido", "descripcion": "El recurso no admite el método HTTP utilizado." },
+        "406": { "nombre": "No aceptable", "descripcion": "No hay una representación disponible que satisfaga los encabezados Accept." },
+        "407": { "nombre": "Autenticación de proxy requerida", "descripcion": "El cliente debe autenticarse con el proxy antes de continuar." },
+        "408": { "nombre": "Tiempo de espera agotado", "descripcion": "El servidor no recibió la solicitud completa a tiempo." },
+        "409": { "nombre": "Conflicto", "descripcion": "La solicitud entra en conflicto con el estado actual del recurso." },
+        "410": { "nombre": "Recurso eliminado", "descripcion": "El recurso ya no está disponible y probablemente no volverá." },
+        "411": { "nombre": "Longitud requerida", "descripcion": "El servidor requiere el encabezado Content-Length." },
+        "412": { "nombre": "Condición previa fallida", "descripcion": "Una condición de la solicitud no se cumplió para el recurso." },
+        "413": { "nombre": "Contenido demasiado grande", "descripcion": "El cuerpo de la solicitud supera el tamaño que el servidor puede procesar." },
+        "414": { "nombre": "URI demasiado larga", "descripcion": "La dirección de la solicitud es demasiado larga para procesarla." },
+        "415": { "nombre": "Tipo de medio no admitido", "descripcion": "El formato del cuerpo de la solicitud no es compatible." },
+        "416": { "nombre": "Rango no satisfacible", "descripcion": "El rango solicitado no está disponible para el recurso." },
+        "417": { "nombre": "Expectativa fallida", "descripcion": "El servidor no puede cumplir la expectativa del encabezado Expect." },
+        "418": { "nombre": "Soy una tetera", "descripcion": "Código humorístico definido como una broma de protocolo." },
+        "421": { "nombre": "Solicitud mal dirigida", "descripcion": "La solicitud se envió a un servidor que no puede responder por ese recurso." },
+        "422": { "nombre": "Contenido no procesable", "descripcion": "La sintaxis es válida, pero el contenido no puede procesarse." },
+        "423": { "nombre": "Bloqueado", "descripcion": "El recurso está bloqueado y no puede modificarse." },
+        "424": { "nombre": "Dependencia fallida", "descripcion": "La solicitud falló porque dependía de otra operación que no se completó." },
+        "425": { "nombre": "Demasiado pronto", "descripcion": "El servidor no procesará una solicitud que podría repetirse de forma insegura." },
+        "426": { "nombre": "Actualización requerida", "descripcion": "El cliente debe cambiar a otro protocolo para continuar." },
+        "428": { "nombre": "Condición previa requerida", "descripcion": "El servidor requiere una solicitud condicional para evitar conflictos." },
+        "429": { "nombre": "Demasiadas solicitudes", "descripcion": "El cliente envió demasiadas solicitudes en un periodo determinado." },
+        "431": { "nombre": "Encabezados demasiado grandes", "descripcion": "Uno o más encabezados de la solicitud superan el tamaño permitido." },
+        "451": { "nombre": "No disponible por razones legales", "descripcion": "El acceso al recurso se deniega por una restricción legal." },
+        "500": { "nombre": "Error interno del servidor", "descripcion": "El servidor encontró una condición inesperada." },
+        "501": { "nombre": "No implementado", "descripcion": "El servidor no admite la funcionalidad necesaria para la solicitud." },
+        "502": { "nombre": "Puerta de enlace incorrecta", "descripcion": "Un servidor intermediario recibió una respuesta inválida." },
+        "503": { "nombre": "Servicio no disponible", "descripcion": "El servidor no puede atender la solicitud temporalmente." },
+        "504": { "nombre": "Tiempo de espera de puerta de enlace", "descripcion": "Un servidor intermediario no recibió respuesta a tiempo." },
+        "505": { "nombre": "Versión HTTP no admitida", "descripcion": "El servidor no admite la versión HTTP utilizada." },
+        "506": { "nombre": "Variante también negocia", "descripcion": "La negociación de contenido produjo una configuración circular." },
+        "507": { "nombre": "Almacenamiento insuficiente", "descripcion": "El servidor no tiene espacio suficiente para completar la operación." },
+        "508": { "nombre": "Bucle detectado", "descripcion": "El servidor detectó un ciclo al procesar la solicitud." },
+        "510": { "nombre": "No extendido", "descripcion": "La solicitud necesita extensiones que el servidor no admite." },
+        "511": { "nombre": "Autenticación de red requerida", "descripcion": "El cliente debe autenticarse para obtener acceso a la red." }
+      }
+    },
+    "subredes": {
+      "nombre": "Calculadora de subredes IPv4",
+      "descripcion": "Calcula red, broadcast, máscara, wildcard y rango de hosts para una dirección IPv4 CIDR.",
+      "uso": [
+        "Escribe una dirección IPv4 seguida de su prefijo CIDR, por ejemplo 192.168.1.10/24.",
+        "La herramienta calcula la dirección de red, broadcast, máscara, comodín y rango de hosts.",
+        "Para /31 se cuentan las dos direcciones como utilizables; para /32 se cuenta la ruta como una dirección utilizable."
+      ],
+      "etiquetaEntrada": "IPv4/CIDR",
+      "ejemplo": "192.168.1.10/24",
+      "resultado": "Dirección: {direccion}/{prefijo}\nRed: {red}\nBroadcast: {broadcast}\nMáscara: {mascara}\nComodín: {comodin}\nRango de hosts: {primeraDireccion} – {ultimaDireccion}\nDirecciones: {cantidadDirecciones}\nUtilizables: {cantidadUsable}",
+      "errores": {
+        "IPV4_INVALIDA": "Escribe una dirección IPv4 válida seguida de / y su prefijo CIDR.",
+        "PREFIJO_INVALIDO": "El prefijo CIDR debe ser un entero entre 0 y 32."
+      }
+    },
+    "analizador-user-agent": {
+      "nombre": "Analizador de User-Agent",
+      "descripcion": "Identifica navegador, versión, sistema operativo y tipo de dispositivo a partir de una cadena User-Agent.",
+      "uso": [
+        "La cadena User-Agent de este navegador se carga automáticamente; también puedes pegar otra para analizarla.",
+        "El análisis se realiza localmente y no se envía la cadena a ninguna red.",
+        "La detección se basa en los identificadores del User-Agent y puede no reflejar las funciones reales del navegador."
+      ],
+      "etiquetaEntrada": "Cadena User-Agent",
+      "resultado": "Navegador: {navegador}\nVersión: {version}\nSistema: {sistema}\nDispositivo: {dispositivo}",
+      "versionDesconocida": "No identificada",
+      "navegadores": {
+        "chrome": "Chrome",
+        "edge": "Microsoft Edge",
+        "firefox": "Firefox",
+        "opera": "Opera",
+        "safari": "Safari",
+        "desconocido": "Desconocido"
+      },
+      "sistemas": {
+        "windows": "Windows",
+        "macos": "macOS",
+        "ios": "iOS",
+        "android": "Android",
+        "linux": "Linux",
+        "chromeos": "ChromeOS",
+        "desconocido": "Desconocido"
+      },
+      "dispositivos": {
+        "escritorio": "Escritorio",
+        "movil": "Móvil",
+        "tableta": "Tableta"
+      }
+    },
+    "uuid": {
+      "nombre": "Generador UUID, ULID y NanoID",
+      "descripcion": "Genera identificadores únicos con aleatoriedad criptográfica local.",
+      "uso": [
+        "Elige UUID v4, UUID v7, ULID o NanoID y escribe cuántos identificadores necesitas.",
+        "UUID v7 y ULID incluyen la hora actual; UUID v4 y NanoID se basan en bytes aleatorios seguros.",
+        "La cantidad permitida es de 1 a 1000. Los identificadores se generan solo en tu navegador."
+      ],
+      "etiquetaEntrada": "Cantidad (1–1000)",
+      "ejemplo": "1",
+      "archivo": "identificadores.txt",
+      "opciones": {
+        "tipo": {
+          "etiqueta": "Tipo de identificador",
+          "uuid-v4": "UUID v4",
+          "uuid-v7": "UUID v7",
+          "ulid": "ULID",
+          "nanoid": "NanoID"
+        }
+      },
+      "errores": {
+        "TIPO_NO_ADMITIDO": "El tipo {tipo} no está admitido.",
+        "CANTIDAD_INVALIDA": "La cantidad debe ser un entero entre 1 y 1000.",
+        "FECHA_INVALIDA": "La fecha debe ser un entero válido para UUID v7 y ULID.",
+        "CRIPTO_NO_DISPONIBLE": "Tu navegador no admite la generación aleatoria segura necesaria."
+      }
+    },
+    "contrasenas": {
+      "nombre": "Generador de contraseñas",
+      "descripcion": "Crea contraseñas seguras en tu navegador y muestra su entropía teórica.",
+      "uso": [
+        "Elige una longitud de 8 a 128 caracteres y combina los tipos que quieras incluir.",
+        "La contraseña contiene al menos un carácter de cada tipo seleccionado y se genera con aleatoriedad criptográfica.",
+        "La herramienta no guarda ni envía la contraseña. Cópiala solo en un lugar de confianza."
+      ],
+      "etiquetaEntrada": "Longitud (8–128)",
+      "ejemplo": "16",
+      "entropia": "Entropía teórica: {bits} bits.",
+      "campos": {
+        "minusculas": { "etiqueta": "Minúsculas (a–z)" },
+        "mayusculas": { "etiqueta": "Mayúsculas (A–Z)" },
+        "numeros": { "etiqueta": "Números (0–9)" },
+        "simbolos": { "etiqueta": "Símbolos" }
+      },
+      "errores": {
+        "LONGITUD_INVALIDA": "La longitud debe ser un entero entre 8 y 128.",
+        "TIPOS_REQUERIDOS": "Selecciona al menos un tipo de carácter.",
+        "TIPO_NO_ADMITIDO": "El tipo de carácter {tipo} no está admitido.",
+        "CRIPTO_NO_DISPONIBLE": "Tu navegador no admite la generación aleatoria segura necesaria."
+      }
+    },
+    "lorem": {
+      "nombre": "Generador Lorem ipsum",
+      "descripcion": "Crea texto de relleno en latín o español por palabras, frases o párrafos.",
+      "uso": [
+        "Indica una cantidad de 1 a 1000 y elige si quieres palabras, frases o párrafos.",
+        "Elige español o latín. El resultado contiene exactamente la cantidad de unidades que pediste.",
+        "El contenido se genera localmente y puedes copiarlo desde el resultado."
+      ],
+      "etiquetaEntrada": "Cantidad (1–1000)",
+      "ejemplo": "12",
+      "opciones": {
+        "unidad": {
+          "etiqueta": "Unidad",
+          "palabras": "Palabras",
+          "frases": "Frases",
+          "parrafos": "Párrafos"
+        },
+        "idioma": {
+          "etiqueta": "Idioma",
+          "latin": "Latín",
+          "espanol": "Español"
+        }
+      },
+      "errores": {
+        "CANTIDAD_INVALIDA": "La cantidad debe ser un entero entre 1 y 1000.",
+        "UNIDAD_NO_ADMITIDA": "La unidad {unidad} no está admitida.",
+        "IDIOMA_NO_ADMITIDO": "El idioma {idioma} no está admitido."
+      }
+    },
+    "datos-falsos": {
+      "nombre": "Generador de datos falsos",
+      "descripcion": "Genera registros ficticios en JSON o CSV con campos de prueba seleccionables.",
+      "uso": [
+        "Elige entre 1 y 100 registros, selecciona los campos y el formato de salida.",
+        "Los correos usan el dominio reservado ejemplo.test y las direcciones son inventadas.",
+        "Los RFC y CURP solo tienen un formato estructural plausible; no se consultan ni validan contra registros reales."
+      ],
+      "etiquetaEntrada": "Cantidad (1–100)",
+      "ejemplo": "3",
+      "aviso": "Datos ficticios. Los RFC y CURP solo tienen formato plausible; no se verifican en registros reales.",
+      "campos": {
+        "nombre": { "etiqueta": "Nombre" },
+        "apellidoPaterno": { "etiqueta": "Apellido paterno" },
+        "apellidoMaterno": { "etiqueta": "Apellido materno" },
+        "correo": { "etiqueta": "Correo de prueba" },
+        "telefono": { "etiqueta": "Teléfono" },
+        "direccion": { "etiqueta": "Dirección" },
+        "rfc": { "etiqueta": "RFC ficticio" },
+        "curp": { "etiqueta": "CURP ficticia" }
+      },
+      "opciones": {
+        "formato": { "etiqueta": "Formato de salida", "json": "JSON", "csv": "CSV" }
+      },
+      "errores": {
+        "DATOS_CANTIDAD": "La cantidad debe ser un entero entre 1 y 100.",
+        "DATOS_CAMPOS": "Selecciona al menos un campo para generar.",
+        "DATOS_FORMATO": "El formato {formato} no está admitido."
       }
     },
     "generador-qr": {
       "nombre": "Generador QR",
-      "descripcion": "Crea códigos QR a partir de texto o enlaces y descárgalos en PNG o SVG.",
+      "descripcion": "Crea códigos QR para texto, enlaces, redes WiFi y contactos vCard, y descárgalos en PNG o SVG.",
       "uso": [
-        "Escribe un texto o un enlace y el código se genera al instante.",
+        "Elige texto, URL, WiFi o vCard y completa los campos que aparecen para ese formato.",
         "Una corrección mayor tolera más daños, pero produce un código más denso.",
-        "Descarga en SVG si vas a imprimirlo a gran tamaño."
+        "Ajusta el tamaño por módulo y descarga PNG o SVG. Los datos se procesan solo en tu navegador."
       ],
       "ejemplo": "https://navaja.dev",
       "descripcionImagen": "Código QR generado",
       "descargarPng": "Descargar PNG",
       "descargarSvg": "Descargar SVG",
+      "campos": {
+        "ssid": { "etiqueta": "Nombre de la red (SSID)" },
+        "contrasena": { "etiqueta": "Contraseña WiFi" },
+        "oculta": { "etiqueta": "Red oculta" },
+        "nombre": { "etiqueta": "Nombre" },
+        "apellido": { "etiqueta": "Apellido" },
+        "organizacion": { "etiqueta": "Organización" },
+        "telefono": { "etiqueta": "Teléfono" },
+        "correo": { "etiqueta": "Correo electrónico" }
+      },
       "opciones": {
-        "correccion": { "etiqueta": "Corrección de errores", "L": "Baja", "M": "Media", "Q": "Alta", "H": "Máxima" }
+        "formato": { "etiqueta": "Contenido", "texto": "Texto", "url": "URL", "wifi": "WiFi", "vcard": "vCard" },
+        "correccion": { "etiqueta": "Corrección de errores", "L": "Baja", "M": "Media", "Q": "Alta", "H": "Máxima" },
+        "seguridad": { "etiqueta": "Seguridad WiFi", "WPA": "WPA/WPA2", "WEP": "WEP", "nopass": "Sin contraseña" },
+        "tamano": { "etiqueta": "Tamaño por módulo", "4": "4 px por módulo", "6": "6 px por módulo", "8": "8 px por módulo", "10": "10 px por módulo", "12": "12 px por módulo", "16": "16 px por módulo" }
       },
       "errores": {
-        "QR_DEMASIADO_LARGO": "El texto es demasiado largo para un código QR con esta corrección."
+        "QR_DEMASIADO_LARGO": "El texto es demasiado largo para un código QR con esta corrección.",
+        "QR_NIVEL_NO_ADMITIDO": "El nivel de corrección {nivel} no está admitido.",
+        "QR_FORMATO_NO_ADMITIDO": "El formato {formato} no está admitido.",
+        "QR_WIFI_SSID": "Escribe el nombre de la red WiFi.",
+        "QR_WIFI_SEGURIDAD": "El tipo de seguridad WiFi no está admitido.",
+        "QR_WIFI_CLAVE": "Escribe la contraseña de la red WiFi.",
+        "QR_VCARD_NOMBRE": "Escribe al menos el nombre o el apellido del contacto."
+      }
+    },
+    "svg-a-componente": {
+      "nombre": "SVG a componente",
+      "descripcion": "Convierte SVG a componente JSX, Vue o URI de datos para CSS.",
+      "uso": [
+        "Pega un SVG y elige JSX, Vue o Data URI.",
+        "En JSX, los atributos SVG se transforman a camelCase; se eliminan scripts, manejadores y referencias externas.",
+        "Los componentes se generan como texto y no se ejecutan dentro de la herramienta."
+      ],
+      "etiquetaEntrada": "SVG de entrada",
+      "ejemplo": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\"><path stroke-width=\"2\"/></svg>",
+      "campos": {
+        "nombreComponente": { "etiqueta": "Nombre del componente" }
+      },
+      "opciones": {
+        "formato": { "etiqueta": "Formato", "jsx": "JSX", "vue": "Vue", "data-uri": "Data URI" }
+      },
+      "descargar": "Descargar componente",
+      "errores": {
+        "SVG_INVALIDO": "El SVG no es válido: {detalle}",
+        "SVG_DOCTYPE_NO_ADMITIDO": "Los SVG con DOCTYPE no se admiten.",
+        "SVG_RAIZ_NO_ADMITIDA": "El elemento raíz debe ser svg.",
+        "SVG_DEMASIADO_GRANDE": "El SVG supera el límite de 1 MB.",
+        "SVG_COMPONENTE_FORMATO": "El formato de salida {formato} no está admitido.",
+        "SVG_COMPONENTE_NOMBRE": "El nombre del componente debe contener letras o números."
+      }
+    },
+    "vista-previa-open-graph": {
+      "nombre": "Vista previa Open Graph",
+      "descripcion": "Previsualiza una tarjeta Open Graph y genera meta tags de Open Graph y Twitter Cards.",
+      "uso": [
+        "Completa el título, descripción, sitio, URL e imagen de la página.",
+        "La vista previa muestra los datos como texto; no carga la URL de imagen ni hace solicitudes externas.",
+        "Copia o descarga las etiquetas de metadatos para incluirlas en tu HTML."
+      ],
+      "campos": {
+        "titulo": { "etiqueta": "Título" },
+        "descripcion": { "etiqueta": "Descripción" },
+        "sitio": { "etiqueta": "Nombre del sitio" },
+        "url": { "etiqueta": "URL de la página" },
+        "imagen": { "etiqueta": "URL de imagen (no se carga)" }
+      },
+      "tituloInicial": "Título de ejemplo",
+      "etiquetaTarjeta": "Vista previa de tarjeta social",
+      "etiquetaImagen": "Referencia de imagen: {imagen}",
+      "sinImagen": "Vista previa de imagen",
+      "errores": {
+        "OG_TITULO": "Escribe un título para la vista previa.",
+        "OG_TITULO_LARGO": "El título no puede superar 120 caracteres.",
+        "OG_DESCRIPCION_LARGA": "La descripción no puede superar 200 caracteres."
+      }
+    },
+    "tokens-diseno": {
+      "nombre": "Tokens de diseño a CSS, SCSS y JavaScript",
+      "descripcion": "Convierte tokens JSON anidados en custom properties CSS, variables SCSS o un objeto JavaScript.",
+      "uso": [
+        "Pega un objeto JSON con valores de texto o números; los grupos anidados se aplanan con guiones.",
+        "Elige CSS, SCSS o JavaScript para generar el formato de salida.",
+        "Los valores de CSS y SCSS con delimitadores o URL no permitidas se rechazan para evitar inyección."
+      ],
+      "etiquetaEntrada": "Tokens JSON",
+      "ejemplo": "{\"color\":{\"primario\":\"#FF0000\"},\"espacio\":{\"base\":4}}",
+      "opciones": {
+        "formato": { "etiqueta": "Formato", "css": "CSS", "scss": "SCSS", "javascript": "JavaScript" }
+      },
+      "errores": {
+        "JSON_INVALIDO": "El texto no contiene un JSON válido.",
+        "TOKENS_OBJETO": "La raíz de los tokens debe ser un objeto JSON.",
+        "TOKENS_VALOR": "El valor de {ruta} debe ser texto o un número finito.",
+        "TOKENS_NOMBRE": "El nombre de token en {ruta} no se puede convertir a un identificador CSS válido.",
+        "TOKENS_DUPLICADO": "Más de una ruta produce el token {nombre}.",
+        "TOKENS_CSS_INSEGURO": "El valor de {ruta} contiene caracteres que no se admiten en un token CSS/SCSS.",
+        "TOKENS_LIMITE": "El documento supera los límites de profundidad o cantidad de tokens.",
+        "TOKENS_FORMATO": "El formato {formato} no está admitido."
+      }
+    },
+    "optimizador-svg": {
+      "nombre": "Optimizador SVG",
+      "descripcion": "Minifica SVG y elimina scripts, eventos y referencias externas sin ejecutar el contenido.",
+      "uso": [
+        "Pega un SVG válido de hasta 1 MB para minificarlo y limpiarlo.",
+        "Se eliminan scripts, foreignObject, comentarios, atributos de evento y referencias externas; los enlaces internos se conservan.",
+        "El resultado se trata como texto y se puede descargar como archivo SVG."
+      ],
+      "etiquetaEntrada": "Código SVG",
+      "ejemplo": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\"><circle cx=\"12\" cy=\"12\" r=\"10\"/></svg>",
+      "archivo": "svg-optimizado.svg",
+      "resumen": "Nodos eliminados: {nodos}; atributos eliminados: {atributos}.",
+      "errores": {
+        "SVG_INVALIDO": "El SVG no es válido: {detalle}",
+        "SVG_DOCTYPE_NO_ADMITIDO": "Los SVG con DOCTYPE no se admiten.",
+        "SVG_RAIZ_NO_ADMITIDA": "El elemento raíz debe ser svg.",
+        "SVG_DEMASIADO_GRANDE": "El SVG supera el límite de 1 MB."
+      }
+    },
+    "imagen-placeholder": {
+      "nombre": "Imágenes placeholder",
+      "descripcion": "Genera imágenes PNG o SVG temporales con dimensiones, color y texto configurables.",
+      "uso": [
+        "Indica ancho, alto y color; el texto opcional se centra en la imagen.",
+        "Si el campo de texto queda vacío, se muestra el ancho y alto, por ejemplo 320×180.",
+        "El PNG se procesa en un Web Worker cuando está disponible y el SVG escapa el texto introducido."
+      ],
+      "etiquetaEntrada": "Imagen placeholder",
+      "campos": {
+        "ancho": { "etiqueta": "Ancho (px)" },
+        "alto": { "etiqueta": "Alto (px)" },
+        "color": { "etiqueta": "Color de fondo HEX" },
+        "texto": { "etiqueta": "Texto (opcional)" }
+      },
+      "opciones": {
+        "formato": { "etiqueta": "Formato", "svg": "SVG", "png": "PNG" }
+      },
+      "etiquetaVistaPrevia": "Vista previa de imagen placeholder",
+      "resumen": "Imagen {ancho} × {alto} píxeles · formato {formato}",
+      "descargar": "Descargar imagen",
+      "errores": {
+        "MARCADOR_DIMENSIONES": "El ancho y el alto deben ser enteros entre 1 y 4096 y no superar 16 megapíxeles.",
+        "MARCADOR_COLOR": "El color debe ser un HEX de 3 o 6 dígitos.",
+        "MARCADOR_TEXTO": "El texto no puede superar 500 caracteres.",
+        "MARCADOR_PNG_NO_DISPONIBLE": "Tu navegador no admite la generación de PNG necesaria."
+      }
+    },
+    "generador-favicons": {
+      "nombre": "Generador de favicons",
+      "descripcion": "Crea favicon.ico, PNG, manifest.webmanifest y etiquetas HTML a partir de una imagen cuadrada.",
+      "uso": [
+        "Selecciona una imagen cuadrada y define el nombre del sitio.",
+        "Se generan favicon.ico de 16, 32 y 48 píxeles, PNG de 180, 192 y 512, manifest y etiquetas HTML.",
+        "El paquete ZIP se crea sin compresión en tu navegador y no se envía a la red."
+      ],
+      "etiquetaEntrada": "Imagen cuadrada",
+      "campos": {
+        "nombreSitio": { "etiqueta": "Nombre del sitio" }
+      },
+      "etiquetaVistaPrevia": "Vista previa del favicon de 192 píxeles",
+      "resumen": "Paquete para {nombre}: ocho archivos · {tamano}",
+      "etiquetasHtml": "<link rel=\"icon\" href=\"/favicon.ico\">\n<link rel=\"icon\" type=\"image/png\" sizes=\"32x32\" href=\"/favicon-32.png\">\n<link rel=\"apple-touch-icon\" sizes=\"180x180\" href=\"/apple-touch-icon.png\">\n<link rel=\"manifest\" href=\"/manifest.webmanifest\">",
+      "descargar": "Descargar paquete ZIP",
+      "archivoPaquete": "paquete-favicon.zip",
+      "errores": {
+        "FAVICON_IMAGEN_CUADRADA": "La imagen debe ser cuadrada.",
+        "FAVICON_IMAGEN_INVALIDA": "No se pudo leer la imagen seleccionada.",
+        "FAVICON_IMAGEN_DIMENSIONES": "La imagen supera el límite de 40 megapíxeles.",
+        "FAVICON_API_NO_DISPONIBLE": "Tu navegador no admite la generación de imágenes necesaria.",
+        "FAVICON_ICONOS": "No se pudieron generar todos los tamaños de icono.",
+        "FAVICON_NOMBRE": "Escribe un nombre para el sitio.",
+        "FAVICON_WORKER": "No se pudo generar el paquete localmente."
+      }
+    },
+    "lector-qr": {
+      "nombre": "Lector QR",
+      "descripcion": "Lee el contenido de códigos QR en imágenes mediante BarcodeDetector.",
+      "uso": [
+        "Selecciona una imagen que contenga uno o varios códigos QR.",
+        "El contenido detectado aparece en el resultado para copiarlo.",
+        "El navegador procesa la imagen localmente; si no admite BarcodeDetector, se muestra un aviso."
+      ],
+      "errores": {
+        "QR_API_NO_DISPONIBLE": "Tu navegador no admite esta función.",
+        "QR_IMAGEN_INVALIDA": "No se pudo leer la imagen seleccionada.",
+        "QR_NO_DETECTADO": "No se encontró un código QR en la imagen.",
+        "QR_LECTOR_ERROR": "El navegador no pudo analizar esta imagen."
       }
     },
     "simulador-daltonismo": {

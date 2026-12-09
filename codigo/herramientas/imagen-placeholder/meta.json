@@ -1,0 +1,31 @@
+{
+  "id": "imagen-placeholder",
+  "requerimientos": ["DIS-28", "RF-C1", "RF-C3", "RF-C4", "RF-C7"],
+  "nombre": "Imágenes placeholder",
+  "perfil": ["uxui"],
+  "categoria": "color",
+  "prioridad": "P1",
+  "descripcionSeo": "Genera imágenes placeholder PNG o SVG con dimensiones, color y texto configurables.",
+  "palabrasClave": ["placeholder", "imagen", "png", "svg", "dimensiones", "diseño", "maqueta"],
+  "entradas": [
+    { "nombre": "ancho", "tipo": "numero", "minimo": 1, "maximo": 4096 },
+    { "nombre": "alto", "tipo": "numero", "minimo": 1, "maximo": 4096 },
+    { "nombre": "color", "tipo": "hexadecimal" },
+    { "nombre": "texto", "tipo": "texto", "longitudMaxima": 500 }
+  ],
+  "salidas": [{ "nombre": "imagen", "tipo": "archivo PNG o SVG" }],
+  "errores": [
+    { "codigo": "MARCADOR_DIMENSIONES", "mensaje": "El ancho y el alto deben ser enteros entre 1 y 4096 y no superar 16 megapíxeles." },
+    { "codigo": "MARCADOR_COLOR", "mensaje": "El color debe ser un HEX de 3 o 6 dígitos." },
+    { "codigo": "MARCADOR_TEXTO", "mensaje": "El texto no puede superar 500 caracteres." },
+    { "codigo": "MARCADOR_PNG_NO_DISPONIBLE", "mensaje": "Tu navegador no admite la generación de PNG necesaria." }
+  ],
+  "limites": { "dimensionMaximaPx": 4096, "pixelesMaximos": 16000000, "textoMaximo": 500 },
+  "criteriosAceptacion": [
+    "Genera PNG y SVG con ancho, alto y color configurables",
+    "Si el texto está vacío, muestra ancho×alto",
+    "Escapa el texto al generar SVG y no ejecuta su contenido",
+    "Procesa la rasterización PNG localmente en un Worker cuando está disponible"
+  ],
+  "apisNativas": ["CanvasRenderingContext2D", "OffscreenCanvas", "Worker"]
+}

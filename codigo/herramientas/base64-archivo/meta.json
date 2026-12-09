@@ -1,0 +1,28 @@
+{
+  "id": "base64-archivo",
+  "requerimientos": ["DEV-13", "RF-C1", "RF-C3", "RF-C4", "RF-C7"],
+  "nombre": "Base64 de imagen o archivo",
+  "perfil": ["dev", "uxui"],
+  "categoria": "codificacion",
+  "prioridad": "P0",
+  "descripcionSeo": "Convierte archivos a Data URI Base64 y recupera archivos desde un Data URI.",
+  "palabrasClave": ["base64", "data uri", "archivo", "imagen", "codificar", "decodificar"],
+  "entradas": [
+    { "nombre": "archivo", "tipo": "archivo", "tamanoMaximo": 10485760 },
+    { "nombre": "dataUri", "tipo": "texto" },
+    { "nombre": "accion", "tipo": "opcion", "valores": ["codificar", "decodificar"] }
+  ],
+  "salidas": [
+    { "nombre": "dataUri", "tipo": "texto" },
+    { "nombre": "archivo", "tipo": "archivo" },
+    { "nombre": "vistaPrevia", "tipo": "imagen" }
+  ],
+  "errores": [{ "codigo": "DATA_URI_INVALIDO", "mensaje": "El texto no es un Data URI Base64 válido." }],
+  "criteriosAceptacion": [
+    "Codifica archivos locales a Data URI conservando su tipo MIME",
+    "Decodifica Data URI Base64 a un archivo descargable",
+    "Muestra vista previa cuando el contenido es una imagen",
+    "Rechaza Data URI mal formados"
+  ],
+  "apisNativas": ["File.arrayBuffer", "Blob", "URL.createObjectURL"]
+}

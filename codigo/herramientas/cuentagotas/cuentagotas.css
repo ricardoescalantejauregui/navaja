@@ -1,0 +1,14 @@
+/* SPDX-License-Identifier: AGPL-3.0-only */
+.cuentagotas__acciones {
+  display: grid;
+  gap: var(--espacio-2);
+  margin: var(--espacio-3) 0;
+}
+
+.cuentagotas__estado {
+  padding: var(--espacio-2) var(--espacio-3);
+  border: 1px solid var(--color-borde);
+  border-radius: var(--radio-control);
+  color: var(--color-texto);
+  font-size: var(--texto-pequeno);
+}

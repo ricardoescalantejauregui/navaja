@@ -1,0 +1,26 @@
+{
+  "id": "simulador-daltonismo",
+  "requerimientos": ["DIS-07", "RF-C1", "RF-C3", "RF-C4", "RF-C7"],
+  "nombre": "Simulador de daltonismo",
+  "perfil": ["uxui", "grafico"],
+  "categoria": "color",
+  "prioridad": "P0",
+  "descripcionSeo": "Compara una imagen con simulaciones de protanopía, deuteranopía, tritanopía y acromatopsia.",
+  "palabrasClave": ["daltonismo", "color", "accesibilidad", "protanopia", "deuteranopia", "tritanopia", "acromatopsia"],
+  "entradas": [
+    { "nombre": "imagen", "tipo": "archivo", "aceptar": "image/*", "tamanoMaximo": 10485760 },
+    { "nombre": "tipo", "tipo": "opcion", "valores": ["protanopia", "deuteranopia", "tritanopia", "acromatopsia"] }
+  ],
+  "salidas": [
+    { "nombre": "original", "tipo": "canvas" },
+    { "nombre": "simulacion", "tipo": "canvas" }
+  ],
+  "errores": [{ "codigo": "IMAGEN_INVALIDA", "mensaje": "El archivo no es una imagen compatible." }],
+  "criteriosAceptacion": [
+    "Simula protanopía, deuteranopía, tritanopía y acromatopsia",
+    "Muestra el original y la simulación lado a lado",
+    "Conserva el canal alfa y no modifica los píxeles originales",
+    "Procesa la imagen localmente sin enviarla a una red"
+  ],
+  "apisNativas": ["createImageBitmap", "CanvasRenderingContext2D", "ImageData"]
+}

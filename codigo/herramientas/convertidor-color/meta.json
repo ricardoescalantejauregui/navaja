@@ -1,0 +1,31 @@
+{
+  "id": "convertidor-color",
+  "requerimientos": ["DIS-01", "RF-C1", "RF-C3", "RF-C4"],
+  "nombre": "Convertidor de color",
+  "perfil": ["uxui", "grafico"],
+  "categoria": "color",
+  "prioridad": "P0",
+  "descripcionSeo": "Convierte colores CSS entre HEX, RGB, HSL, HWB, OKLCH y CMYK aproximado.",
+  "palabrasClave": ["color", "hex", "rgb", "hsl", "hwb", "oklch", "cmyk", "convertir"],
+  "entradas": [{ "nombre": "color", "tipo": "texto", "requerido": true }],
+  "salidas": [
+    { "nombre": "hexadecimal", "tipo": "color" },
+    { "nombre": "rgb", "tipo": "color" },
+    { "nombre": "hsl", "tipo": "color" },
+    { "nombre": "hwb", "tipo": "color" },
+    { "nombre": "oklch", "tipo": "color" },
+    { "nombre": "cmyk", "tipo": "aproximacion" }
+  ],
+  "errores": [
+    { "codigo": "COLOR_INVALIDO", "mensaje": "Escribe un color en un formato CSS válido." },
+    { "codigo": "COLOR_API_NO_DISPONIBLE", "mensaje": "Tu navegador no admite el análisis de colores CSS necesario." },
+    { "codigo": "COLOR_COMPONENTE_INVALIDO", "mensaje": "Los componentes RGB o alfa no están dentro del rango válido." }
+  ],
+  "criteriosAceptacion": [
+    "Acepta colores CSS compatibles con el navegador y produce HEX, RGB, HSL, HWB y OKLCH",
+    "Calcula CMYK aproximado y lo identifica como aproximación",
+    "Conserva el canal alfa cuando existe",
+    "Convierte rojo a #FF0000, rgb(255 0 0) y hsl(0 100% 50%)"
+  ],
+  "apisNativas": ["CSS.supports", "CanvasRenderingContext2D.getImageData"]
+}

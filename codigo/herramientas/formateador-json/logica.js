@@ -68,7 +68,7 @@ function localizarError(texto) {
   }
 }
 
-function analizarJson(texto) {
+export function analizarJson(texto) {
   try {
     return JSON.parse(texto);
   } catch {

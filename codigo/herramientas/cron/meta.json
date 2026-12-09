@@ -1,0 +1,27 @@
+{
+  "id": "cron",
+  "requerimientos": ["DEV-09", "RF-C1", "RF-C3", "RF-C4"],
+  "nombre": "Expresiones cron",
+  "perfil": ["dev"],
+  "categoria": "tiempo",
+  "prioridad": "P0",
+  "descripcionSeo": "Explica expresiones cron de cinco campos y calcula las próximas ejecuciones en la zona horaria local.",
+  "palabrasClave": ["cron", "crontab", "programar", "horario", "expresion", "proxima ejecucion"],
+  "entradas": [{ "nombre": "expresion", "tipo": "texto", "requerido": true }],
+  "salidas": [
+    { "nombre": "descripcionCampos", "tipo": "texto" },
+    { "nombre": "proximasEjecuciones", "tipo": "fechas", "cantidad": 5 }
+  ],
+  "errores": [
+    { "codigo": "CRON_CAMPOS", "mensaje": "Una expresión cron necesita 5 campos separados por espacios." },
+    { "codigo": "CRON_CAMPO", "mensaje": "El campo {campo} no es válido." },
+    { "codigo": "CRON_SIN_FECHAS", "mensaje": "Esta expresión no se ejecuta en los próximos cuatro años." }
+  ],
+  "criteriosAceptacion": [
+    "Analiza expresiones cron estándar de cinco campos",
+    "Expande listas, rangos y pasos con nombres de campos en español",
+    "Calcula las próximas cinco ejecuciones en hora local",
+    "Aplica semántica OR cuando día del mes y día de semana están restringidos"
+  ],
+  "apisNativas": ["Date", "Intl.DateTimeFormat"]
+}

@@ -2,7 +2,7 @@
 import { describe, test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFile } from 'node:fs/promises';
-import { agruparPorCategoria, filtrarHerramientas, normalizar } from './registro.js';
+import { agruparPorCategoria, buscarHerramienta, filtrarHerramientas, normalizar } from './registro.js';
 
 const raiz = new URL('../', import.meta.url);
 const manifiesto = JSON.parse(await readFile(new URL('herramientas.manifiesto.json', raiz)));
@@ -45,6 +45,13 @@ describe('RF-01 agruparPorCategoria', () => {
   test('respeta el orden de las categorías y omite las vacías', () => {
     const grupos = agruparPorCategoria([herramientas.at(-1), herramientas[0]], categorias);
     assert.deepEqual(grupos.map((grupo) => grupo.categoria), ['formato', 'color']);
+  });
+});
+
+describe('RNF-09 rutas del manifiesto', () => {
+  test('resuelve una herramienta por su id canónico y por su ruta pública', () => {
+    assert.equal(buscarHerramienta(herramientas, 'generador-favicons').id, 'generador-favicons');
+    assert.equal(buscarHerramienta(herramientas, 'favicon').id, 'generador-favicons');
   });
 });
 

@@ -1,0 +1,35 @@
+{
+  "id": "hash",
+  "requerimientos": ["DEV-20", "RF-C1", "RF-C3", "RF-C4", "RF-C7"],
+  "nombre": "Hash y checksum",
+  "perfil": ["dev"],
+  "categoria": "generacion",
+  "prioridad": "P0",
+  "descripcionSeo": "Calcula MD5 y hashes SHA de texto o archivos localmente y entrega el resultado hexadecimal.",
+  "palabrasClave": ["hash", "checksum", "md5", "sha-1", "sha-256", "sha-384", "sha-512", "integridad"],
+  "entradas": [
+    { "nombre": "texto", "tipo": "texto" },
+    { "nombre": "archivo", "tipo": "archivo", "tamanoMaximo": 10485760 },
+    { "nombre": "algoritmo", "tipo": "opcion", "valores": ["SHA-256", "SHA-384", "SHA-512", "SHA-1", "MD5"] }
+  ],
+  "salidas": [{ "nombre": "hash", "tipo": "hexadecimal" }],
+  "errores": [
+    { "codigo": "HASH_ALGORITMO", "mensaje": "El algoritmo {algoritmo} no está admitido." },
+    { "codigo": "HASH_DATOS", "mensaje": "Los datos deben ser texto o bytes." },
+    { "codigo": "HASH_CRIPTO", "mensaje": "Tu navegador no admite el cálculo SHA solicitado." },
+    { "codigo": "HASH_WORKER", "mensaje": "No se pudo calcular el hash del archivo en el proceso aislado." }
+  ],
+  "limites": {
+    "archivoMaximoBytes": 10485760,
+    "archivosMayoresABytesEnWorker": 1048576,
+    "algoritmosInseguros": ["MD5", "SHA-1"]
+  },
+  "criteriosAceptacion": [
+    "Calcula MD5 de texto y archivos con la implementación del proyecto",
+    "Calcula SHA-1, SHA-256, SHA-384 y SHA-512 con Web Crypto",
+    "Devuelve los hashes como hexadecimal en minúsculas",
+    "Procesa archivos mayores a 1 MiB dentro de un Web Worker",
+    "Advierte que MD5 y SHA-1 no son seguros para proteger contraseñas ni datos sensibles"
+  ],
+  "apisNativas": ["TextEncoder", "Crypto.subtle.digest", "Worker"]
+}

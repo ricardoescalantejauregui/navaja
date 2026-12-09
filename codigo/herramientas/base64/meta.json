@@ -1,0 +1,24 @@
+{
+  "id": "base64",
+  "requerimientos": ["DEV-12", "RF-C1", "RF-C3", "RF-C4"],
+  "nombre": "Base64 de texto",
+  "perfil": ["dev"],
+  "categoria": "codificacion",
+  "prioridad": "P0",
+  "descripcionSeo": "Codifica o decodifica texto Base64 y Base64 URL con soporte Unicode.",
+  "palabrasClave": ["base64", "codificar", "decodificar", "utf-8", "url-safe", "texto"],
+  "entradas": [
+    { "nombre": "texto", "tipo": "texto" },
+    { "nombre": "accion", "tipo": "opcion", "valores": ["codificar", "decodificar"] },
+    { "nombre": "variante", "tipo": "opcion", "valores": ["estandar", "url"] }
+  ],
+  "salidas": [{ "nombre": "texto", "tipo": "texto" }],
+  "errores": [{ "codigo": "BASE64_INVALIDO", "mensaje": "El texto no es Base64 válido." }],
+  "criteriosAceptacion": [
+    "Codifica y decodifica texto UTF-8, incluidos acentos y emojis",
+    "Soporta Base64 estándar y variante URL sin relleno",
+    "Ignora saltos de línea en la entrada codificada",
+    "Rechaza caracteres inválidos y bytes que no forman UTF-8"
+  ],
+  "apisNativas": ["TextEncoder", "TextDecoder", "btoa", "atob"]
+}

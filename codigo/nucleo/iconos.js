@@ -43,6 +43,7 @@ function crearNodoSvg(etiqueta, atributos) {
 
 export function crearIcono(nombre, clase = '') {
   const icono = ICONOS[nombre];
+  if (!icono) throw new Error(`El icono ${nombre} no está registrado en el proyecto.`);
   const svg = crearNodoSvg('svg', {
     viewBox: '0 0 24 24',
     class: `icono ${clase}`.trim(),

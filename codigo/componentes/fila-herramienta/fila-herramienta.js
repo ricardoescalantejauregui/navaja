@@ -18,14 +18,14 @@ function crearBotonFavorito(id, nombre) {
   return boton;
 }
 
-export function crearFilaHerramienta({ id, icono }) {
+export function crearFilaHerramienta({ id, ruta = id, icono }) {
   const nombre = t(`herramientas.${id}.nombre`);
   return el(
     'li',
     { clase: 'fila-herramienta' },
     el(
       'a',
-      { clase: 'fila-herramienta__enlace', href: `/${id}/` },
+      { clase: 'fila-herramienta__enlace', href: `/${ruta}/` },
       crearIcono(icono),
       el('span', { clase: 'fila-herramienta__nombre' }, nombre),
       el('span', { clase: 'fila-herramienta__descripcion' }, t(`herramientas.${id}.descripcion`)),

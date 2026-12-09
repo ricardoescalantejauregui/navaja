@@ -1,0 +1,33 @@
+{
+  "id": "tokens-diseno",
+  "requerimientos": ["DIS-30", "RF-C1", "RF-C3", "RF-C4"],
+  "nombre": "Tokens de diseño a CSS, SCSS y JavaScript",
+  "perfil": ["uxui", "grafico", "dev"],
+  "categoria": "color",
+  "prioridad": "P1",
+  "descripcionSeo": "Convierte tokens JSON anidados en custom properties CSS, variables SCSS o un objeto JavaScript.",
+  "palabrasClave": ["tokens", "diseño", "css", "scss", "javascript", "variables", "design tokens"],
+  "entradas": [
+    { "nombre": "tokens", "tipo": "json", "requerido": true },
+    { "nombre": "formato", "tipo": "opcion", "valores": ["css", "scss", "javascript"] }
+  ],
+  "salidas": [{ "nombre": "tokens", "tipo": "codigo" }],
+  "errores": [
+    { "codigo": "JSON_INVALIDO", "mensaje": "El texto no contiene un JSON válido." },
+    { "codigo": "TOKENS_OBJETO", "mensaje": "La raíz de los tokens debe ser un objeto JSON." },
+    { "codigo": "TOKENS_VALOR", "mensaje": "El valor de {ruta} debe ser texto o un número finito." },
+    { "codigo": "TOKENS_NOMBRE", "mensaje": "El nombre de token en {ruta} no se puede convertir a un identificador CSS válido." },
+    { "codigo": "TOKENS_DUPLICADO", "mensaje": "Más de una ruta produce el token {nombre}." },
+    { "codigo": "TOKENS_CSS_INSEGURO", "mensaje": "El valor de {ruta} contiene caracteres que no se admiten en un token CSS/SCSS." },
+    { "codigo": "TOKENS_LIMITE", "mensaje": "El documento supera los límites de profundidad o cantidad de tokens." },
+    { "codigo": "TOKENS_FORMATO", "mensaje": "El formato {formato} no está admitido." }
+  ],
+  "limites": { "tokensMaximos": 500, "profundidadMaxima": 10 },
+  "criteriosAceptacion": [
+    "Aplana objetos JSON anidados en nombres de token separados por guiones",
+    "Genera CSS, SCSS o JavaScript con nombres camelCase convertidos a kebab-case",
+    "Rechaza colisiones de nombres y valores CSS con sintaxis de inyección",
+    "Escapa valores JavaScript con JSON.stringify"
+  ],
+  "apisNativas": ["JSON.parse", "JSON.stringify"]
+}

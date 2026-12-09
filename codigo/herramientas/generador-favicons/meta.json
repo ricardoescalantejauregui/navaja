@@ -1,0 +1,38 @@
+{
+  "id": "generador-favicons",
+  "requerimientos": ["DIS-27", "RF-C1", "RF-C3", "RF-C4", "RF-C7"],
+  "nombre": "Generador de favicons",
+  "perfil": ["uxui", "dev"],
+  "categoria": "color",
+  "prioridad": "P0",
+  "descripcionSeo": "Genera favicon.ico, PNG, manifest.webmanifest y etiquetas HTML desde una imagen cuadrada.",
+  "palabrasClave": ["favicon", "icono", "ico", "png", "manifest", "html", "zip"],
+  "entradas": [
+    { "nombre": "imagen", "tipo": "archivo", "aceptar": "image/*", "tamanoMaximo": 10485760 },
+    { "nombre": "nombre", "tipo": "texto", "requerido": true }
+  ],
+  "salidas": [
+    { "nombre": "faviconIco", "tipo": "archivo", "tamanos": [16, 32, 48] },
+    { "nombre": "iconosPng", "tipo": "archivo", "tamanos": [180, 192, 512] },
+    { "nombre": "manifest", "tipo": "archivo" },
+    { "nombre": "etiquetasHtml", "tipo": "texto" },
+    { "nombre": "paqueteZip", "tipo": "archivo" }
+  ],
+  "errores": [
+    { "codigo": "FAVICON_IMAGEN_CUADRADA", "mensaje": "La imagen debe ser cuadrada." },
+    { "codigo": "FAVICON_IMAGEN_INVALIDA", "mensaje": "No se pudo leer la imagen seleccionada." },
+    { "codigo": "FAVICON_IMAGEN_DIMENSIONES", "mensaje": "La imagen supera el límite de 40 megapíxeles." },
+    { "codigo": "FAVICON_API_NO_DISPONIBLE", "mensaje": "Tu navegador no admite la generación de imágenes necesaria." },
+    { "codigo": "FAVICON_ICONOS", "mensaje": "No se pudieron generar todos los tamaños de icono." },
+    { "codigo": "FAVICON_NOMBRE", "mensaje": "Escribe un nombre para el sitio." },
+    { "codigo": "FAVICON_WORKER", "mensaje": "No se pudo generar el paquete localmente." }
+  ],
+  "limites": { "archivoMaximoBytes": 10485760, "tamanosIcono": [16, 32, 48, 180, 192, 512], "compresionZip": "sin compresión" },
+  "criteriosAceptacion": [
+    "Genera un favicon.ico que incluye iconos PNG de 16, 32 y 48 píxeles",
+    "Genera PNG de 180, 192 y 512 píxeles, manifest.webmanifest y etiquetas link HTML",
+    "Empaqueta todos los archivos en ZIP sin compresión creado en el navegador",
+    "Rechaza imágenes que no sean cuadradas y procesa la imagen localmente"
+  ],
+  "apisNativas": ["createImageBitmap", "OffscreenCanvas", "Worker", "Blob"]
+}

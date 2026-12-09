@@ -1,0 +1,33 @@
+{
+  "id": "playground-flexbox",
+  "requerimientos": ["DIS-14", "RF-C1", "RF-C3", "RF-C4"],
+  "nombre": "Playground Flexbox",
+  "perfil": ["uxui", "dev"],
+  "categoria": "color",
+  "prioridad": "P1",
+  "descripcionSeo": "Explora flex-direction, justify-content, align-items, flex-wrap y gap con un preview y CSS copiable.",
+  "palabrasClave": ["flexbox", "css", "flex-direction", "justify-content", "align-items", "flex-wrap", "gap", "layout"],
+  "entradas": [
+    { "nombre": "direccion", "tipo": "opcion", "valores": ["row", "row-reverse", "column", "column-reverse"] },
+    { "nombre": "justificacion", "tipo": "opcion", "valores": ["flex-start", "center", "flex-end", "space-between", "space-around", "space-evenly"] },
+    { "nombre": "alineacion", "tipo": "opcion", "valores": ["stretch", "flex-start", "center", "flex-end", "baseline"] },
+    { "nombre": "envoltura", "tipo": "opcion", "valores": ["nowrap", "wrap", "wrap-reverse"] },
+    { "nombre": "separacion", "tipo": "numero", "minimo": 0, "maximo": 2, "paso": 0.5 },
+    { "nombre": "cantidadElementos", "tipo": "opcion", "valores": [3, 5, 8] }
+  ],
+  "salidas": [
+    { "nombre": "vistaPrevia", "tipo": "visual" },
+    { "nombre": "css", "tipo": "texto" }
+  ],
+  "errores": [
+    { "codigo": "FLEXBOX_CONFIGURACION", "mensaje": "Una o más opciones de Flexbox no están admitidas." },
+    { "codigo": "FLEXBOX_SEPARACION", "mensaje": "La separación debe ser 0, 0.5, 1, 1.5 o 2 rem." }
+  ],
+  "criteriosAceptacion": [
+    "Actualiza el preview al cambiar las propiedades de Flexbox",
+    "Permite ajustar dirección, justificación, alineación, envoltura, separación y cantidad de elementos",
+    "Genera CSS válido para las opciones seleccionadas",
+    "Usa clases CSS predefinidas sin estilos inline"
+  ],
+  "apisNativas": ["CSS Flexible Box Layout"]
+}

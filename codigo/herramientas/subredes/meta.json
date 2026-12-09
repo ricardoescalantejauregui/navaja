@@ -1,0 +1,30 @@
+{
+  "id": "subredes",
+  "requerimientos": ["DEV-37", "RF-C1", "RF-C3", "RF-C4"],
+  "nombre": "Calculadora de subredes IPv4",
+  "perfil": ["dev"],
+  "categoria": "codificacion",
+  "prioridad": "P1",
+  "descripcionSeo": "Calcula red, broadcast, máscara, wildcard y rango de hosts para una dirección IPv4 CIDR.",
+  "palabrasClave": ["ipv4", "cidr", "subred", "mascara", "broadcast", "host", "red"],
+  "entradas": [{ "nombre": "ipv4Cidr", "tipo": "texto", "requerido": true }],
+  "salidas": [
+    { "nombre": "red", "tipo": "direccion IPv4" },
+    { "nombre": "broadcast", "tipo": "direccion IPv4" },
+    { "nombre": "mascara", "tipo": "direccion IPv4" },
+    { "nombre": "rangoHosts", "tipo": "rango IPv4" },
+    { "nombre": "cantidadDirecciones", "tipo": "numero" }
+  ],
+  "errores": [
+    { "codigo": "IPV4_INVALIDA", "mensaje": "Escribe una dirección IPv4 válida seguida de / y su prefijo CIDR." },
+    { "codigo": "PREFIJO_INVALIDO", "mensaje": "El prefijo CIDR debe ser un entero entre 0 y 32." }
+  ],
+  "criteriosAceptacion": [
+    "Calcula red, broadcast, máscara, wildcard, rango de hosts y cantidad de direcciones",
+    "Admite prefijos de /0 a /32",
+    "Cuenta las dos direcciones como utilizables en una subred /31",
+    "Cuenta la única dirección como utilizable en una ruta /32",
+    "Rechaza direcciones IPv4 y prefijos CIDR no válidos"
+  ],
+  "apisNativas": []
+}

@@ -1,0 +1,25 @@
+{
+  "id": "vista-previa-markdown",
+  "requerimientos": ["DEV-34", "RF-C1", "RF-C3", "RF-C4", "RF-C6"],
+  "nombre": "Vista previa Markdown",
+  "perfil": ["dev", "uxui"],
+  "categoria": "formato",
+  "prioridad": "P0",
+  "descripcionSeo": "Previsualiza Markdown seguro con títulos, listas, citas, código, énfasis y enlaces.",
+  "palabrasClave": ["markdown", "md", "readme", "vista previa", "html", "seguridad"],
+  "entradas": [
+    { "nombre": "markdown", "tipo": "texto" },
+    { "nombre": "vista", "tipo": "opcion", "valores": ["previa", "html"] }
+  ],
+  "salidas": [
+    { "nombre": "vistaPrevia", "tipo": "dom seguro" },
+    { "nombre": "html", "tipo": "texto" }
+  ],
+  "criteriosAceptacion": [
+    "Admite títulos, listas, citas, bloques de código, negritas, cursivas y enlaces",
+    "Escapa el HTML del usuario y no genera scripts ni atributos de evento",
+    "Rechaza enlaces con protocolos javascript",
+    "Puede mostrar la vista previa o el HTML generado para copiar"
+  ],
+  "apisNativas": ["document.createElement", "textContent"]
+}

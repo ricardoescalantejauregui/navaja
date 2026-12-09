@@ -1,0 +1,29 @@
+{
+  "id": "generador-patrones",
+  "requerimientos": ["DIS-21", "RF-C1", "RF-C3", "RF-C4"],
+  "nombre": "Generador de patrones CSS",
+  "perfil": ["uxui", "grafico", "dev"],
+  "categoria": "color",
+  "prioridad": "P1",
+  "descripcionSeo": "Genera patrones CSS repetibles de cuadrícula, puntos, tablero o rayas con colores y tamaño configurables.",
+  "palabrasClave": ["patron", "css", "background", "repetible", "cuadricula", "puntos", "rayas", "tablero"],
+  "entradas": [
+    { "nombre": "tipo", "tipo": "opcion", "valores": ["cuadricula", "puntos", "tablero", "rayas"] },
+    { "nombre": "colorFondo", "tipo": "hexadecimal" },
+    { "nombre": "colorAcento", "tipo": "hexadecimal" },
+    { "nombre": "tamano", "tipo": "numero", "minimo": 2, "maximo": 100 }
+  ],
+  "salidas": [{ "nombre": "css", "tipo": "declaraciones CSS" }],
+  "errores": [
+    { "codigo": "PATRON_TIPO", "mensaje": "El tipo de patrón {tipo} no está admitido." },
+    { "codigo": "PATRON_COLOR", "mensaje": "Los colores deben ser valores HEX de 3 o 6 dígitos." },
+    { "codigo": "PATRON_TAMANO", "mensaje": "El tamaño de celda debe ser un entero entre 2 y 100 píxeles." }
+  ],
+  "criteriosAceptacion": [
+    "Genera patrones de cuadrícula, puntos, tablero y rayas con gradientes CSS repetibles",
+    "Permite cambiar los colores de fondo y acento",
+    "Permite ajustar el tamaño de celda entre 2 y 100 píxeles",
+    "Muestra el CSS generado sin insertar estilos inline en la aplicación"
+  ],
+  "apisNativas": []
+}

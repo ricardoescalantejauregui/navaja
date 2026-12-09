@@ -100,6 +100,45 @@
   padding: 0 var(--espacio-3) var(--espacio-3);
 }
 
+.marco-herramienta__campo-extra {
+  display: flex;
+  flex-direction: column;
+  gap: var(--espacio-1);
+  margin-bottom: var(--espacio-3);
+  font-size: var(--texto-pequeno);
+  font-weight: 600;
+}
+
+.marco-herramienta__campo-extra--casilla {
+  flex-direction: row;
+  align-items: center;
+  min-height: var(--objetivo-tactil);
+}
+
+.marco-herramienta__campo-secundario {
+  min-height: var(--objetivo-tactil);
+  padding: var(--espacio-2) var(--espacio-3);
+  background: var(--color-fondo);
+  border: 1px solid var(--color-borde-control);
+  border-radius: var(--radio-control);
+  color: var(--color-texto);
+  font-family: var(--tipografia-codigo);
+  font-size: 1.5rem;
+}
+
+.marco-herramienta__campo-secundario[type="checkbox"] {
+  flex: 0 0 auto;
+  width: 2rem;
+  min-height: 2rem;
+  margin: 0;
+  padding: 0;
+  accent-color: var(--color-remache);
+}
+
+.marco-herramienta__campo-secundario:focus-visible {
+  outline-color: var(--color-remache);
+}
+
 .marco-herramienta__campo,
 .marco-herramienta__salida {
   flex: 1;

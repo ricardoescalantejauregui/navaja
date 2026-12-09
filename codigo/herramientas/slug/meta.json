@@ -1,0 +1,20 @@
+{
+  "id": "slug",
+  "requerimientos": ["DEV-33", "RF-C1", "RF-C3", "RF-C4"],
+  "nombre": "Generador de slug",
+  "perfil": ["dev", "uxui"],
+  "categoria": "texto",
+  "prioridad": "P0",
+  "descripcionSeo": "Convierte títulos y frases en slugs web legibles, sin acentos ni signos y con guiones normalizados.",
+  "palabrasClave": ["slug", "url", "enlace", "texto", "acentos", "titulo", "guion"],
+  "entradas": [{ "nombre": "texto", "tipo": "texto", "requerido": true }],
+  "salidas": [{ "nombre": "slug", "tipo": "texto" }],
+  "errores": [],
+  "criteriosAceptacion": [
+    "Convierte letras acentuadas y eñe a letras ASCII sin diacríticos",
+    "Reemplaza secuencias de signos y espacios por un solo guion",
+    "Elimina guiones iniciales y finales",
+    "Devuelve una cadena vacía si la entrada no contiene letras ni números"
+  ],
+  "apisNativas": ["String.normalize"]
+}

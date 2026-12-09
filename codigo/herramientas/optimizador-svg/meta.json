@@ -1,0 +1,31 @@
+{
+  "id": "optimizador-svg",
+  "requerimientos": ["DIS-25", "RF-C1", "RF-C3", "RF-C4"],
+  "nombre": "Optimizador SVG",
+  "perfil": ["dev", "uxui", "grafico"],
+  "categoria": "codificacion",
+  "prioridad": "P1",
+  "descripcionSeo": "Minifica SVG, elimina comentarios, scripts, eventos y referencias a recursos externos.",
+  "palabrasClave": ["svg", "optimizar", "minificar", "limpiar", "seguridad", "vectorial"],
+  "entradas": [{ "nombre": "svg", "tipo": "texto", "tamanoMaximo": 1048576 }],
+  "salidas": [
+    { "nombre": "svgOptimizado", "tipo": "texto" },
+    { "nombre": "nodosEliminados", "tipo": "numero" },
+    { "nombre": "atributosEliminados", "tipo": "numero" }
+  ],
+  "errores": [
+    { "codigo": "SVG_INVALIDO", "mensaje": "El SVG no es válido: {detalle}" },
+    { "codigo": "SVG_DOCTYPE_NO_ADMITIDO", "mensaje": "Los SVG con DOCTYPE no se admiten." },
+    { "codigo": "SVG_RAIZ_NO_ADMITIDA", "mensaje": "El elemento raíz debe ser svg." },
+    { "codigo": "SVG_DEMASIADO_GRANDE", "mensaje": "El SVG supera el límite de 1 MB." }
+  ],
+  "limites": { "textoMaximoBytes": 1048576 },
+  "criteriosAceptacion": [
+    "Minifica SVG y elimina comentarios y espacios de formato",
+    "Elimina elementos script, foreignObject, iframe, object y embed",
+    "Elimina atributos de evento y referencias a recursos externos",
+    "Conserva las referencias internas a identificadores con #",
+    "Trata el SVG y su contenido como texto no confiable y limita la entrada a 1 MB"
+  ],
+  "apisNativas": ["DOMParser"]
+}

@@ -1,0 +1,39 @@
+{
+  "id": "curl-a-codigo",
+  "requerimientos": ["DEV-11", "RF-C1", "RF-C3", "RF-C4", "RF-C5", "RF-C6"],
+  "nombre": "cURL a código",
+  "perfil": ["dev"],
+  "categoria": "formato",
+  "prioridad": "P1",
+  "descripcionSeo": "Convierte comandos cURL a código fetch de JavaScript, requests de Python o HttpClient de C# sin enviar datos fuera del navegador.",
+  "palabrasClave": ["curl", "fetch", "javascript", "python", "requests", "csharp", "httpclient", "http"],
+  "entradas": [
+    { "nombre": "comando", "tipo": "texto", "requerido": true },
+    { "nombre": "destino", "tipo": "opcion", "valores": ["fetch", "python", "csharp"] }
+  ],
+  "salidas": [
+    { "nombre": "codigo", "tipo": "texto", "descripcion": "Código equivalente para el destino elegido" }
+  ],
+  "errores": [
+    { "codigo": "ENTRADA_VACIA", "mensaje": "Pega un comando cURL para convertirlo." },
+    { "codigo": "COMANDO_INVALIDO", "mensaje": "El comando debe comenzar con cURL y tener comillas completas." },
+    { "codigo": "URL_FALTANTE", "mensaje": "El comando cURL debe incluir una URL." },
+    { "codigo": "OPCION_NO_ADMITIDA", "mensaje": "La opción {opcion} todavía no está admitida." },
+    { "codigo": "CABECERA_INVALIDA", "mensaje": "La cabecera «{cabecera}» debe tener nombre y valor separados por dos puntos." },
+    { "codigo": "USUARIO_INVALIDO", "mensaje": "La autenticación -u debe incluir usuario y contraseña separados por dos puntos." },
+    { "codigo": "DESTINO_NO_ADMITIDO", "mensaje": "El destino {destino} no está admitido." }
+  ],
+  "limites": {
+    "opciones": ["-X", "--request", "-H", "--header", "-d", "--data", "--data-raw", "--data-binary", "--json", "-u", "--user", "--url", "-L", "--location", "-s", "--silent", "-S", "--show-error", "--compressed"],
+    "autenticacion": "Usuario y contraseña literales; no solicita contraseñas faltantes"
+  },
+  "criteriosAceptacion": [
+    "Genera fetch de JavaScript y conserva URL, método, cabeceras y cuerpo",
+    "Genera requests de Python con autenticación -u separada en usuario y contraseña",
+    "Genera HttpClient de C# con método, cabeceras, cuerpo y autenticación básica",
+    "Deduce POST cuando hay cuerpo y no se especifica un método",
+    "Admite comillas simples, dobles, opciones unidas y comandos divididos con barra inversa",
+    "Rechaza comandos incompletos y opciones que no puede convertir sin alterar su significado"
+  ],
+  "apisNativas": []
+}

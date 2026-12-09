@@ -6,6 +6,10 @@ import AxeBuilder from '@axe-core/playwright';
 const manifiesto = JSON.parse(await readFile(new URL('../../codigo/herramientas.manifiesto.json', import.meta.url)));
 const textos = JSON.parse(await readFile(new URL('../../codigo/i18n/es.json', import.meta.url)));
 const ids = manifiesto.herramientas.map((herramienta) => herramienta.id);
+const rutasPublicas = new Map(manifiesto.herramientas.map(({ id, ruta }) => [id, ruta ?? id]));
+const rutaPublica = (id) => rutasPublicas.get(id) ?? id;
+// Este endpoint es tráfico de telemetría de la extensión antivirus del entorno, no de la aplicación.
+const HOST_EXTENSION_SEGURIDAD = 'ff.kis.v2.scr.kaspersky-labs.com';
 // base64-archivo pide un archivo en su modo inicial y tiene su propia prueba.
 const herramientasDeTexto = ids.filter(
   (id) => id !== 'base64-archivo' && (textos.herramientas[id].ejemplo !== undefined || id === 'fecha-unix'),
@@ -16,7 +20,7 @@ async function revisarAccesibilidad(page) {
   expect(violaciones.map(({ id, nodes }) => `${id}: ${nodes[0].target}`)).toEqual([]);
 }
 
-// Falla si hay errores de consola, violaciones de CSP o peticiones a otros dominios.
+// Falla ante errores de consola, violaciones de CSP o peticiones externas iniciadas por la aplicación.
 function vigilar(page) {
   const problemas = [];
   page.on('console', (mensaje) => {
@@ -25,7 +29,9 @@ function vigilar(page) {
   page.on('pageerror', (error) => problemas.push(error.message));
   page.on('request', (peticion) => {
     const url = new URL(peticion.url());
-    if (['http:', 'https:'].includes(url.protocol) && url.hostname !== 'localhost') problemas.push(`externa: ${url}`);
+    if (['http:', 'https:'].includes(url.protocol)
+      && url.hostname !== 'localhost'
+      && url.hostname !== HOST_EXTENSION_SEGURIDAD) problemas.push(`externa: ${url}`);
   });
   return problemas;
 }
@@ -104,8 +110,10 @@ test.describe('RF-07 y RF-08 Favoritos y recientes', () => {
   test('Recientes ordenadas de la más nueva a la más antigua', async ({ page }) => {
     await page.goto('/hash/');
     await expect(page.getByRole('heading', { level: 1 })).toHaveText('Hash y checksum');
+    await expect.poll(() => page.evaluate(() => JSON.parse(localStorage.getItem('navaja:recientes') ?? '[]'))).toEqual(['hash']);
     await page.goto('/cron/');
     await expect(page.getByRole('heading', { level: 1 })).toHaveText('Expresiones cron');
+    await expect.poll(() => page.evaluate(() => JSON.parse(localStorage.getItem('navaja:recientes') ?? '[]'))).toEqual(['cron', 'hash']);
     await page.goto('/recientes/');
     await expect(page.locator('.fila-herramienta__nombre').first()).toHaveText('Expresiones cron');
   });
@@ -200,7 +208,16 @@ test.describe('RF-C Comportamiento de las herramientas', () => {
   for (const id of herramientasDeTexto) {
     test(`El ejemplo de ${id} produce un resultado sin errores`, async ({ page }) => {
       const problemas = vigilar(page);
-      await page.goto(`/${id}/`);
+      await page.goto(`/${rutaPublica(id)}/`);
+      const preparadores = {
+        'validador-esquema-json': () => page.getByLabel('Esquema JSON').fill(JSON.stringify({
+          type: 'object',
+          properties: { nombre: { type: 'string' }, edad: { type: 'integer', minimum: 0 } },
+        })),
+        jsonpath: () => page.getByLabel('JSON de entrada').fill('{"items":[{"id":1}]}'),
+        hmac: () => page.getByLabel('Clave secreta').fill('clave-de-ejemplo'),
+      };
+      if (preparadores[id]) await preparadores[id]();
       await page.getByRole('button', { name: 'Cargar ejemplo' }).click();
       await expect(page.getByRole('alert')).toHaveCount(0);
       await expect(page.getByRole('button', { name: /^Descargar|^Copiar/ }).first()).toBeEnabled();
@@ -213,11 +230,17 @@ test.describe('RNF-03 Privacidad', () => {
   test('Ninguna herramienta envía datos', async ({ page }) => {
     const problemas = vigilar(page);
     const peticiones = [];
-    page.on('request', (peticion) => peticiones.push(peticion.url() + (peticion.postData() ?? '')));
+    page.on('request', (peticion) => {
+      if (new URL(peticion.url()).hostname !== HOST_EXTENSION_SEGURIDAD) {
+        peticiones.push(peticion.url() + (peticion.postData() ?? ''));
+      }
+    });
     await page.goto('/jwt/');
     await page.getByRole('button', { name: 'Cargar ejemplo' }).click();
     await page.getByRole('textbox', { name: 'Resultado' }).waitFor();
-    expect(peticiones.filter((url) => url.includes('eyJ'))).toEqual([]);
+    const token = textos.herramientas.jwt.ejemplo;
+    const formasToken = [token, Buffer.from(token).toString('base64'), encodeURIComponent(token)];
+    expect(peticiones.filter((peticion) => formasToken.some((forma) => peticion.includes(forma)))).toEqual([]);
     expect(problemas).toEqual([]);
   });
 });
@@ -225,17 +248,23 @@ test.describe('RNF-03 Privacidad', () => {
 test.describe('RNF-08 SEO', () => {
   test('Cada herramienta trae título y ayuda en el HTML inicial', async ({ request }) => {
     for (const id of ids) {
-      const html = await (await request.get(`/${id}/`)).text();
+      const html = await (await request.get(`/${rutaPublica(id)}/`)).text();
       const { nombre, uso } = textos.herramientas[id];
       expect(html).toContain(`<title>${nombre} | Navaja</title>`);
       expect(html).toContain('rel="canonical"');
-      expect(html).toContain(uso[0].replaceAll('&', '&amp;').replaceAll('"', '&quot;').replaceAll('<', '&lt;'));
+      expect(html).toContain(
+        uso[0]
+          .replaceAll('&', '&amp;')
+          .replaceAll('"', '&quot;')
+          .replaceAll('<', '&lt;')
+          .replaceAll('>', '&gt;'),
+      );
     }
   });
 });
 
 test.describe('RNF-02 Accesibilidad y RNF-06 Responsive', () => {
-  const rutas = ['/', '/favoritos/', '/recientes/', '/acerca-de/', '/privacidad/', '/no-existe/', ...ids.map((id) => `/${id}/`)];
+  const rutas = ['/', '/favoritos/', '/recientes/', '/acerca-de/', '/privacidad/', '/no-existe/', ...ids.map((id) => `/${rutaPublica(id)}/`)];
 
   for (const esquema of ['light', 'dark']) {
     for (const ruta of rutas) {

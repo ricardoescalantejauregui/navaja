@@ -1,0 +1,31 @@
+{
+  "id": "svg-a-componente",
+  "requerimientos": ["DIS-26", "RF-C1", "RF-C3", "RF-C4"],
+  "nombre": "SVG a componente",
+  "perfil": ["uxui", "dev"],
+  "categoria": "codificacion",
+  "prioridad": "P1",
+  "descripcionSeo": "Convierte SVG a componente JSX, componente Vue o URI de datos para CSS.",
+  "palabrasClave": ["svg", "componente", "jsx", "react", "vue", "data uri", "css", "camelcase"],
+  "entradas": [
+    { "nombre": "svg", "tipo": "texto", "tamanoMaximo": 1048576 },
+    { "nombre": "formato", "tipo": "opcion", "valores": ["jsx", "vue", "data-uri"] },
+    { "nombre": "nombreComponente", "tipo": "texto", "valorInicial": "Icono" }
+  ],
+  "salidas": [{ "nombre": "componente", "tipo": "texto" }],
+  "errores": [
+    { "codigo": "SVG_INVALIDO", "mensaje": "El SVG no es válido: {detalle}" },
+    { "codigo": "SVG_DOCTYPE_NO_ADMITIDO", "mensaje": "Los SVG con DOCTYPE no se admiten." },
+    { "codigo": "SVG_RAIZ_NO_ADMITIDA", "mensaje": "El elemento raíz debe ser svg." },
+    { "codigo": "SVG_DEMASIADO_GRANDE", "mensaje": "El SVG supera el límite de 1 MB." },
+    { "codigo": "SVG_COMPONENTE_FORMATO", "mensaje": "El formato de salida {formato} no está admitido." },
+    { "codigo": "SVG_COMPONENTE_NOMBRE", "mensaje": "El nombre del componente debe contener letras o números." }
+  ],
+  "criteriosAceptacion": [
+    "Genera componentes JSX y Vue y un data URI compatible con CSS",
+    "Convierte atributos SVG con guiones a camelCase en JSX",
+    "Elimina elementos activos y referencias externas antes de generar código",
+    "No interpreta el contenido del SVG como HTML ni ejecuta código de entrada"
+  ],
+  "apisNativas": ["DOMParser", "encodeURIComponent"]
+}

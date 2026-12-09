@@ -1,0 +1,37 @@
+{
+  "id": "bases-numericas",
+  "requerimientos": ["DEV-07", "RF-C2", "RF-C3", "RF-C4", "RF-C5", "RF-C6", "RF-C8"],
+  "nombre": "Bases numéricas",
+  "perfil": ["dev"],
+  "categoria": "formato",
+  "prioridad": "P0",
+  "descripcionSeo": "Convierte enteros entre binario, octal, decimal y hexadecimal en tu navegador, incluso si superan el rango seguro de JavaScript.",
+  "palabrasClave": ["binario", "octal", "decimal", "hexadecimal", "bigint", "bases"],
+  "entradas": [
+    { "nombre": "numero", "tipo": "texto", "requerido": true },
+    { "nombre": "base", "tipo": "opcion", "valores": ["2", "8", "10", "16"] }
+  ],
+  "salidas": [
+    { "nombre": "binario", "tipo": "texto" },
+    { "nombre": "octal", "tipo": "texto" },
+    { "nombre": "decimal", "tipo": "texto" },
+    { "nombre": "hexadecimal", "tipo": "texto" }
+  ],
+  "errores": [
+    { "codigo": "NUMERO_REQUERIDO", "mensaje": "Escribe un número entero para convertir." },
+    { "codigo": "BASE_NO_ADMITIDA", "mensaje": "La base {base} no está admitida." },
+    { "codigo": "DIGITO_INVALIDO", "mensaje": "El carácter «{digito}» no es válido en base {base}." }
+  ],
+  "limites": {
+    "tipo": "Enteros positivos, negativos o cero",
+    "precision": "Sin límite de precisión mediante BigInt"
+  },
+  "criteriosAceptacion": [
+    "Convierte un entero en base 2, 8, 10 o 16 a las otras tres bases",
+    "Conserva exactamente enteros mayores que Number.MAX_SAFE_INTEGER mediante BigInt",
+    "Acepta letras hexadecimales en mayúsculas o minúsculas y muestra el resultado hexadecimal en mayúsculas",
+    "Acepta enteros negativos y conserva el signo en todas las bases",
+    "Rechaza cualquier dígito que no pertenezca a la base elegida"
+  ],
+  "apisNativas": ["BigInt"]
+}

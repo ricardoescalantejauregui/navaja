@@ -1,0 +1,9 @@
+/* SPDX-License-Identifier: AGPL-3.0-only */
+.probador-fuentes-locales__lienzo {
+  display: block;
+  width: 100%;
+  height: auto;
+  max-width: 100rem;
+  border: 1px solid var(--color-resultado-division);
+  border-radius: var(--radio-control);
+}

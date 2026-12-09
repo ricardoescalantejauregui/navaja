@@ -1,0 +1,65 @@
+/* SPDX-License-Identifier: AGPL-3.0-only */
+.regex__salida {
+  display: grid;
+  gap: var(--espacio-4);
+  padding: 0 var(--espacio-3) var(--espacio-3);
+}
+
+.regex__bloque {
+  min-width: 0;
+}
+
+.regex__titulo {
+  margin-bottom: var(--espacio-2);
+  font-size: var(--texto-pequeno);
+  font-weight: 700;
+}
+
+.regex__vista,
+.regex__reemplazo {
+  max-height: 28rem;
+  overflow: auto;
+  padding: var(--espacio-3);
+  border: 1px solid var(--color-resultado-division);
+  border-radius: var(--radio-control);
+  background: var(--color-resultado-fondo);
+  color: var(--color-resultado-texto);
+  font-family: var(--tipografia-codigo);
+  font-size: 1.4rem;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.regex__resaltado {
+  border-radius: 0.2rem;
+  background: var(--color-agregado-fondo);
+  color: var(--color-agregado-marca);
+}
+
+.regex__lista {
+  display: grid;
+  gap: var(--espacio-2);
+  margin: 0;
+  padding-left: 2.8rem;
+}
+
+.regex__coincidencia {
+  padding: var(--espacio-2);
+  border-bottom: 1px solid var(--color-borde);
+}
+
+.regex__valor,
+.regex__grupos {
+  overflow-wrap: anywhere;
+}
+
+.regex__grupos,
+.regex__vacio {
+  margin-top: var(--espacio-1);
+  color: var(--color-resultado-texto);
+  font-size: var(--texto-pequeno);
+}
+
+.regex__vacio {
+  padding: var(--espacio-2) 0;
+}

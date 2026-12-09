@@ -1,0 +1,26 @@
+{
+  "id": "radius-formas",
+  "requerimientos": ["DIS-18", "RF-C1", "RF-C3", "RF-C4"],
+  "nombre": "Border-radius y formas",
+  "perfil": ["uxui", "grafico"],
+  "categoria": "color",
+  "prioridad": "P1",
+  "descripcionSeo": "Genera CSS border-radius para radios personalizados, círculos y formas tipo píldora.",
+  "palabrasClave": ["border-radius", "radio", "forma", "circulo", "pildora", "css"],
+  "entradas": [
+    { "nombre": "tipo", "tipo": "opcion", "valores": ["rectangulo", "personalizado", "pildora", "circulo"] },
+    { "nombre": "esquina", "tipo": "numero", "minimo": 0, "maximo": 50, "unidad": "rem" }
+  ],
+  "salidas": [{ "nombre": "css", "tipo": "reglas CSS" }],
+  "errores": [
+    { "codigo": "RADIO_TIPO", "mensaje": "La forma {tipo} no está admitida." },
+    { "codigo": "RADIO_ESQUINAS", "mensaje": "Cada radio debe ser un número entre 0 y 50 rem." }
+  ],
+  "criteriosAceptacion": [
+    "Genera radios independientes para las cuatro esquinas",
+    "Incluye formas rectangulares, píldora y círculo",
+    "Usa aspect-ratio: 1 para la forma circular",
+    "Rechaza radios fuera del rango de 0 a 50 rem"
+  ],
+  "apisNativas": []
+}

@@ -1,0 +1,35 @@
+{
+  "id": "regex",
+  "requerimientos": ["DEV-28", "RF-C1", "RF-C3", "RF-C4", "RF-C7"],
+  "nombre": "Probador de regex",
+  "perfil": ["dev"],
+  "categoria": "texto",
+  "prioridad": "P0",
+  "descripcionSeo": "Prueba expresiones regulares con banderas, coincidencias resaltadas, grupos y vista previa del reemplazo.",
+  "palabrasClave": ["regex", "expresion regular", "patron", "banderas", "coincidencias", "grupos", "reemplazo"],
+  "entradas": [
+    { "nombre": "patron", "tipo": "texto", "requerido": true },
+    { "nombre": "banderas", "tipo": "texto", "valorInicial": "g" },
+    { "nombre": "texto", "tipo": "texto", "requerido": true },
+    { "nombre": "reemplazo", "tipo": "texto" }
+  ],
+  "salidas": [
+    { "nombre": "coincidencias", "tipo": "lista" },
+    { "nombre": "reemplazo", "tipo": "texto" }
+  ],
+  "errores": [
+    { "codigo": "REGEX_PATRON_REQUERIDO", "mensaje": "Escribe un patrón de expresión regular." },
+    { "codigo": "REGEX_INVALIDA", "mensaje": "La expresión regular no es válida: {detalle}" },
+    { "codigo": "REGEX_TIEMPO_AGOTADO", "mensaje": "La expresión tardó más de 500 ms y se detuvo para proteger la página." },
+    { "codigo": "REGEX_WORKER", "mensaje": "No se pudo iniciar el proceso aislado para probar la expresión." }
+  ],
+  "limites": { "tiempoMaximoMilisegundos": 500, "proceso": "Web Worker" },
+  "criteriosAceptacion": [
+    "Prueba patrones y banderas nativas de JavaScript y muestra coincidencias y grupos",
+    "Resalta cada coincidencia en el texto original y muestra el reemplazo resultante",
+    "Muestra un error comprensible para patrones o banderas inválidas",
+    "Termina el Web Worker y muestra un error si el procesamiento supera 500 ms",
+    "No interpreta el contenido del usuario como HTML ni ejecuta código generado"
+  ],
+  "apisNativas": ["RegExp", "String.replace", "Worker"]
+}

@@ -1,0 +1,26 @@
+{
+  "id": "gzip",
+  "requerimientos": ["DEV-17", "RF-C1", "RF-C3", "RF-C4", "RF-C7"],
+  "nombre": "Compresión GZip",
+  "perfil": ["dev"],
+  "categoria": "codificacion",
+  "prioridad": "P0",
+  "descripcionSeo": "Comprime texto con GZip localmente y representa los bytes como Base64, o los descomprime.",
+  "palabrasClave": ["gzip", "comprimir", "descomprimir", "base64", "deflate", "texto"],
+  "entradas": [
+    { "nombre": "texto", "tipo": "texto" },
+    { "nombre": "accion", "tipo": "opcion", "valores": ["comprimir", "descomprimir"] }
+  ],
+  "salidas": [{ "nombre": "texto", "tipo": "texto" }],
+  "errores": [
+    { "codigo": "GZIP_INVALIDO", "mensaje": "La entrada no es GZip en Base64 válido." },
+    { "codigo": "GZIP_NO_DISPONIBLE", "mensaje": "Tu navegador no admite esta función." }
+  ],
+  "criteriosAceptacion": [
+    "Comprime texto UTF-8 como GZip y lo codifica en Base64",
+    "Descomprime texto GZip presentado en Base64",
+    "Muestra los tamaños de entrada y salida",
+    "Muestra un error comprensible para GZip o Base64 inválidos"
+  ],
+  "apisNativas": ["CompressionStream", "DecompressionStream", "Blob.stream"]
+}

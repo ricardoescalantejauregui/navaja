@@ -1,0 +1,38 @@
+{
+  "id": "validador-esquema-json",
+  "requerimientos": ["DEV-04", "RF-C1", "RF-C3", "RF-C4", "RF-C7"],
+  "nombre": "Validador JSON Schema",
+  "perfil": ["dev"],
+  "categoria": "formato",
+  "prioridad": "P2",
+  "descripcionSeo": "Valida JSON con un subconjunto local de JSON Schema y muestra errores con su ruta.",
+  "palabrasClave": ["json", "schema", "validar", "esquema", "required", "properties", "items", "pattern"],
+  "entradas": [
+    { "nombre": "json", "tipo": "texto", "requerido": true },
+    { "nombre": "esquema", "tipo": "texto", "requerido": true }
+  ],
+  "salidas": [
+    { "nombre": "valido", "tipo": "booleano" },
+    { "nombre": "errores", "tipo": "lista", "ruta": "JSONPath" }
+  ],
+  "errores": [
+    { "codigo": "JSON_INVALIDO", "mensaje": "El texto no contiene un JSON válido." },
+    { "codigo": "ESQUEMA_JSON_INVALIDO", "mensaje": "El esquema no contiene un JSON válido." },
+    { "codigo": "ESQUEMA_INVALIDO", "mensaje": "La definición del esquema es inválida: {detalle}." },
+    { "codigo": "ESQUEMA_OBJETO_REQUERIDO", "mensaje": "El esquema en {ruta} debe ser un objeto JSON." },
+    { "codigo": "ESQUEMA_CLAVE_NO_ADMITIDA", "mensaje": "La palabra clave {clave} en {ruta} no está admitida." },
+    { "codigo": "ESQUEMA_PATRON_INVALIDO", "mensaje": "El patrón del esquema en {ruta} no es una expresión regular válida." },
+    { "codigo": "ESQUEMA_TIEMPO_AGOTADO", "mensaje": "La validación tardó más de 500 ms y se detuvo para proteger la página." },
+    { "codigo": "ESQUEMA_WORKER", "mensaje": "No se pudo iniciar el proceso aislado de validación." }
+  ],
+  "limites": { "erroresMaximos": 100, "proceso": "Web Worker" },
+  "criteriosAceptacion": [
+    "Admite type, required, properties, items, enum, minimum, maximum y pattern",
+    "Devuelve una lista con ruta y explicación por cada incumplimiento",
+    "Explica los errores de tipo, propiedad requerida, enum, mínimo, máximo y patrón",
+    "Muestra JSON válido cuando no hay incumplimientos",
+    "Rechaza palabras clave fuera del subconjunto admitido en vez de ignorarlas",
+    "Ejecuta la validación en un Web Worker con un límite de 500 ms"
+  ],
+  "apisNativas": ["JSON.parse", "RegExp", "Worker"]
+}

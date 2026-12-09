@@ -1,0 +1,26 @@
+{
+  "id": "fecha-unix",
+  "requerimientos": ["DEV-08", "RF-C1", "RF-C3", "RF-C4"],
+  "nombre": "Fecha y Unix timestamp",
+  "perfil": ["dev"],
+  "categoria": "tiempo",
+  "prioridad": "P0",
+  "descripcionSeo": "Convierte fechas, ISO 8601 y timestamps Unix en segundos o milisegundos.",
+  "palabrasClave": ["fecha", "timestamp", "unix", "iso 8601", "utc", "milisegundos"],
+  "entradas": [{ "nombre": "fechaOTimestamp", "tipo": "texto" }],
+  "salidas": [
+    { "nombre": "fechaLocal", "tipo": "fecha" },
+    { "nombre": "utc", "tipo": "fecha" },
+    { "nombre": "iso", "tipo": "texto" },
+    { "nombre": "segundos", "tipo": "numero" },
+    { "nombre": "milisegundos", "tipo": "numero" }
+  ],
+  "errores": [{ "codigo": "FECHA_INVALIDA", "mensaje": "No se reconoce la fecha o está fuera de rango." }],
+  "criteriosAceptacion": [
+    "Acepta timestamps Unix en segundos o milisegundos y fechas legibles por Date",
+    "Muestra fecha local, UTC, ISO 8601 y valores Unix",
+    "Interpreta el timestamp cero como el inicio de Unix",
+    "Rechaza fechas inválidas o fuera del rango de Date"
+  ],
+  "apisNativas": ["Date", "Intl.DateTimeFormat"]
+}

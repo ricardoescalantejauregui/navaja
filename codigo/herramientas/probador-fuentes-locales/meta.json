@@ -1,0 +1,27 @@
+{
+  "id": "probador-fuentes-locales",
+  "requerimientos": ["DIS-12", "RF-C1", "RF-C3", "RF-C4"],
+  "nombre": "Probador de fuentes locales",
+  "perfil": ["uxui", "grafico"],
+  "categoria": "tipografia",
+  "prioridad": "P1",
+  "descripcionSeo": "Previsualiza una fuente WOFF, WOFF2, TTF u OTF elegida desde tu equipo con texto editable.",
+  "palabrasClave": ["tipografia", "fuente local", "woff2", "woff", "ttf", "otf", "previsualizar"],
+  "entradas": [
+    { "nombre": "fuente", "tipo": "archivo", "extensiones": ["woff", "woff2", "ttf", "otf"], "tamanoMaximo": 10485760 },
+    { "nombre": "textoMuestra", "tipo": "texto", "longitudMaxima": 5000 }
+  ],
+  "salidas": [{ "nombre": "vistaPrevia", "tipo": "canvas" }],
+  "errores": [
+    { "codigo": "FUENTE_API_NO_DISPONIBLE", "mensaje": "Tu navegador no admite la carga local de fuentes." },
+    { "codigo": "FUENTE_ARCHIVO_INVALIDO", "mensaje": "El archivo de fuente no es válido o no se puede cargar." },
+    { "codigo": "FUENTE_MUESTRA_INVALIDA", "mensaje": "El texto de muestra debe tener entre 1 y 5000 caracteres." }
+  ],
+  "limites": { "archivoMaximoBytes": 10485760, "textoMuestraMaximo": 5000 },
+  "criteriosAceptacion": [
+    "Carga localmente archivos WOFF, WOFF2, TTF y OTF seleccionados por la persona",
+    "Muestra el texto configurable con la fuente cargada",
+    "No envía la fuente a una red ni guarda el archivo después de cerrar la herramienta"
+  ],
+  "apisNativas": ["FontFace", "FontFaceSet", "CanvasRenderingContext2D"]
+}

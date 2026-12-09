@@ -47,4 +47,9 @@ export async function cargarManifiesto() {
 
 export const obtenerHerramientas = () => manifiesto.herramientas;
 export const obtenerCategorias = () => manifiesto.categorias;
-export const obtenerHerramienta = (id) => manifiesto.herramientas.find((herramienta) => herramienta.id === id);
+export function buscarHerramienta(herramientas, id) {
+  return herramientas.find((herramienta) =>
+    herramienta.id === id || (herramienta.ruta ?? herramienta.id) === id,
+  );
+}
+export const obtenerHerramienta = (id) => buscarHerramienta(manifiesto.herramientas, id);

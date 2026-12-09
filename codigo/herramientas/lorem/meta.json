@@ -1,0 +1,28 @@
+{
+  "id": "lorem",
+  "requerimientos": ["DEV-24", "RF-C1", "RF-C3", "RF-C4"],
+  "nombre": "Generador Lorem ipsum",
+  "perfil": ["dev", "uxui", "grafico"],
+  "categoria": "generacion",
+  "prioridad": "P0",
+  "descripcionSeo": "Genera texto de relleno en latín o español por cantidad exacta de palabras, frases o párrafos.",
+  "palabrasClave": ["lorem ipsum", "texto de relleno", "palabras", "frases", "parrafos", "espanol", "latin"],
+  "entradas": [
+    { "nombre": "cantidad", "tipo": "numero", "minimo": 1, "maximo": 1000 },
+    { "nombre": "unidad", "tipo": "opcion", "valores": ["palabras", "frases", "parrafos"] },
+    { "nombre": "idioma", "tipo": "opcion", "valores": ["latin", "espanol"] }
+  ],
+  "salidas": [{ "nombre": "texto", "tipo": "texto" }],
+  "errores": [
+    { "codigo": "CANTIDAD_INVALIDA", "mensaje": "La cantidad debe ser un entero entre 1 y 1000." },
+    { "codigo": "UNIDAD_NO_ADMITIDA", "mensaje": "La unidad {unidad} no está admitida." },
+    { "codigo": "IDIOMA_NO_ADMITIDO", "mensaje": "El idioma {idioma} no está admitido." }
+  ],
+  "limites": { "cantidadMinima": 1, "cantidadMaxima": 1000 },
+  "criteriosAceptacion": [
+    "Genera exactamente la cantidad de palabras, frases o párrafos solicitada",
+    "Permite generar texto en latín o español",
+    "Rechaza cantidades no enteras o fuera del rango de 1 a 1000"
+  ],
+  "apisNativas": []
+}

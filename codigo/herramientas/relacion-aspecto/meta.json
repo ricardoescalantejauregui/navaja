@@ -1,0 +1,28 @@
+{
+  "id": "relacion-aspecto",
+  "requerimientos": ["DIS-15", "RF-C1", "RF-C3", "RF-C4"],
+  "nombre": "Calculadora de relación de aspecto",
+  "perfil": ["uxui", "grafico"],
+  "categoria": "color",
+  "prioridad": "P1",
+  "descripcionSeo": "Calcula la relación de aspecto simplificada y el factor decimal desde el ancho y alto de un elemento.",
+  "palabrasClave": ["relacion de aspecto", "aspect ratio", "ancho", "alto", "proporcion", "calcular"],
+  "entradas": [
+    { "nombre": "ancho", "tipo": "numero", "minimo": 1, "maximo": 100000 },
+    { "nombre": "alto", "tipo": "numero", "minimo": 1, "maximo": 100000 }
+  ],
+  "salidas": [
+    { "nombre": "proporcion", "tipo": "relacion simplificada" },
+    { "nombre": "factor", "tipo": "decimal" }
+  ],
+  "errores": [
+    { "codigo": "DIMENSIONES_INVALIDAS", "mensaje": "El ancho y el alto deben ser enteros entre 1 y 100000." }
+  ],
+  "criteriosAceptacion": [
+    "Calcula la proporción mediante el máximo común divisor",
+    "Muestra el factor decimal con cuatro decimales",
+    "Admite dimensiones cuadradas y formatos comunes como 16:9 o 4:3",
+    "Rechaza dimensiones fuera de rango o no enteras"
+  ],
+  "apisNativas": []
+}

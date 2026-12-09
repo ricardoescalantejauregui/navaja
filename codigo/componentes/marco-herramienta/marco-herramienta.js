@@ -98,9 +98,12 @@ export function crearSalidaTexto({ archivo } = {}) {
   };
 }
 
-export function crearMarco({ id, opciones = [], entrada = {}, salida = crearSalidaTexto(), procesar }) {
+export function crearMarco({ id, opciones = [], campos = [], entrada = {}, salida = crearSalidaTexto(), procesar, alDestruir }) {
   const prefijo = `herramientas.${id}`;
   const valores = Object.fromEntries(opciones.map((opcion) => [opcion.nombre, opcion.inicial ?? opcion.valores[0]]));
+  const valoresCampos = Object.fromEntries(
+    campos.map(({ nombre, tipo, inicial }) => [nombre, inicial ?? (tipo === 'checkbox' ? false : '')]),
+  );
   let archivoActual = null;
   let temporizador;
   let turno = 0;
@@ -123,6 +126,49 @@ export function crearMarco({ id, opciones = [], entrada = {}, salida = crearSali
         temporizador = setTimeout(ejecutar, ESPERA_ESCRITURA);
       },
     },
+  });
+  if (entrada.inicial !== undefined) {
+    campo.value = typeof entrada.inicial === 'function' ? entrada.inicial() : entrada.inicial;
+  }
+
+  const controlesCampos = campos.map(({ nombre, tipo = 'text', autocompletar = 'off', inicial, visibleSi }) => {
+    const idCampo = `marco-${id}-${nombre}`;
+    const etiqueta = t(`${prefijo}.campos.${nombre}.etiqueta`);
+    const valorInicial = inicial ?? (tipo === 'checkbox' ? false : '');
+    const esArea = tipo === 'textarea';
+    const campoSecundario = el(esArea ? 'textarea' : 'input', {
+      clase: 'marco-herramienta__campo-secundario',
+      id: idCampo,
+      ...(esArea ? {} : { type: tipo }),
+      checked: tipo === 'checkbox' ? valoresCampos[nombre] : null,
+      autocomplete: autocompletar,
+      autocapitalize: 'off',
+      spellcheck: 'false',
+      eventos: {
+        [tipo === 'checkbox' ? 'change' : 'input']: () => {
+          valoresCampos[nombre] = tipo === 'checkbox' ? campoSecundario.checked : campoSecundario.value;
+          clearTimeout(temporizador);
+          temporizador = setTimeout(ejecutar, ESPERA_ESCRITURA);
+        },
+      },
+    });
+    if (tipo !== 'checkbox') campoSecundario.value = valoresCampos[nombre];
+    return {
+      nombre,
+      entrada: campoSecundario,
+      tipo,
+      inicial: valorInicial,
+      visibleSi,
+      elemento: el(
+        'label',
+        {
+          clase: `marco-herramienta__campo-extra${tipo === 'checkbox' ? ' marco-herramienta__campo-extra--casilla' : ''}`,
+          for: idCampo,
+        },
+        etiqueta,
+        campoSecundario,
+      ),
+    };
   });
 
   const selectorArchivo = el('input', {
@@ -161,7 +207,10 @@ export function crearMarco({ id, opciones = [], entrada = {}, salida = crearSali
     const texto = campo.value;
     const usaArchivo = tipoEntrada() === 'archivo';
     const hayArchivo = archivoActual !== null;
-    const hayEntrada = usaArchivo ? hayArchivo : (hayArchivo && entrada.archivoOpcional) || texto !== '';
+    const estadoEntrada = { texto, archivo: archivoActual, opciones: { ...valores }, campos: { ...valoresCampos } };
+    const hayEntrada = typeof entrada.hayEntrada === 'function'
+      ? entrada.hayEntrada(estadoEntrada)
+      : usaArchivo ? hayArchivo : (hayArchivo && entrada.archivoOpcional) || texto !== '';
 
     limpiarError();
     if (!hayEntrada) {
@@ -172,9 +221,8 @@ export function crearMarco({ id, opciones = [], entrada = {}, salida = crearSali
     mostrarCargador();
     try {
       const resultado = await procesar({
+        ...estadoEntrada,
         texto: usaArchivo ? '' : texto,
-        archivo: archivoActual,
-        opciones: { ...valores },
       });
       if (miTurno !== turno) return;
       salida.mostrar(resultado);
@@ -237,21 +285,28 @@ export function crearMarco({ id, opciones = [], entrada = {}, salida = crearSali
 
   function pintarEntrada() {
     const usaArchivo = tipoEntrada() === 'archivo';
+    const mostrarCampoEntrada = typeof entrada.visibleSi !== 'function' || entrada.visibleSi(valores);
     const mostrarZona = usaArchivo || (entrada.archivoOpcional && archivoActual);
+    rotuloEntrada.hidden = typeof entrada.visibleSi === 'function' && !mostrarCampoEntrada && !mostrarZona;
     cuerpoEntrada.replaceChildren(
       error,
-      mostrarZona ? crearZonaArchivo() : campo,
+      ...controlesCampos
+        .filter(({ visibleSi }) => typeof visibleSi !== 'function' || visibleSi(valores))
+        .map(({ elemento }) => elemento),
+      ...(mostrarZona ? [crearZonaArchivo()] : mostrarCampoEntrada ? [campo] : []),
       selectorArchivo,
     );
 
     const acciones = [];
     if (!mostrarZona) {
-      acciones.push(crearBoton('pegar', t('marco.pegar'), pegar));
-      if (tValor(`${prefijo}.ejemplo`) !== undefined || entrada.crearEjemplo) {
-        acciones.push(crearBoton('ejemplo', t('marco.ejemplo'), cargarEjemplo));
-      }
-      if (entrada.archivoComoTexto || entrada.archivoOpcional) {
-        acciones.push(crearBoton('archivo', t('marco.abrirArchivo'), () => selectorArchivo.click()));
+      if (mostrarCampoEntrada) {
+        acciones.push(crearBoton('pegar', t('marco.pegar'), pegar));
+        if (tValor(`${prefijo}.ejemplo`) !== undefined || entrada.crearEjemplo) {
+          acciones.push(crearBoton('ejemplo', t('marco.ejemplo'), cargarEjemplo));
+        }
+        if (entrada.archivoComoTexto || entrada.archivoOpcional) {
+          acciones.push(crearBoton('archivo', t('marco.abrirArchivo'), () => selectorArchivo.click()));
+        }
       }
       acciones.push(crearBoton('limpiar', t('marco.limpiar'), limpiar));
     }
@@ -275,6 +330,11 @@ export function crearMarco({ id, opciones = [], entrada = {}, salida = crearSali
 
   function limpiar() {
     campo.value = '';
+    for (const { nombre, entrada: entradaCampo, tipo, inicial } of controlesCampos) {
+      valoresCampos[nombre] = tipo === 'checkbox' ? inicial : '';
+      if (tipo === 'checkbox') entradaCampo.checked = Boolean(inicial);
+      else entradaCampo.value = '';
+    }
     archivoActual = null;
     limpiarError();
     vaciarResultado();
@@ -298,7 +358,8 @@ export function crearMarco({ id, opciones = [], entrada = {}, salida = crearSali
       'descargar',
       descarga.etiqueta,
       async () => {
-        const { blob, nombre } = await descarga.obtener();
+        const obtenido = descarga.obtener();
+        const { blob, nombre } = obtenido && typeof obtenido.then === 'function' ? await obtenido : obtenido;
         descargarBlob(blob, nombre);
         mostrarAviso(t('marco.descargado'));
       },
@@ -351,13 +412,18 @@ export function crearMarco({ id, opciones = [], entrada = {}, salida = crearSali
     });
   }
 
+  const rotuloEntrada = el(
+    'label',
+    { clase: 'marco-herramienta__rotulo', for: ID_CAMPO },
+    t(`${prefijo}.etiquetaEntrada`) === `${prefijo}.etiquetaEntrada` ? t('marco.entrada') : t(`${prefijo}.etiquetaEntrada`),
+  );
   const panelEntrada = el(
     'section',
     { clase: 'marco-herramienta__panel marco-herramienta__panel--entrada', 'aria-label': t('marco.entrada') },
     el(
       'div',
       { clase: 'marco-herramienta__barra' },
-      el('label', { clase: 'marco-herramienta__rotulo', for: ID_CAMPO }, t(`${prefijo}.etiquetaEntrada`) === `${prefijo}.etiquetaEntrada` ? t('marco.entrada') : t(`${prefijo}.etiquetaEntrada`)),
+      rotuloEntrada,
       accionesEntrada,
     ),
     cuerpoEntrada,
@@ -379,8 +445,9 @@ export function crearMarco({ id, opciones = [], entrada = {}, salida = crearSali
   actualizarAccionesResultado(false);
   actualizarVisibilidadOpciones();
   pintarEntrada();
+  if (campo.value !== '') setTimeout(ejecutar, 0);
 
-  return el(
+  const marco = el(
     'article',
     { clase: 'marco-herramienta' },
     crearEncabezadoHerramienta(id),
@@ -389,4 +456,6 @@ export function crearMarco({ id, opciones = [], entrada = {}, salida = crearSali
     el('div', { clase: 'marco-herramienta__banco' }, panelEntrada, panelResultado),
     crearAyudaHerramienta(id),
   );
+  if (typeof alDestruir === 'function') marco.alDestruir = alDestruir;
+  return marco;
 }

@@ -33,9 +33,13 @@ function agregarHijos(elemento, hijos) {
 
 export function descargarBlob(blob, nombre) {
   const url = URL.createObjectURL(blob);
-  const enlace = el('a', { href: url, download: nombre });
+  const enlace = el('a', { href: url, download: nombre, 'aria-label': nombre });
+  document.body.append(enlace);
   enlace.click();
-  setTimeout(() => URL.revokeObjectURL(url), 1000);
+  setTimeout(() => {
+    enlace.remove();
+    URL.revokeObjectURL(url);
+  }, 1000);
 }
 
 export function formatearTamano(bytes) {

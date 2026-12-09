@@ -1,7 +1,23 @@
 // SPDX-License-Identifier: AGPL-3.0-only
 import { describe, test } from 'node:test';
 import assert from 'node:assert/strict';
-import { formatearJson, minificarJson } from './logica.js';
+import { analizarJson, formatearJson, minificarJson } from './logica.js';
+
+describe('DEV-01 analizarJson', () => {
+  test('devuelve objetos y arreglos anidados', () => {
+    assert.deepEqual(analizarJson('{"usuario":{"nombre":"Ana"},"etiquetas":["a","b"]}'), {
+      usuario: { nombre: 'Ana' },
+      etiquetas: ['a', 'b'],
+    });
+  });
+
+  test('conserva los errores de sintaxis con línea y columna', () => {
+    assert.throws(() => analizarJson('{"a":}'), {
+      codigo: 'JSON_INVALIDO',
+      datos: { linea: 1, columna: 6 },
+    });
+  });
+});
 
 describe('DEV-01 formatearJson', () => {
   test('con 2 espacios produce 7 líneas y la segunda lleva sangría', () => {

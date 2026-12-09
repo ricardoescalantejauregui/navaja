@@ -1,0 +1,29 @@
+{
+  "id": "tabla-markdown",
+  "requerimientos": ["DEV-27", "RF-C1", "RF-C3", "RF-C4"],
+  "nombre": "Generador de tablas Markdown",
+  "perfil": ["dev", "uxui"],
+  "categoria": "formato",
+  "prioridad": "P1",
+  "descripcionSeo": "Convierte CSV o celdas separadas por tabuladores en tablas Markdown con alineación por columna.",
+  "palabrasClave": ["markdown", "tabla", "csv", "celdas", "alineacion", "formatear"],
+  "entradas": [
+    { "nombre": "datos", "tipo": "texto", "requerido": true },
+    { "nombre": "modo", "tipo": "opcion", "valores": ["csv", "tabuladores"] },
+    { "nombre": "alineacion", "tipo": "opcion", "valores": ["automatica", "izquierda", "centrada", "derecha"] }
+  ],
+  "salidas": [{ "nombre": "tabla", "tipo": "texto Markdown" }],
+  "errores": [
+    { "codigo": "CSV_COMILLAS", "mensaje": "El CSV contiene una celda con comillas sin cerrar." },
+    { "codigo": "TABLA_MODO", "mensaje": "El modo {modo} no está admitido." },
+    { "codigo": "TABLA_ALINEACION", "mensaje": "La alineación {alineacion} no está admitida." }
+  ],
+  "criteriosAceptacion": [
+    "Convierte CSV o filas separadas por tabuladores en una tabla Markdown",
+    "Escapa los caracteres | y las barras inversas dentro de las celdas",
+    "Permite definir la alineación por columna mediante una fila opcional con left, center o right",
+    "Permite forzar la alineación izquierda, centrada o derecha para todas las columnas",
+    "Admite campos CSV entrecomillados, comas internas y saltos de línea en celdas"
+  ],
+  "apisNativas": []
+}

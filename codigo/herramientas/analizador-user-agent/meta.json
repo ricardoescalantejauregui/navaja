@@ -1,0 +1,24 @@
+{
+  "id": "analizador-user-agent",
+  "requerimientos": ["DEV-36", "RF-C1", "RF-C3", "RF-C4"],
+  "nombre": "Analizador de User-Agent",
+  "perfil": ["dev"],
+  "categoria": "codificacion",
+  "prioridad": "P2",
+  "descripcionSeo": "Identifica navegador, versión, sistema operativo y tipo de dispositivo a partir de una cadena User-Agent.",
+  "palabrasClave": ["user-agent", "ua", "navegador", "version", "sistema operativo", "dispositivo"],
+  "entradas": [{ "nombre": "userAgent", "tipo": "texto", "valorInicial": "navigator.userAgent" }],
+  "salidas": [
+    { "nombre": "navegador", "tipo": "texto" },
+    { "nombre": "version", "tipo": "texto" },
+    { "nombre": "sistema", "tipo": "texto" },
+    { "nombre": "dispositivo", "tipo": "texto" }
+  ],
+  "criteriosAceptacion": [
+    "Reconoce Chrome, Edge, Firefox, Safari y Opera en escritorio y móvil",
+    "Identifica la versión del navegador, sistema operativo y tipo de dispositivo",
+    "Usa la cadena User-Agent propia del navegador como valor inicial",
+    "No envía la cadena User-Agent a una red"
+  ],
+  "apisNativas": ["Navigator.userAgent"]
+}

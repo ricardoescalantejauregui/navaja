@@ -1,0 +1,31 @@
+{
+  "id": "redimensionar-imagen",
+  "requerimientos": ["DIS-24", "RF-C1", "RF-C3", "RF-C4", "RF-C7"],
+  "nombre": "Redimensionar y recortar imágenes",
+  "perfil": ["uxui", "grafico"],
+  "categoria": "color",
+  "prioridad": "P1",
+  "descripcionSeo": "Redimensiona o recorta imágenes al centro con ancho y alto objetivo configurables.",
+  "palabrasClave": ["imagen", "redimensionar", "recortar", "crop", "ancho", "alto", "resize"],
+  "entradas": [
+    { "nombre": "imagen", "tipo": "archivo", "aceptar": "image/*", "tamanoMaximo": 10485760 },
+    { "nombre": "modo", "tipo": "opcion", "valores": ["redimensionar", "recortar"] },
+    { "nombre": "ancho", "tipo": "numero", "minimo": 1, "maximo": 8192 },
+    { "nombre": "alto", "tipo": "numero", "minimo": 1, "maximo": 8192 }
+  ],
+  "salidas": [{ "nombre": "imagen", "tipo": "archivo" }],
+  "errores": [
+    { "codigo": "IMAGEN_ARCHIVO_INVALIDO", "mensaje": "No se pudo leer la imagen seleccionada." },
+    { "codigo": "IMAGEN_DIMENSIONES_EXCESIVAS", "mensaje": "La imagen supera el límite de 40 megapíxeles." },
+    { "codigo": "DIMENSIONES_DESTINO_INVALIDAS", "mensaje": "El ancho y el alto deben ser enteros entre 1 y 8192 píxeles." },
+    { "codigo": "IMAGEN_WORKER", "mensaje": "No se pudo procesar la imagen localmente." }
+  ],
+  "limites": { "archivoMaximoBytes": 10485760, "pixelesMaximos": 40000000, "dimensionDestinoMaxima": 8192 },
+  "criteriosAceptacion": [
+    "Permite redimensionar una imagen a dimensiones objetivo",
+    "Permite recortar al centro para ajustar la proporción objetivo",
+    "Devuelve una imagen PNG con las dimensiones solicitadas",
+    "Procesa imágenes en un Web Worker cuando está disponible sin subirlas a una red"
+  ],
+  "apisNativas": ["createImageBitmap", "OffscreenCanvas", "Worker"]
+}

@@ -1,0 +1,26 @@
+{
+  "id": "formateador-json",
+  "requerimientos": ["DEV-01", "RF-C1", "RF-C3", "RF-C4"],
+  "nombre": "Formateador JSON",
+  "perfil": ["dev"],
+  "categoria": "formato",
+  "prioridad": "P0",
+  "descripcionSeo": "Valida, formatea, minifica y muestra JSON en una vista de árbol plegable.",
+  "palabrasClave": ["json", "formatear", "minificar", "validar", "indentar", "arbol", "vista de árbol"],
+  "entradas": [
+    { "nombre": "json", "tipo": "texto", "requerido": true },
+    { "nombre": "accion", "tipo": "opcion", "valores": ["formatear", "minificar", "arbol"] },
+    { "nombre": "sangria", "tipo": "opcion", "valores": ["2", "4", "tab"] }
+  ],
+  "salidas": [{ "nombre": "json", "tipo": "texto o arbol" }],
+  "errores": [
+    { "codigo": "JSON_INVALIDO", "mensaje": "JSON no válido en la línea {linea}, columna {columna}." },
+    { "codigo": "JSON_INVALIDO_SIN_POSICION", "mensaje": "JSON no válido. Revisa comas, comillas y llaves." }
+  ],
+  "criteriosAceptacion": [
+    "Formatea JSON con 2 o 4 espacios o tabulador y permite minificarlo",
+    "Muestra los objetos y arreglos como nodos plegables en la vista de árbol",
+    "Indica la línea y columna cuando el JSON es inválido"
+  ],
+  "apisNativas": ["JSON.parse", "JSON.stringify", "HTMLDetailsElement"]
+}

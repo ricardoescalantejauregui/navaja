@@ -1,0 +1,29 @@
+{
+  "id": "datos-falsos",
+  "requerimientos": ["DEV-25", "RF-C1", "RF-C3", "RF-C4"],
+  "nombre": "Generador de datos falsos",
+  "perfil": ["dev"],
+  "categoria": "generacion",
+  "prioridad": "P1",
+  "descripcionSeo": "Genera conjuntos ficticios en JSON o CSV con nombres, correos, teléfonos, direcciones, RFC y CURP de formato plausible.",
+  "palabrasClave": ["datos falsos", "datos de prueba", "json", "csv", "rfc", "curp", "generador"],
+  "entradas": [
+    { "nombre": "cantidad", "tipo": "numero", "minimo": 1, "maximo": 100 },
+    { "nombre": "campos", "tipo": "booleano multiple" },
+    { "nombre": "formato", "tipo": "opcion", "valores": ["json", "csv"] }
+  ],
+  "salidas": [{ "nombre": "datos", "tipo": "texto" }],
+  "errores": [
+    { "codigo": "DATOS_CANTIDAD", "mensaje": "La cantidad debe ser un entero entre 1 y 100." },
+    { "codigo": "DATOS_CAMPOS", "mensaje": "Selecciona al menos un campo para generar." },
+    { "codigo": "DATOS_FORMATO", "mensaje": "El formato {formato} no está admitido." }
+  ],
+  "limites": { "cantidadMinima": 1, "cantidadMaxima": 100 },
+  "criteriosAceptacion": [
+    "Genera entre 1 y 100 registros ficticios en JSON o CSV",
+    "Permite seleccionar nombres, correos, teléfonos, direcciones, RFC y CURP",
+    "RFC y CURP cumplen el formato estructural, pero no se verifican contra registros reales",
+    "Los correos usan el dominio reservado ejemplo.test"
+  ],
+  "apisNativas": ["JSON.stringify"]
+}

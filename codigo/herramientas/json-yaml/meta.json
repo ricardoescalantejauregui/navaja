@@ -1,0 +1,35 @@
+{
+  "id": "json-yaml",
+  "requerimientos": ["DEV-05", "RF-C2", "RF-C5", "RF-C8"],
+  "nombre": "JSON ↔ YAML",
+  "perfil": ["dev"],
+  "categoria": "formato",
+  "prioridad": "P0",
+  "descripcionSeo": "Convierte datos entre JSON y YAML directamente en tu navegador, sin enviar información a ningún servidor.",
+  "palabrasClave": ["json", "yaml", "convertir", "formato", "datos"],
+  "entradas": [
+    { "nombre": "texto", "tipo": "texto o archivo de texto", "requerido": true },
+    { "nombre": "conversion", "tipo": "opcion", "valores": ["json-a-yaml", "yaml-a-json"] }
+  ],
+  "salidas": [
+    { "nombre": "resultado", "tipo": "texto", "formatos": ["JSON", "YAML"] }
+  ],
+  "errores": [
+    { "codigo": "JSON_INVALIDO", "mensaje": "El JSON no es válido: {detalle}" },
+    { "codigo": "YAML_INVALIDO", "mensaje": "El YAML no es válido en la línea {linea}: {detalle}" },
+    { "codigo": "YAML_TIPO_NO_ADMITIDO", "mensaje": "El YAML contiene una característica no admitida en la línea {linea}." }
+  ],
+  "limites": {
+    "tamanoMaximoEntrada": "10 MB",
+    "yamlAdmitido": "Mapas, listas, cadenas, números, booleanos, null, comentarios y colecciones en bloque"
+  },
+  "criteriosAceptacion": [
+    "Convierte objetos y listas JSON a YAML legible con sangría de dos espacios",
+    "Convierte mapas y listas YAML a JSON con sangría de dos espacios",
+    "La ida y vuelta conserva mapas, listas, cadenas, números, booleanos, null y colecciones vacías",
+    "Las cadenas que parecen booleanos, números o null conservan su tipo de cadena",
+    "Un JSON inválido muestra un error explicativo",
+    "Un YAML mal formado indica la línea del error"
+  ],
+  "apisNativas": ["JSON.parse", "JSON.stringify", "File.text"]
+}

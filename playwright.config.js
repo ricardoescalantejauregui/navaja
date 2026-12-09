@@ -10,7 +10,7 @@ export default defineConfig({
   // axe puede tardar más de 30 s por página en WebKit cuando el equipo está cargado.
   timeout: 60_000,
   reporter: 'list',
-  use: { baseURL: `http://localhost:${PUERTO}` },
+  use: { baseURL: `http://localhost:${PUERTO}`, acceptDownloads: true },
   webServer: {
     command: 'npm run construir && npm run publicacion',
     url: `http://localhost:${PUERTO}`,

@@ -1,0 +1,34 @@
+{
+  "id": "json-csv",
+  "requerimientos": ["DEV-06", "RF-C1", "RF-C3", "RF-C4"],
+  "nombre": "JSON ↔ CSV",
+  "perfil": ["dev"],
+  "categoria": "formato",
+  "prioridad": "P1",
+  "descripcionSeo": "Convierte arreglos de objetos JSON a CSV y CSV a JSON con separador configurable.",
+  "palabrasClave": ["json", "csv", "convertir", "separador", "comillas", "arreglo", "tabla"],
+  "entradas": [
+    { "nombre": "datos", "tipo": "texto", "requerido": true },
+    { "nombre": "sentido", "tipo": "opcion", "valores": ["json-csv", "csv-json"] },
+    { "nombre": "separador", "tipo": "opcion", "valores": [",", ";", "tabulador"] }
+  ],
+  "salidas": [{ "nombre": "datos", "tipo": "texto" }],
+  "errores": [
+    { "codigo": "JSON_INVALIDO", "mensaje": "El texto no contiene un JSON válido." },
+    { "codigo": "JSON_ARREGLO_REQUERIDO", "mensaje": "La raíz JSON debe ser un arreglo de objetos." },
+    { "codigo": "CSV_INVALIDO", "mensaje": "El CSV contiene comillas o separadores mal formados." },
+    { "codigo": "CSV_ENCABEZADOS", "mensaje": "El CSV debe incluir una fila de encabezados." },
+    { "codigo": "CSV_ENCABEZADO_DUPLICADO", "mensaje": "La fila de encabezados contiene nombres de columna repetidos." },
+    { "codigo": "CSV_COLUMNAS", "mensaje": "Una fila CSV no tiene la misma cantidad de columnas que los encabezados." },
+    { "codigo": "CSV_SEPARADOR", "mensaje": "El separador CSV no está admitido." },
+    { "codigo": "JSON_CSV_SENTIDO", "mensaje": "El sentido de conversión {sentido} no está admitido." }
+  ],
+  "criteriosAceptacion": [
+    "Convierte arreglos JSON de objetos a CSV y CSV a arreglos JSON",
+    "Escapa comas, separadores y comillas duplicando las comillas internas",
+    "Permite elegir coma, punto y coma o tabulador como separador",
+    "Admite campos CSV entrecomillados con separadores, comillas y saltos de línea internos",
+    "Informa errores de JSON, encabezados, cantidad de columnas y sintaxis CSV"
+  ],
+  "apisNativas": ["JSON.parse", "JSON.stringify"]
+}

@@ -1,0 +1,25 @@
+{
+  "id": "lector-qr",
+  "requerimientos": ["DEV-19", "RF-C1", "RF-C3", "RF-C4"],
+  "nombre": "Lector QR",
+  "perfil": ["dev", "uxui", "grafico"],
+  "categoria": "codificacion",
+  "prioridad": "P2",
+  "descripcionSeo": "Lee el contenido de códigos QR en imágenes mediante BarcodeDetector cuando el navegador lo admite.",
+  "palabrasClave": ["qr", "leer", "lector", "imagen", "barcode detector", "decodificar"],
+  "entradas": [{ "nombre": "imagen", "tipo": "archivo", "aceptar": "image/*" }],
+  "salidas": [{ "nombre": "contenido", "tipo": "texto" }],
+  "errores": [
+    { "codigo": "QR_API_NO_DISPONIBLE", "mensaje": "Tu navegador no admite esta función." },
+    { "codigo": "QR_IMAGEN_INVALIDA", "mensaje": "No se pudo leer la imagen seleccionada." },
+    { "codigo": "QR_NO_DETECTADO", "mensaje": "No se encontró un código QR en la imagen." },
+    { "codigo": "QR_LECTOR_ERROR", "mensaje": "El navegador no pudo analizar esta imagen." }
+  ],
+  "criteriosAceptacion": [
+    "Lee el valor de los códigos QR presentes en una imagen cuando BarcodeDetector está disponible",
+    "Muestra un mensaje en español si el navegador no admite BarcodeDetector",
+    "Indica cuando la imagen no contiene un código QR",
+    "Procesa la imagen localmente sin enviarla a una red"
+  ],
+  "apisNativas": ["BarcodeDetector", "createImageBitmap"]
+}

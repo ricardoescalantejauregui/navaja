@@ -1,0 +1,27 @@
+{
+  "id": "jsonpath",
+  "requerimientos": ["DEV-35", "RF-C1", "RF-C3", "RF-C4"],
+  "nombre": "Probador JSONPath",
+  "perfil": ["dev"],
+  "categoria": "formato",
+  "prioridad": "P2",
+  "descripcionSeo": "Consulta datos JSON con JSONPath: propiedades, arreglos, comodines, descenso recursivo y filtros simples.",
+  "palabrasClave": ["jsonpath", "json", "consulta", "filtro", "comodin", "arreglo", "propiedad"],
+  "entradas": [
+    { "nombre": "json", "tipo": "texto", "requerido": true },
+    { "nombre": "expresion", "tipo": "texto", "requerido": true }
+  ],
+  "salidas": [{ "nombre": "resultados", "tipo": "lista", "ruta": "JSONPath" }],
+  "errores": [
+    { "codigo": "JSON_INVALIDO", "mensaje": "El texto no contiene un JSON válido." },
+    { "codigo": "JSONPATH_EXPRESION_INVALIDA", "mensaje": "La expresión JSONPath no es válida: {detalle}" }
+  ],
+  "limites": { "resultadosMaximos": 1000, "filtros": "Igualdad simple sobre propiedades directas" },
+  "criteriosAceptacion": [
+    "Soporta $, propiedades con punto o corchetes, índices de arreglo y comodines *",
+    "Soporta descenso recursivo con ..",
+    "Soporta filtros simples ?(@.x == y)",
+    "Devuelve cada valor junto con su ruta JSONPath sin ejecutar la expresión como código"
+  ],
+  "apisNativas": ["JSON.parse"]
+}

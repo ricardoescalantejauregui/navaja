@@ -1,0 +1,32 @@
+{
+  "id": "escala-tipografica",
+  "requerimientos": ["DIS-10", "RF-C1", "RF-C3", "RF-C4"],
+  "nombre": "Escala tipográfica",
+  "perfil": ["uxui", "grafico"],
+  "categoria": "color",
+  "prioridad": "P0",
+  "descripcionSeo": "Genera tamaños para h1–h6, cuerpo y pequeño en rem y px, con vista previa editable y exportación CSS.",
+  "palabrasClave": ["tipografia", "escala", "ratio", "modular", "rem", "font size", "tamaño"],
+  "entradas": [
+    { "nombre": "base", "tipo": "numero", "minimo": 8, "maximo": 32, "entero": true },
+    { "nombre": "ratio", "tipo": "opcion", "valores": ["1.125", "1.2", "1.25", "1.333", "1.5", "1.618"] },
+    { "nombre": "textoMuestra", "tipo": "texto" }
+  ],
+  "salidas": [
+    { "nombre": "variablesCss", "tipo": "custom properties CSS" },
+    { "nombre": "vistaPrevia", "tipo": "canvas" }
+  ],
+  "errores": [
+    { "codigo": "BASE_INVALIDA", "mensaje": "La base debe ser un entero entre 8 y 32 píxeles." },
+    { "codigo": "RATIO_NO_ADMITIDO", "mensaje": "El ratio {ratio} no está admitido." }
+  ],
+  "limites": { "baseMinimaPx": 8, "baseMaximaPx": 32, "pasos": 8 },
+  "criteriosAceptacion": [
+    "Genera tamaños para h1–h6, cuerpo y pequeño usando potencias del ratio",
+    "Muestra los valores en rem y px y exporta las custom properties CSS",
+    "Incluye una vista previa con texto editable",
+    "Conserva la base sin alterar en el tamaño de cuerpo",
+    "Rechaza bases y ratios fuera de los límites admitidos"
+  ],
+  "apisNativas": []
+}

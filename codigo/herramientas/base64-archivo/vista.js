@@ -9,13 +9,21 @@ const PREFIJO = 'herramientas.base64-archivo';
 function crearSalida() {
   let actual = null;
   const lienzo = el('div', { clase: 'marco-herramienta__lienzo marco-herramienta__centro' });
+  const codigo = el('textarea', {
+    clase: 'marco-herramienta__salida',
+    readonly: true,
+    hidden: true,
+    'aria-label': t('marco.resultado'),
+  });
   const vacio = () => el('p', { clase: 'marco-herramienta__vacio' }, t('marco.resultadoVacio'));
   lienzo.append(vacio());
 
   return {
-    elemento: lienzo,
+    elemento: [lienzo, codigo],
     mostrar: (resultado) => {
       actual = resultado;
+      codigo.value = resultado.dataUri;
+      codigo.hidden = false;
       lienzo.replaceChildren(
         resultado.tipo.startsWith('image/') &&
           el('img', { clase: 'marco-herramienta__imagen', src: resultado.dataUri, alt: t(`${PREFIJO}.vistaPrevia`) }),
@@ -28,6 +36,8 @@ function crearSalida() {
     },
     limpiar: () => {
       actual = null;
+      codigo.value = '';
+      codigo.hidden = true;
       lienzo.replaceChildren(vacio());
     },
     textoACopiar: () => actual?.dataUri ?? '',

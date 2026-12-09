@@ -1,0 +1,34 @@
+{
+  "id": "entidades-html",
+  "requerimientos": ["DEV-15", "RF-C1", "RF-C3", "RF-C4", "RF-C5", "RF-C6"],
+  "nombre": "Entidades HTML",
+  "perfil": ["dev"],
+  "categoria": "codificacion",
+  "prioridad": "P0",
+  "descripcionSeo": "Codifica y decodifica entidades HTML en tu navegador, con una opción para convertir todos los caracteres no ASCII.",
+  "palabrasClave": ["html", "entidades", "escapar", "codificar", "decodificar", "ascii", "unicode"],
+  "entradas": [
+    { "nombre": "texto", "tipo": "texto", "requerido": true },
+    { "nombre": "accion", "tipo": "opcion", "valores": ["codificar", "decodificar"] },
+    { "nombre": "alcance", "tipo": "opcion", "valores": ["basico", "no-ascii"] }
+  ],
+  "salidas": [
+    { "nombre": "resultado", "tipo": "texto" }
+  ],
+  "errores": [
+    { "codigo": "ENTIDAD_INVALIDA", "mensaje": "La entidad {entidad} no es una entidad HTML admitida." },
+    { "codigo": "ALCANCE_NO_ADMITIDO", "mensaje": "El alcance {alcance} no está admitido." }
+  ],
+  "limites": {
+    "entidadesConNombre": ["amp", "lt", "gt", "quot", "apos"],
+    "entidadesNumericas": "Referencias decimales y hexadecimales con puntos de código Unicode válidos"
+  },
+  "criteriosAceptacion": [
+    "La codificación básica escapa ampersand, menor que, mayor que, comillas dobles y comillas simples",
+    "La codificación opcional convierte cada carácter no ASCII en una referencia numérica decimal",
+    "La decodificación recupera las cinco entidades con nombre y referencias numéricas decimales o hexadecimales",
+    "La ida y vuelta conserva acentos, saltos de línea y caracteres representados por pares sustitutos",
+    "Una entidad desconocida o un punto de código Unicode inválido muestra un error explicativo"
+  ],
+  "apisNativas": ["String.fromCodePoint", "String.codePointAt"]
+}

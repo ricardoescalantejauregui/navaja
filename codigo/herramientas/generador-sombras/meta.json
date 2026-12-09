@@ -1,0 +1,31 @@
+{
+  "id": "generador-sombras",
+  "requerimientos": ["DIS-17", "RF-C1", "RF-C3", "RF-C4"],
+  "nombre": "Generador de sombras",
+  "perfil": ["uxui", "grafico"],
+  "categoria": "color",
+  "prioridad": "P1",
+  "descripcionSeo": "Genera CSS box-shadow con desplazamiento, desenfoque, expansión, color, opacidad e inset configurables.",
+  "palabrasClave": ["sombra", "box-shadow", "css", "desenfoque", "opacidad", "inset", "generador"],
+  "entradas": [
+    { "nombre": "desplazamientoX", "tipo": "numero", "minimo": -100, "maximo": 100 },
+    { "nombre": "desplazamientoY", "tipo": "numero", "minimo": -100, "maximo": 100 },
+    { "nombre": "desenfoque", "tipo": "numero", "minimo": 0, "maximo": 100 },
+    { "nombre": "expansion", "tipo": "numero", "minimo": -50, "maximo": 50 },
+    { "nombre": "color", "tipo": "hexadecimal" },
+    { "nombre": "opacidad", "tipo": "numero", "minimo": 0, "maximo": 100 },
+    { "nombre": "inset", "tipo": "booleano" }
+  ],
+  "salidas": [{ "nombre": "css", "tipo": "declaracion CSS" }],
+  "errores": [
+    { "codigo": "SOMBRA_DIMENSIONES", "mensaje": "Uno o más valores de sombra están fuera del rango permitido." },
+    { "codigo": "SOMBRA_COLOR", "mensaje": "El color de sombra debe ser un HEX de 3 o 6 dígitos." }
+  ],
+  "criteriosAceptacion": [
+    "Genera la declaración box-shadow con desplazamientos X/Y, desenfoque y expansión",
+    "Convierte color HEX y opacidad a rgba()",
+    "Permite generar sombras inset o exteriores",
+    "Rechaza valores fuera de los límites definidos"
+  ],
+  "apisNativas": []
+}

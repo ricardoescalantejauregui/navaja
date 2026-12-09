@@ -1,0 +1,28 @@
+{
+  "id": "comparar-listas",
+  "requerimientos": ["DEV-30", "RF-C1", "RF-C3", "RF-C4"],
+  "nombre": "Comparador de listas",
+  "perfil": ["dev", "uxui"],
+  "categoria": "texto",
+  "prioridad": "P1",
+  "descripcionSeo": "Compara dos listas para obtener unión, intersección, diferencias y elementos duplicados.",
+  "palabrasClave": ["comparar", "listas", "union", "interseccion", "duplicados", "diferencia"],
+  "entradas": [
+    { "nombre": "listaA", "tipo": "texto" },
+    { "nombre": "listaB", "tipo": "texto" },
+    { "nombre": "operacion", "tipo": "opcion", "valores": ["union", "interseccion", "solo-a", "solo-b", "duplicados"] },
+    { "nombre": "ignorarMayusculas", "tipo": "booleano" },
+    { "nombre": "ignorarEspacios", "tipo": "booleano" }
+  ],
+  "salidas": [{ "nombre": "resultado", "tipo": "lista" }],
+  "errores": [
+    { "codigo": "OPERACION_NO_ADMITIDA", "mensaje": "La operación {operacion} no está admitida." }
+  ],
+  "criteriosAceptacion": [
+    "Calcula la unión, intersección, elementos solo de A, elementos solo de B y duplicados",
+    "Conserva el orden de primera aparición y muestra cada valor una sola vez",
+    "Permite ignorar diferencias entre mayúsculas y minúsculas",
+    "Permite ignorar espacios al comparar valores"
+  ],
+  "apisNativas": []
+}

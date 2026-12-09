@@ -1,0 +1,29 @@
+{
+  "id": "json-a-tipos",
+  "requerimientos": ["DEV-26", "RF-C1", "RF-C3", "RF-C4"],
+  "nombre": "Convertidor de JSON a tipos",
+  "perfil": ["dev"],
+  "categoria": "formato",
+  "prioridad": "P0",
+  "descripcionSeo": "Convierte JSON en interfaces TypeScript, clases C# o modelos Pydantic con propiedades opcionales inferidas.",
+  "palabrasClave": ["json", "typescript", "csharp", "pydantic", "interfaz", "clase", "modelo", "tipos"],
+  "entradas": [
+    { "nombre": "json", "tipo": "texto", "requerido": true },
+    { "nombre": "formato", "tipo": "opcion", "valores": ["typescript", "csharp", "pydantic"] }
+  ],
+  "salidas": [{ "nombre": "tipos", "tipo": "codigo" }],
+  "errores": [
+    { "codigo": "JSON_INVALIDO", "mensaje": "El texto no contiene un JSON válido." },
+    { "codigo": "JSON_OBJETO_REQUERIDO", "mensaje": "El JSON raíz debe ser un objeto." },
+    { "codigo": "FORMATO_NO_ADMITIDO", "mensaje": "El formato {formato} no está admitido." }
+  ],
+  "limites": { "raiz": "objeto JSON" },
+  "criteriosAceptacion": [
+    "Genera interfaces TypeScript, clases C# o modelos Pydantic según el formato elegido",
+    "Infiere propiedades opcionales cuando faltan en algunos objetos de un arreglo",
+    "Genera modelos para objetos anidados y arreglos de objetos",
+    "Nombra las clases y modelos en PascalCase",
+    "Muestra errores claros para JSON inválido, raíz incompatible y formato no admitido"
+  ],
+  "apisNativas": ["JSON.parse"]
+}

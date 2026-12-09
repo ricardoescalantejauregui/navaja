@@ -1,0 +1,30 @@
+{
+  "id": "paleta-imagen",
+  "requerimientos": ["DIS-05", "RF-C1", "RF-C3", "RF-C4", "RF-C7"],
+  "nombre": "Paleta desde imagen",
+  "perfil": ["uxui", "grafico"],
+  "categoria": "color",
+  "prioridad": "P0",
+  "descripcionSeo": "Extrae una paleta de colores dominantes desde una imagen local usando un Web Worker.",
+  "palabrasClave": ["paleta", "imagen", "colores", "extraer", "hex", "dominantes"],
+  "entradas": [
+    { "nombre": "imagen", "tipo": "archivo", "aceptar": "image/*", "tamanoMaximo": 10485760 },
+    { "nombre": "cantidad", "tipo": "opcion", "valores": ["3", "5", "8", "10"] }
+  ],
+  "salidas": [{ "nombre": "colores", "tipo": "lista hexadecimal" }],
+  "errores": [
+    { "codigo": "PALETA_CANTIDAD", "mensaje": "La cantidad debe ser un entero entre 1 y 10." },
+    { "codigo": "PALETA_DATOS_INVALIDOS", "mensaje": "Los píxeles de la imagen no tienen un formato válido." },
+    { "codigo": "PALETA_SIN_COLORES", "mensaje": "No se encontraron colores opacos en la imagen." },
+    { "codigo": "PALETA_NO_DISPONIBLE", "mensaje": "Tu navegador no admite el procesamiento de imágenes necesario." },
+    { "codigo": "PALETA_WORKER", "mensaje": "No se pudo procesar la imagen localmente." }
+  ],
+  "limites": { "imagenMaximaBytes": 10485760, "muestraMaximaLadoPx": 128, "cantidadMaxima": 10 },
+  "criteriosAceptacion": [
+    "Extrae los colores con mayor presencia en la muestra de píxeles",
+    "Ignora píxeles transparentes y devuelve valores HEX",
+    "Permite elegir entre 3, 5, 8 o 10 colores",
+    "Procesa la imagen en un Web Worker cuando está disponible y usa un canvas local acotado como alternativa"
+  ],
+  "apisNativas": ["createImageBitmap", "OffscreenCanvas", "Worker", "CanvasRenderingContext2D"]
+}

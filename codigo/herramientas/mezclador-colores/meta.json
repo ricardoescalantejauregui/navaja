@@ -1,0 +1,29 @@
+{
+  "id": "mezclador-colores",
+  "requerimientos": ["DIS-09", "RF-C1", "RF-C3", "RF-C4"],
+  "nombre": "Mezclador de colores",
+  "perfil": ["uxui", "grafico"],
+  "categoria": "color",
+  "prioridad": "P0",
+  "descripcionSeo": "Mezcla dos colores HEX con proporción configurable en los modelos RGB o HSL.",
+  "palabrasClave": ["mezclar", "mezclador", "color", "rgb", "hsl", "proporcion", "hex"],
+  "entradas": [
+    { "nombre": "colorA", "tipo": "hexadecimal", "requerido": true },
+    { "nombre": "colorB", "tipo": "hexadecimal", "requerido": true },
+    { "nombre": "proporcion", "tipo": "opcion", "valores": ["0", "25", "50", "75", "100"] },
+    { "nombre": "modelo", "tipo": "opcion", "valores": ["rgb", "hsl"] }
+  ],
+  "salidas": [{ "nombre": "color", "tipo": "hexadecimal" }],
+  "errores": [
+    { "codigo": "COLOR_INVALIDO", "mensaje": "Los colores deben ser valores HEX de 3 o 6 dígitos." },
+    { "codigo": "PROPORCION_INVALIDA", "mensaje": "La proporción debe ser un número entre 0 y 100." },
+    { "codigo": "MODELO_NO_ADMITIDO", "mensaje": "El modelo {modelo} no está admitido." }
+  ],
+  "criteriosAceptacion": [
+    "Mezcla dos colores en los modelos RGB y HSL",
+    "Permite ajustar la contribución del primer color de 0 a 100 por ciento",
+    "Interpela los tonos HSL por el camino circular más corto",
+    "Devuelve el resultado como HEX de seis dígitos"
+  ],
+  "apisNativas": []
+}

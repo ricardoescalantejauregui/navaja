@@ -1,0 +1,26 @@
+{
+  "id": "formateador-xml",
+  "requerimientos": ["DEV-03", "RF-C1", "RF-C3", "RF-C4"],
+  "nombre": "Formateador XML",
+  "perfil": ["dev"],
+  "categoria": "formato",
+  "prioridad": "P1",
+  "descripcionSeo": "Valida, indenta y minifica documentos XML en tu navegador.",
+  "palabrasClave": ["xml", "formatear", "minificar", "validar", "indentacion"],
+  "entradas": [
+    { "nombre": "xml", "tipo": "texto", "requerido": true },
+    { "nombre": "accion", "tipo": "opcion", "valores": ["formatear", "minificar"] }
+  ],
+  "salidas": [{ "nombre": "xml", "tipo": "texto" }],
+  "errores": [
+    { "codigo": "XML_INVALIDO", "mensaje": "El XML no es válido. Error de DOMParser: {detalle}" },
+    { "codigo": "XML_ACCION_NO_ADMITIDA", "mensaje": "La acción {accion} no está admitida." }
+  ],
+  "criteriosAceptacion": [
+    "Indenta documentos XML con dos espacios por nivel",
+    "Minifica XML sin alterar contenido mixto ni espacios significativos",
+    "Escapa los caracteres especiales en texto y atributos",
+    "Muestra el detalle del error de DOMParser con un mensaje en español"
+  ],
+  "apisNativas": ["DOMParser", "XMLSerializer"]
+}

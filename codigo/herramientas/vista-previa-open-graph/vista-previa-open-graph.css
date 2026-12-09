@@ -1,0 +1,45 @@
+/* SPDX-License-Identifier: AGPL-3.0-only */
+.open-graph__salida {
+  display: grid;
+  gap: var(--espacio-4);
+  padding: 0 var(--espacio-3) var(--espacio-3);
+}
+
+.open-graph__tarjeta {
+  display: grid;
+  max-width: 56rem;
+  overflow: hidden;
+  border: 1px solid var(--color-resultado-division);
+  border-radius: var(--radio-panel);
+  background: var(--color-resultado-fondo);
+  color: var(--color-resultado-texto);
+}
+
+.open-graph__imagen {
+  display: grid;
+  min-height: 16rem;
+  place-items: center;
+  padding: var(--espacio-3);
+  background: var(--color-fondo-secundario);
+}
+
+.open-graph__imagen-texto,
+.open-graph__titulo,
+.open-graph__descripcion,
+.open-graph__sitio {
+  margin: var(--espacio-2) var(--espacio-3);
+  overflow-wrap: anywhere;
+}
+
+.open-graph__titulo {
+  font-size: var(--texto-grande);
+}
+
+.open-graph__sitio {
+  color: var(--color-resultado-texto);
+  font-size: var(--texto-pequeno);
+}
+
+.open-graph__codigo {
+  min-width: 0;
+}

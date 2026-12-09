@@ -1,0 +1,39 @@
+{
+  "id": "jwt",
+  "requerimientos": ["DEV-16", "RF-C1", "RF-C3", "RF-C4", "RF-C5", "RF-C6"],
+  "nombre": "Decodificador JWT",
+  "perfil": ["dev"],
+  "categoria": "codificacion",
+  "prioridad": "P0",
+  "descripcionSeo": "Decodifica JWT y muestra sus fechas; comprueba firmas HS256 con una clave local, sin guardar ni enviar el token.",
+  "palabrasClave": ["jwt", "token", "decodificar", "firma", "hs256", "autenticacion"],
+  "entradas": [
+    { "nombre": "token", "tipo": "texto", "requerido": true },
+    { "nombre": "clave", "tipo": "secreto", "requerido": false }
+  ],
+  "salidas": [
+    { "nombre": "cabecera", "tipo": "json" },
+    { "nombre": "carga", "tipo": "json" },
+    { "nombre": "fechas", "tipo": "texto" },
+    { "nombre": "estadoFirma", "tipo": "texto" }
+  ],
+  "errores": [
+    { "codigo": "JWT_SEGMENTOS", "mensaje": "Un JWT debe tener 3 partes separadas por puntos." },
+    { "codigo": "JWT_INVALIDO", "mensaje": "La cabecera o la carga del token no se pueden leer." },
+    { "codigo": "JWT_ALGORITMO_NO_ADMITIDO", "mensaje": "El algoritmo {algoritmo} no es compatible; solo se verifica HS256." },
+    { "codigo": "JWT_CRIPTO_NO_DISPONIBLE", "mensaje": "Tu navegador no admite la verificación criptográfica necesaria." }
+  ],
+  "limites": {
+    "algoritmoVerificado": "HS256",
+    "manejoClave": "Se conserva solo en memoria; se elimina al limpiar o recargar la página"
+  },
+  "criteriosAceptacion": [
+    "Decodifica la cabecera y la carga sin afirmar que la firma es válida",
+    "Muestra las fechas iat, exp y nbf y etiqueta si el token expiró",
+    "Verifica la firma HMAC-SHA-256 con Web Crypto cuando se proporciona una clave",
+    "Muestra un resultado distinto para una firma válida y una inválida",
+    "Rechaza algoritmos distintos de HS256 en vez de seleccionar otro algoritmo",
+    "No guarda ni envía el token ni la clave, y vacía ambos campos al limpiar"
+  ],
+  "apisNativas": ["TextEncoder", "Crypto.subtle.importKey", "Crypto.subtle.verify"]
+}

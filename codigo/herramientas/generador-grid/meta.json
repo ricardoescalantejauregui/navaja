@@ -1,0 +1,28 @@
+{
+  "id": "generador-grid",
+  "requerimientos": ["DIS-13", "RF-C1", "RF-C3", "RF-C4"],
+  "nombre": "Generador de grid CSS",
+  "perfil": ["uxui", "dev"],
+  "categoria": "color",
+  "prioridad": "P1",
+  "descripcionSeo": "Genera CSS Grid adaptable con columnas, filas, separación y unidad configurables.",
+  "palabrasClave": ["css grid", "grid", "columnas", "filas", "gap", "generador", "layout"],
+  "entradas": [
+    { "nombre": "columnas", "tipo": "numero", "minimo": 1, "maximo": 12 },
+    { "nombre": "filas", "tipo": "numero", "minimo": 1, "maximo": 12 },
+    { "nombre": "separacion", "tipo": "numero", "minimo": 0, "maximo": 20 },
+    { "nombre": "unidad", "tipo": "opcion", "valores": ["rem", "px"] }
+  ],
+  "salidas": [{ "nombre": "css", "tipo": "texto" }],
+  "errores": [
+    { "codigo": "GRID_DIMENSIONES", "mensaje": "Columnas y filas deben ser enteros entre 1 y 12." },
+    { "codigo": "GRID_SEPARACION", "mensaje": "La separación debe estar entre 0 y 20." },
+    { "codigo": "GRID_UNIDAD", "mensaje": "La unidad {unidad} no está admitida." }
+  ],
+  "criteriosAceptacion": [
+    "Genera una cuadrícula con columnas y filas configurables de 1 a 12",
+    "Permite ajustar la separación y elegir rem o px",
+    "Utiliza minmax(0, 1fr) para que las columnas puedan reducirse sin desbordar"
+  ],
+  "apisNativas": []
+}
