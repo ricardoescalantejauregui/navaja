@@ -15,8 +15,10 @@ const herramientasDeTexto = ids.filter(
   (id) => id !== 'base64-archivo' && (textos.herramientas[id].ejemplo !== undefined || id === 'fecha-unix'),
 );
 
-async function revisarAccesibilidad(page) {
-  const { violations: violaciones } = await new AxeBuilder({ page }).withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa']).analyze();
+async function revisarAccesibilidad(page, inclusiones = []) {
+  const revision = new AxeBuilder({ page }).withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa']);
+  for (const inclusion of inclusiones) revision.include(inclusion);
+  const { violations: violaciones } = await revision.analyze();
   expect(violaciones.map(({ id, nodes }) => `${id}: ${nodes[0].target}`)).toEqual([]);
 }
 
@@ -35,6 +37,65 @@ function vigilar(page) {
   });
   return problemas;
 }
+
+test.describe('RF-01 Accesos rápidos de la portada', () => {
+  test('Consultar accesos rápidos antes del catálogo', async ({ page }) => {
+    await page.addInitScript(() => {
+      localStorage.setItem('navaja:favoritos', JSON.stringify(['hash']));
+      localStorage.setItem('navaja:recientes', JSON.stringify(['cron']));
+    });
+    await page.goto('/');
+
+    const favoritas = page.getByRole('region', { name: 'Tus favoritas' });
+    const recientes = page.getByRole('region', { name: 'Usadas recientemente' });
+    await expect(favoritas.getByRole('link', { name: /Hash y checksum/ })).toBeVisible();
+    await expect(recientes.getByRole('link', { name: /Expresiones cron/ })).toBeVisible();
+    expect((await page.locator('.indice__grupo h2').allTextContents()).slice(0, 2)
+      .map((titulo) => titulo.trim())).toEqual(['Tus favoritas', 'Usadas recientemente']);
+    for (const titulo of [
+      'Transformar datos y código',
+      'Trabajar con texto',
+      'Codificar, decodificar y analizar',
+      'Fechas y horarios',
+      'Generar',
+      'Diseño visual',
+    ]) {
+      await expect(page.getByRole('heading', { name: titulo })).toBeVisible();
+    }
+    await revisarAccesibilidad(page, ['#accesos-favoritas', '#accesos-recientes']);
+  });
+
+  test('Priorizar una búsqueda activa', async ({ page }) => {
+    await page.goto('/hash/');
+    await page.getByRole('button', { name: 'Agregar a favoritos' }).click();
+    await page.goto('/');
+    await page.getByRole('searchbox').fill('compresion');
+
+    await expect(page.getByRole('link', { name: /Compresión GZip/ })).toBeVisible();
+    await expect(page.getByRole('heading', { name: 'Tus favoritas' })).toHaveCount(0);
+    await expect(page.getByRole('heading', { name: 'Usadas recientemente' })).toHaveCount(0);
+    await revisarAccesibilidad(page);
+  });
+
+  test('Ocultar accesos rápidos sin herramientas guardadas', async ({ page }) => {
+    await page.goto('/');
+    await expect(page.getByRole('heading', { name: 'Tus favoritas' })).toHaveCount(0);
+    await expect(page.getByRole('heading', { name: 'Usadas recientemente' })).toHaveCount(0);
+    await revisarAccesibilidad(page);
+  });
+
+  test('Actualizar una favorita desde la portada', async ({ page }) => {
+    await page.goto('/hash/');
+    await page.getByRole('button', { name: 'Agregar a favoritos' }).click();
+    await page.goto('/');
+
+    const favoritas = page.getByRole('region', { name: 'Tus favoritas' });
+    await favoritas.getByRole('button', { name: 'Quitar Hash y checksum de favoritos' }).click();
+    await expect(page.getByRole('heading', { name: 'Tus favoritas' })).toHaveCount(0);
+    await expect(page.getByRole('button', { name: 'Agregar Hash y checksum a favoritos' }).first()).toBeFocused();
+    await revisarAccesibilidad(page);
+  });
+});
 
 test.describe('RF-02 Búsqueda de herramientas', () => {
   test.beforeEach(async ({ page }) => {

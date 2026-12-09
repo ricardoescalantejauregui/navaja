@@ -4,8 +4,12 @@ import { t } from '../../nucleo/i18n.js';
 import { crearIcono } from '../../nucleo/iconos.js';
 import { alternarFavorito, esFavorito } from '../../nucleo/preferencias.js';
 
-function crearBotonFavorito(id, nombre) {
-  const boton = el('button', { clase: 'boton boton--solo-icono fila-herramienta__favorito', type: 'button' });
+function crearBotonFavorito(id, nombre, alCambiarFavorito) {
+  const boton = el('button', {
+    clase: 'boton boton--solo-icono fila-herramienta__favorito',
+    type: 'button',
+    'data-herramienta': id,
+  });
 
   function pintar(marcada) {
     boton.replaceChildren(crearIcono('estrella', marcada ? 'icono--relleno' : ''));
@@ -13,12 +17,15 @@ function crearBotonFavorito(id, nombre) {
     boton.setAttribute('aria-label', t(marcada ? 'favoritos.quitarDe' : 'favoritos.agregarDe', { nombre }));
   }
 
-  boton.addEventListener('click', () => pintar(alternarFavorito(id)));
+  boton.addEventListener('click', () => {
+    pintar(alternarFavorito(id));
+    alCambiarFavorito?.(id);
+  });
   pintar(esFavorito(id));
   return boton;
 }
 
-export function crearFilaHerramienta({ id, ruta = id, icono }) {
+export function crearFilaHerramienta({ id, ruta = id, icono }, { alCambiarFavorito } = {}) {
   const nombre = t(`herramientas.${id}.nombre`);
   return el(
     'li',
@@ -30,6 +37,6 @@ export function crearFilaHerramienta({ id, ruta = id, icono }) {
       el('span', { clase: 'fila-herramienta__nombre' }, nombre),
       el('span', { clase: 'fila-herramienta__descripcion' }, t(`herramientas.${id}.descripcion`)),
     ),
-    crearBotonFavorito(id, nombre),
+    crearBotonFavorito(id, nombre, alCambiarFavorito),
   );
 }

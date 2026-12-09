@@ -6,9 +6,15 @@ import {
   agruparPorCategoria,
   filtrarHerramientas,
   obtenerCategorias,
+  obtenerHerramienta,
   obtenerHerramientas,
 } from '../../nucleo/registro.js';
-import { guardarPerfil, obtenerPerfil } from '../../nucleo/preferencias.js';
+import {
+  guardarPerfil,
+  obtenerFavoritos,
+  obtenerPerfil,
+  obtenerRecientes,
+} from '../../nucleo/preferencias.js';
 import { crearSegmentado } from '../segmentado/segmentado.js';
 import { crearGrupoIndice } from '../indice/indice.js';
 
@@ -92,8 +98,42 @@ export function crearPortada({ desplegar }) {
       indice.replaceChildren(crearVacio({ alLimpiar: limpiar, perfil }));
       return;
     }
-    const grupos = agruparPorCategoria(lista, obtenerCategorias());
+
+    const grupos = [];
+    if (consulta.trim() === '') {
+      const favoritas = obtenerFavoritos()
+        .map(obtenerHerramienta)
+        .filter((herramienta) => herramienta && (perfil === 'todos' || herramienta.perfil.includes(perfil)));
+      const recientes = obtenerRecientes()
+        .map(obtenerHerramienta)
+        .filter((herramienta) => herramienta && (perfil === 'todos' || herramienta.perfil.includes(perfil)));
+
+      if (favoritas.length > 0) {
+        grupos.push({
+          idTitulo: 'accesos-favoritas',
+          titulo: t('portada.accesos.favoritas'),
+          herramientas: favoritas,
+          alCambiarFavorito,
+        });
+      }
+      if (recientes.length > 0) {
+        grupos.push({
+          idTitulo: 'accesos-recientes',
+          titulo: t('portada.accesos.recientes'),
+          herramientas: recientes,
+          alCambiarFavorito,
+        });
+      }
+    }
+    grupos.push(
+      ...agruparPorCategoria(lista, obtenerCategorias()).map((grupo) => ({ ...grupo, alCambiarFavorito })),
+    );
     indice.replaceChildren(...grupos.map(crearGrupoIndice));
+  }
+
+  function alCambiarFavorito(id) {
+    pintarIndice();
+    indice.querySelector(`[data-herramienta="${id}"]`)?.focus();
   }
 
   function limpiar() {

@@ -238,14 +238,14 @@ Cada requerimiento tiene un id (`RF-…`, `RNF-…`, `DEV-…`, `DIS-…`). Ese 
 
 | Id | Requerimiento | Prioridad |
 | --- | --- | --- |
-| RF-01 | La página de inicio muestra las herramientas como filas con icono, nombre y descripción corta, agrupadas por categoría. | P0 |
+| RF-01 | La página de inicio muestra las herramientas como filas con icono, nombre y descripción corta, agrupadas por intención. Antes del catálogo aparecen las secciones "Tus favoritas" y "Usadas recientemente" cuando tengan herramientas disponibles; se ocultan mientras hay una búsqueda activa. | P0 |
 | RF-02 | Un buscador filtra herramientas por nombre, palabras clave y descripción, sin distinguir mayúsculas ni acentos, mientras se escribe. | P0 |
 | RF-03 | Filtro por perfil: Todos, Desarrollo, UX/UI, Diseño gráfico. Se recuerda la última elección. | P0 |
-| RF-04 | Las categorías se muestran como títulos de grupo en el listado, sin menú lateral (ver "Identidad visual" en `AGENTS.md`). | P0 |
+| RF-04 | Los grupos usan etiquetas orientadas a la tarea —"Transformar datos y código", "Trabajar con texto", "Codificar, decodificar y analizar", "Fechas y horarios", "Generar" y "Diseño visual"— y se muestran como títulos en el listado, sin menú lateral (ver "Identidad visual" en `AGENTS.md`). Los identificadores internos de categoría no cambian. | P0 |
 | RF-05 | Cada herramienta tiene URL propia `/<id>/`. Abrirla sustituye el listado por la pantalla de la herramienta; "Atrás" del navegador vuelve al listado. | P0 |
 | RF-06 | Indicador de carga visible mientras se descarga el módulo de una herramienta o se procesa una tarea de más de 300 ms. | P0 |
-| RF-07 | Favoritos: marcar o desmarcar desde la fila y desde la herramienta. Página "Favoritos" enlazada desde el encabezado. | P0 |
-| RF-08 | Recientes: las últimas 10 herramientas abiertas, de la más nueva a la más antigua. | P0 |
+| RF-07 | Favoritos: marcar o desmarcar desde la fila y desde la herramienta. Página "Favoritos" enlazada desde el encabezado; en el inicio se muestran las favoritas disponibles antes del catálogo. | P0 |
+| RF-08 | Recientes: las últimas 10 herramientas abiertas, de la más nueva a la más antigua. En el inicio se muestran antes del catálogo en ese mismo orden. | P0 |
 | RF-09 | Tema claro, oscuro o "del sistema", con cambio inmediato y recordado. | P0 |
 | RF-10 | Componente `aviso` para confirmaciones ("Copiado al portapapeles") y errores generales. Se cierra solo a los 4 s o con un botón, y se anuncia a lectores de pantalla (`role="status"`). | P0 |
 | RF-11 | Componente `dialogo` accesible (foco atrapado, `Esc` cierra, foco regresa al disparador) para confirmaciones. | P0 |
@@ -325,6 +325,32 @@ Característica: RF-05 Navegación por URL
     Cuando visito "/no-existe/"
     Entonces veo el título "Página no encontrada"
     Y veo el buscador de herramientas
+```
+
+```gherkin
+# language: es
+Característica: RF-01 Descubrir herramientas desde el inicio
+  Escenario: Consultar accesos rápidos antes del catálogo
+    Dado que tengo herramientas favoritas y recientes
+    Cuando regreso a la página de inicio
+    Entonces veo las secciones "Tus favoritas" y "Usadas recientemente" antes del catálogo
+    Y veo los grupos con etiquetas orientadas a la tarea
+
+  Escenario: Priorizar una búsqueda activa
+    Dado que tengo herramientas favoritas y recientes
+    Cuando escribo "compresion" en el buscador
+    Entonces veo los resultados de la búsqueda sin las secciones de accesos rápidos
+
+  Escenario: Ocultar accesos rápidos sin herramientas guardadas
+    Dado que no tengo favoritos ni herramientas recientes
+    Cuando abro la página de inicio
+    Entonces no veo las secciones de accesos rápidos
+
+  Escenario: Actualizar una favorita desde la portada
+    Dado que una herramienta aparece en "Tus favoritas"
+    Cuando la quito de favoritos desde su fila
+    Entonces desaparece de "Tus favoritas"
+    Y el foco permanece en el botón de favorito de esa herramienta
 ```
 
 ```gherkin

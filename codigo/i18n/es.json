@@ -37,6 +37,10 @@
       "uxui": "UX/UI",
       "grafico": "Diseño gráfico"
     },
+    "accesos": {
+      "favoritas": "Tus favoritas",
+      "recientes": "Usadas recientemente"
+    },
     "categorias": "Ir a una categoría",
     "resultados": "{cantidad} herramientas",
     "resultadoUno": "1 herramienta",
@@ -47,12 +51,12 @@
     "limpiarBusqueda": "Limpiar búsqueda"
   },
   "categorias": {
-    "formato": "Dar formato",
-    "texto": "Comparar texto",
-    "codificacion": "Codificar y decodificar",
+    "formato": "Transformar datos y código",
+    "texto": "Trabajar con texto",
+    "codificacion": "Codificar, decodificar y analizar",
     "tiempo": "Fechas y horarios",
     "generacion": "Generar",
-    "color": "Color"
+    "color": "Diseño visual"
   },
   "favoritos": {
     "agregar": "Agregar a favoritos",
